@@ -1,0 +1,17 @@
+---
+# Loaded alongside main.css so theme changes never wait for a stylesheet.
+---
+@media screen {
+  html[data-theme="dark"] {
+    @import "skins/forest-dark", "theme", "theme-tokens";
+
+    @include theme-tokens;
+
+    color-scheme: dark;
+    background: $background-color;
+
+    .page__content {
+      background-image: none;
+    }
+  }
+}

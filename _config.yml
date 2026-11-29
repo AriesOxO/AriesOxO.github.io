@@ -199,6 +199,7 @@ exclude:
   - /node_modules
   - /screenshots
   - /test
+  - /tests
   - /vendor
 
 defaults:

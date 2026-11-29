@@ -2,9 +2,6 @@
 {%- assign _sources = __return -%}
 <script>
   window.Lazyload.js('{{ _sources.mermaid }}', function() {
-    mermaid.initialize({
-      startOnLoad: true
-    });
-    mermaid.init(undefined, '.language-mermaid');
+    {%- include scripts/components/theme-mermaid.js -%}
   });
 </script>

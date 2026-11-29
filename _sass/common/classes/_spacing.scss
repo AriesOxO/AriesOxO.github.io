@@ -59,11 +59,11 @@
 @mixin make-spacings() {
   $propertys: ("m", "p");
   $sides: ("t", "b", "l", "r", "x", "y", "");
-  $spacers: (0, 1, 2, 3, 4, 5);
+  $spacer-steps: (0, 1, 2, 3, 4, 5);
 
   @each $property in $propertys {
     @each $side in $sides {
-      @each $spacer in $spacers {
+      @each $spacer in $spacer-steps {
         .#{$property}#{$side}-#{$spacer} {
           @include make-spacing($property, $side, $spacer);
         }

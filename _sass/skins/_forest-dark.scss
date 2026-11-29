@@ -1,0 +1,38 @@
+// Forest at night: retain the mint accent and use layered green-gray surfaces.
+@import "forest";
+
+$main-color-1: #8ccfba;
+$text-color-1: #14251e;
+$main-color-2: #e8ba83;
+$text-color-2: #231b12;
+$main-color-3: #8ccfba;
+$text-color-3: #14251e;
+$background-color: #121b17;
+$text-color-d: #eef5f1;
+$text-color: #dce8e3;
+$text-color-l: #a4b7ae;
+$text-background-color: rgba(#fff, .07);
+$header-text-color: $text-color;
+$header-background: #1a2521;
+$footer-text-color: $text-color;
+$footer-background: #1a2521;
+$border-color: #789486;
+$border-color-l: #34473e;
+$decorate-color: #a4b7ae;
+$select-color: rgba(#8ccfba, .3);
+$green: #9bcf86;
+$blue: #8dbdf0;
+$yellow: #e8ba83;
+$red: #eea3aa;
+$text-color-function: #14251e;
+
+@import "highlight/tomorrow/night";
+
+$surface-color: #1a2521;
+$surface-muted-color: #202e27;
+$surface-hover-color: #2b3d33;
+$on-primary-color: #14251e;
+$highlight-background: #18221e;
+$highlight-foreground: #dce8e3;
+$highlight-comment: #a4b7ae;
+@import "highlight/tomorrow/highlight";

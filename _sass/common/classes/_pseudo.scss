@@ -7,20 +7,21 @@
 }
 
 @mixin hover() {
-  .root[data-is-touch="false"] &:hover {
+  &:hover {
     @content;
   }
 }
 
 @mixin active() {
-  .root[data-is-touch] &.active,
-  .root[data-is-touch] &:active {
+  &.active,
+  &:active {
     @content;
   }
 }
 
 @mixin focus() {
-  .root[data-is-touch] &.focus {
+  &.focus,
+  &:focus-visible {
     @content;
   }
 }

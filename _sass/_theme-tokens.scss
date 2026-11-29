@@ -1,0 +1,22 @@
+@mixin theme-tokens {
+  // Sass colors bridge legacy components and runtime CSS custom properties.
+  $surface-color: #fff !default;
+  $surface-muted-color: #f0f5f2 !default;
+  $surface-hover-color: #e6efea !default;
+  $on-primary-color: $text-color-1 !default;
+
+  --background-color: #{$background-color};
+  --surface-color: #{$surface-color};
+  --surface-muted-color: #{$surface-muted-color};
+  --surface-hover-color: #{$surface-hover-color};
+  --text-color: #{$text-color};
+  // Historical -d references are descriptions/dates, not stronger headings.
+  --text-color-d: #{$text-color-l};
+  --heading-color: #{$text-color-d};
+  --primary-color: #{$main-color-1};
+  --on-primary-color: #{$on-primary-color};
+  --border-color: #{$border-color-l};
+  --control-border-color: #{$border-color};
+  --focus-color: #{$main-color-1};
+  --header-text-color: #{$header-text-color};
+}

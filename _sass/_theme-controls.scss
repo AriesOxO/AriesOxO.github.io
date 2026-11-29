@@ -1,0 +1,84 @@
+// One floating button cycles system, light, and dark without opening a menu.
+.theme-switcher {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 996;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  color: var(--text-color);
+  cursor: pointer;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .12);
+
+  &:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &__auto,
+  &__sun,
+  &__moon {
+    display: none;
+  }
+
+  &__auto {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &[data-mode="system"] .theme-switcher__auto,
+  &[data-mode="light"] .theme-switcher__sun,
+  &[data-mode="dark"] .theme-switcher__moon {
+    display: block;
+  }
+}
+
+html[data-theme] .theme-switcher {
+  display: flex;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+body {
+  color: var(--text-color);
+  background: var(--background-color);
+}
+
+.donate-qrcode-item img {
+  padding: .25rem;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button,
+  .tag-pill,
+  .photo-item img {
+    transition: none;
+  }
+}
+
+@media print {
+  html[data-theme] .theme-switcher {
+    display: none;
+  }
+}

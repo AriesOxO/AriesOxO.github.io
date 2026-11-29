@@ -105,7 +105,7 @@ html {
     padding: 0.35em 0.9em;
     background: $main-color-1;
     border-color: $main-color-1;
-    color: #fff;
+    color: var(--on-primary-color);
 
     .tag-pill__count { opacity: 0.85; }
 
@@ -127,7 +127,7 @@ html {
     &:hover {
       background: $main-color-3;
       border-color: $main-color-3;
-      color: #fff;
+      color: $text-color-3;
     }
   }
 
@@ -162,7 +162,7 @@ html {
   &.focus {
     background: $main-color-1 !important;
     border-color: $main-color-1 !important;
-    color: #fff !important;
+    color: var(--on-primary-color) !important;
   }
 }
 
@@ -211,7 +211,7 @@ html {
     &.active {
       background: $main-color-1;
       border-color: $main-color-1;
-      color: #fff;
+      color: var(--on-primary-color);
     }
   }
 }
@@ -697,7 +697,7 @@ pre {
   &:hover,
   &.donate-btn--active {
     background: var(--primary-color);
-    color: #fff;
+    color: var(--on-primary-color);
   }
 }
 
@@ -830,7 +830,7 @@ pre {
 
   &:hover {
     background: var(--primary-color);
-    color: #fff;
+    color: var(--on-primary-color);
   }
 }
 

@@ -52,11 +52,11 @@ $grid-columns: 12;
 @mixin make-grid() {
   $types: ("p");
   $directions: ("x", "y", "");
-  $spacers: (0, 1, 2, 3, 4, 5);
+  $spacer-steps: (0, 1, 2, 3, 4, 5);
 
   @each $type in $types {
     @each $direction in $directions {
-      @each $spacer in $spacers {
+      @each $spacer in $spacer-steps {
         @if $direction == "" {
           .grid--#{$type}-#{$spacer} {
             @include make-spacing("m", "", $spacer, true);

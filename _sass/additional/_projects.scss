@@ -195,7 +195,7 @@
 // -----------------------------------------------------------------------------
 .project-features {
   padding: 4rem 0;
-  background: #f5f7f9;
+  background: var(--surface-muted-color);
 }
 
 .project-features__grid {
@@ -210,8 +210,8 @@
   text-align: center;
   padding: 2rem 1.5rem;
   border-radius: 12px;
-  border: 1px solid #e8ecf0;
-  background: #fff;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
@@ -255,8 +255,8 @@
 // 6. 三栏文档布局
 // =============================================================================
 .project-doc {
-  background: #fff;
-  border-top: 1px solid #e8ecf0;
+  background: var(--surface-color);
+  border-top: 1px solid var(--border-color);
   position: relative;
 }
 
@@ -266,8 +266,8 @@
   width: 100%;
   padding: 0.8rem 1.2rem;
   border: none;
-  border-bottom: 1px solid #e8ecf0;
-  background: #f8fafb;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--surface-muted-color);
   color: var(--text-color);
   font-size: 0.9rem;
   font-weight: 500;
@@ -290,8 +290,8 @@
 // --- 左侧文档导航 ---
 .project-doc__nav {
   flex: 0 0 240px;
-  border-right: 1px solid #e8ecf0;
-  background: #f8fafb;
+  border-right: 1px solid var(--border-color);
+  background: var(--surface-muted-color);
 }
 
 .project-doc__nav-inner {
@@ -338,14 +338,14 @@
 
       &:hover {
         color: var(--text-color);
-        background: rgba(0, 0, 0, 0.03);
+        background: var(--surface-hover-color);
       }
     }
 
     &--active > a {
       color: var(--primary-color);
       border-left-color: var(--primary-color);
-      background: rgba(0, 0, 0, 0.03);
+      background: var(--surface-hover-color);
       font-weight: 500;
 
       i {
@@ -385,20 +385,20 @@
       font-size: 0.9rem;
 
       th {
-        background: #f5f7f9;
+        background: var(--surface-muted-color);
         font-weight: 600;
         text-align: left;
         padding: 0.6rem 1rem;
-        border-bottom: 2px solid #e8ecf0;
+        border-bottom: 2px solid var(--border-color);
       }
 
       td {
         padding: 0.6rem 1rem;
-        border-bottom: 1px solid #f0f2f5;
+        border-bottom: 1px solid var(--border-color);
       }
 
       tr:hover td {
-        background: #fafbfc;
+        background: var(--surface-hover-color);
       }
     }
   }
@@ -408,7 +408,7 @@
 .project-related-inline {
   margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 1px solid #e8ecf0;
+  border-top: 1px solid var(--border-color);
 
   h2 {
     margin-top: 0 !important;
@@ -427,8 +427,8 @@
   gap: 0.3rem;
   padding: 1rem 1.2rem;
   border-radius: 8px;
-  border: 1px solid #e8ecf0;
-  background: #fff;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
   text-decoration: none !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
@@ -454,7 +454,7 @@
 // --- 右侧目录 ---
 .project-doc__toc {
   flex: 0 0 200px;
-  border-left: 1px solid #e8ecf0;
+  border-left: 1px solid var(--border-color);
 }
 
 .project-doc__toc-inner {
@@ -568,7 +568,7 @@
 .project-cta {
   text-align: center;
   padding: 3.5rem 1.5rem;
-  background: #fff;
+  background: var(--surface-color);
 
   &__text {
     font-size: 1.15rem;
