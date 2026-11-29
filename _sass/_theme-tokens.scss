@@ -5,6 +5,16 @@
   $surface-hover-color: #e6efea !default;
   $on-primary-color: $text-color-1 !default;
 
+  // Compatibility aliases for article enhancements and the back-to-top button.
+  --page-bg: #{$background-color};
+  --card-bg: #{$surface-color};
+  --text-primary: #{$text-color-d};
+  --text-secondary: #{$text-color};
+  --text-muted: #{$text-color-l};
+  --border-color-l: #{$border-color-l};
+  --code-bg: #{$highlight-background};
+  --header-bg: #{$header-background};
+  --shadow-color: #{rgba(#000, .15)};
   --background-color: #{$background-color};
   --surface-color: #{$surface-color};
   --surface-muted-color: #{$surface-muted-color};

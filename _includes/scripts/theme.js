@@ -11,7 +11,8 @@
   }
 
   try {
-    var saved = window.localStorage.getItem(storageKey);
+    var saved = window.localStorage.getItem(storageKey) ||
+      window.localStorage.getItem('theme');
     if (valid(saved)) {
       preference = saved;
     }

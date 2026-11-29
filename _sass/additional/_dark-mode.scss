@@ -1,0 +1,35 @@
+// Theme palettes and switching now live in theme-tokens and theme-controls.
+// 返回顶部按钮
+.back-to-top {
+  position: fixed;
+  bottom: 72px;
+  left: 24px;
+  z-index: 9999;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--card-bg, #fff);
+  box-shadow: 0 2px 8px var(--shadow-color, rgba(0,0,0,0.1));
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary, #666);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s, box-shadow 0.2s;
+  pointer-events: none;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px var(--shadow-color, rgba(0,0,0,0.15));
+  }
+}

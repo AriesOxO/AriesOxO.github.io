@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync('_includes/scripts/theme.js', 'utf8');
 
-function browser({ saved = null, dark = false, blocked = false } = {}) {
+function browser({ saved = null, legacy = null, dark = false, blocked = false } = {}) {
   const events = {};
   const windowEvents = {};
   const attributes = {};
@@ -18,7 +18,7 @@ function browser({ saved = null, dark = false, blocked = false } = {}) {
     matches: dark,
     addEventListener(name, handler) { this.changed = handler; }
   };
-  const storage = new Map([['aries-theme', saved]]);
+  const storage = new Map([['aries-theme', saved], ['theme', legacy]]);
   const document = {
     documentElement: {
       setAttribute(name, value) { attributes[name] = value; }
@@ -138,4 +138,13 @@ test('clicks cycle auto, light, dark, auto with an accurate accessible label', (
   }
   assert.equal(page.attributes['data-theme'], 'dark');
   assert.match(page.controls[0].attributes['aria-label'], /当前：自动/);
+});
+
+test('legacy theme choices survive the upgrade without overriding new settings', () => {
+  const upgraded = browser({ legacy: 'dark' });
+  assert.equal(upgraded.window.siteTheme.preference, 'dark');
+  assert.equal(upgraded.attributes['data-theme'], 'dark');
+  const explicit = browser({ saved: 'system', legacy: 'dark' });
+  assert.equal(explicit.window.siteTheme.preference, 'system');
+  assert.equal(explicit.attributes['data-theme'], 'light');
 });

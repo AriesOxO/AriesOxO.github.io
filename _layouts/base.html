@@ -21,37 +21,6 @@ layout: none
       })(window, document, "clarity", "script", "jt895a00y4");
     </script>
   </head>
-  <script src="//code.jquery.com/jquery-latest.js"></script>
-  <script type="text/javascript">
-    /*富强民主文明和谐*/
-    var a_idx = 0;
-    jQuery(document).ready(function($) {
-      $("body").click(function(e) {
-        var a = new Array("富强", "民主", "文明", "和谐", "自由", "平等", "公正" ,"法治", "爱国", "敬业", "诚信", "友善", "手麻了", "歇会儿");
-        var $i = $("<span/>").text(a[a_idx]);
-        a_idx = (a_idx + 1) % a.length;
-        var x = e.pageX,
-          y = e.pageY;
-        $i.css({
-          "z-index": 9999,
-          "top": y - 20,
-          "left": x,
-          "position": "absolute",
-          "font-weight": "bold",
-          "color": "#ff6651"
-        });
-        $("body").append($i);
-        $i.animate({
-            "top": y - 180,
-            "opacity": 0
-          },
-          1500,
-          function() {
-            $i.remove();
-          });
-      });
-    });
-  </script>
   <body>
     <div class="root" data-is-touch="false">
       {{ content }}
@@ -59,6 +28,48 @@ layout: none
     </div>
     <script>
       {%- include scripts/common.js -%}
+    </script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      var a_idx = 0;
+      jQuery(document).ready(function($) {
+        $("body").click(function(e) {
+          var a = new Array("富强", "民主", "文明", "和谐", "自由", "平等", "公正" ,"法治", "爱国", "敬业", "诚信", "友善", "手麻了", "歇会儿");
+          var $i = $("<span/>").text(a[a_idx]);
+          a_idx = (a_idx + 1) % a.length;
+          var x = e.pageX,
+            y = e.pageY;
+          $i.css({
+            "z-index": 9999,
+            "top": y - 20,
+            "left": x,
+            "position": "absolute",
+            "font-weight": "bold",
+            "color": "#ff6651"
+          });
+          $("body").append($i);
+          $i.animate({
+              "top": y - 180,
+              "opacity": 0
+            },
+            1500,
+            function() {
+              $i.remove();
+            });
+        });
+      });
+    </script>
+    <button class="back-to-top d-print-none" id="backToTop" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button>
+    <script>
+      (function() {
+        var topBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+          topBtn.classList.toggle('visible', window.scrollY > 300);
+        });
+        topBtn.addEventListener('click', function() {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      })();
     </script>
   </body>
 </html>
