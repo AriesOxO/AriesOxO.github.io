@@ -35,6 +35,8 @@
     var theme = preference === 'system' ?
       (system.matches ? 'dark' : 'light') : preference;
     root.setAttribute('data-theme', theme);
+    var meta = document.querySelector && document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === 'dark' ? '#121b17' : '#fafdfc';
     window.siteTheme.current = theme;
     window.siteTheme.preference = preference;
     syncControls();

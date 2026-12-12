@@ -1,123 +1,91 @@
-.header {
-  background: $header-background;
+.mast, .endnote {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 92%;
+  max-width: 1080px;
+  padding: 1.1rem 0;
+  margin: auto;
+
+  nav {
+    display: flex;
+    gap: clamp(16px, 2.6vw, 36px);
+    margin: 0 16px 0 auto;
+  }
+
   a {
-    font-weight: map-get($base, font-weight);
-    text-decoration: none !important;
-    @include link-colors($header-text-color, $header-text-color);
+    padding: .4rem 0;
+    color: var(--text-color);
+    white-space: nowrap;
   }
-  .main {
-    @include flexbox();
-    @include media-breakpoint-down(md) {
-      @include flex-direction(column);
+
+  a:hover, [aria-current] {
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-underline-offset: .5rem;
+    text-decoration-thickness: 2px;
+  }
+
+  .brand {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  button {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: var(--text-color);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+  }
+
+  button:hover {
+    background: var(--surface-hover-color);
+  }
+
+  .skip {
+    position: fixed;
+    top: -6rem;
+    z-index: 999;
+    padding: 1rem;
+    background: var(--surface-color);
+
+    &:focus {
+      top: 0;
     }
   }
 }
 
-.header--dark {
-  @extend .text--dark;
-  background: rgba(#000, .15);
-  .navigation__item--active {
-    &::after {
-      @include split-line(bottom, 4px, $text-color-theme-dark);
-    }
-  }
+.endnote {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 2rem 0;
+  font-size: .9rem;
+  border-top: 1px solid var(--border-color);
 }
 
-.header--light {
-  @extend .text--light;
-  background: rgba(#fff, .15);
-  .navigation__item--active {
-    &::after {
-      @include split-line(bottom, 4px, $text-color-theme-light);
-    }
-  }
-}
+@media (max-width: 660px) {
+  .mast, .endnote {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: .7rem 0;
 
-.header__title {
-  @include menu(3, 0);
-  @include align-items(center);
-  @include flex-wrap(nowrap);
-  @include flex(1);
-  height: map-get($layout, header-height);
-  margin-right: map-get($spacers, 3);
-  white-space: nowrap;
-  @include media-breakpoint-down(md) {
-    height: auto;
-    margin-right: 0;
-  }
-  & > .header__brand {
-    @include flex(1);
-    @include media-breakpoint-down(md) {
-      height: map-get($layout, header-height-sm);
+    .brand {
+      margin-right: auto;
     }
-  }
-  & > .search-button {
-    display: none;
-    margin-left: map-get($spacers, 2);
-    @include media-breakpoint-down(md) {
-      @include flexbox();
-    }
-  }
-}
 
-.header__brand {
-  @include flexbox();
-  @include align-items(center);
-  & > svg {
-    width: map-get($base, font-size-h4) * 1.6;
-    height: map-get($base, font-size-h4) * 1.6;
-    margin-right: map-get($spacers, 3);
-    vertical-align: middle;
-    @include media-breakpoint-down(md) {
-      width: map-get($base, font-size-h4) * 1.2;
-      height: map-get($base, font-size-h4) * 1.2;
+    nav {
+      justify-content: space-between;
+      order: 3;
+      width: 100%;
+      margin: 0;
     }
-  }
-  & > a {
-    display: inline-block;
-    font-size: map-get($base, font-size-h4);
-    @include media-breakpoint-down(md) {
-      font-size: map-get($base, font-size-h4-small);
-    }
-  }
-}
-
-.navigation {
-  @include overflow(auto, "x");
-  & > ul {
-    height: map-get($layout, header-height);
-    padding-bottom: 0;
-    margin: 0;
-    @include media-breakpoint-down(md) {
-      padding-bottom: 4px;
-      margin: -4px 0 0 0;
-    }
-    @include menu(3, 2, nowrap);
-    @include align-items(center);
-    @include media-breakpoint-down(md) {
-      height: auto;
-    }
-    .search-button {
-      @include media-breakpoint-down(md) {
-        display: none;
-      }
-    }
-  }
-}
-
-.navigation__item {
-  &::after {
-    display: block;
-    margin-bottom: -4px;
-    content: "";
-    @include split-line(bottom, 4px, transparent);
-  }
-}
-.navigation__item--active {
-  a {
-    @include link-colors($header-text-color, $header-text-color);
-  }
-  &::after {
-    @include split-line(bottom, 4px, $main-color-1);
   }
 }

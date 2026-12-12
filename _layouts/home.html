@@ -1,41 +1,26 @@
 ---
-layout: articles
-titles:
-  # @start locale config
-  en      : &EN       Home
-  en-GB   : *EN
-  en-US   : *EN
-  en-CA   : *EN
-  en-AU   : *EN
-  zh-Hans : &ZH_HANS  主页
-  zh      : *ZH_HANS
-  zh-CN   : *ZH_HANS
-  zh-SG   : *ZH_HANS
-  zh-Hant : &ZH_HANT  主頁
-  zh-TW   : *ZH_HANT
-  zh-HK   : *ZH_HANT
-  ko      : &KO       홈
-  ko-KR   : *KO
-  fr      : &FR       Accueil
-  fr-BE   : *FR
-  fr-CA   : *FR
-  fr-CH   : *FR
-  fr-FR   : *FR
-  fr-LU   : *FR
-  tr      : &TR       Ana Sayfa
-  # @end locale config
+layout: page
 show_title: false
-articles:
-  data_source: paginator.posts
-  article_type: BlogPosting
-  show_cover: false
-  show_excerpt: true
-  show_readmore: true
-  show_info: true
 ---
 <div class="layout--home">
-  {%- include paginator.html -%}
+  {% if paginator.page == 1 %}{% include introduction.html %}{% endif %}
+  <div class="section-head">
+    {% if paginator.page == 1 %}<h2>最近更新</h2>{% else %}<h1>文章 · 第 {{ paginator.page }} 页</h1>{% endif %}
+    <a href="{{ '/archive.html' | relative_url }}">浏览 {{ site.posts.size }} 篇文章</a>
+  </div>
+  {% for post in paginator.posts %}
+    <article class="entry">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+      <div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        <p>{{ post.description | default: post.excerpt | strip_html | strip | truncate: 110 | escape }}</p>
+      </div>
+    </article>
+  {% endfor %}
+  {% include paginator.html %}
+  {% if paginator.page == 1 %}
+    <div class="section-head"><h2>生活随记</h2><a href="{{ '/memos.html' | relative_url }}">更多记录</a></div>
+    <p>合上电脑，我喜欢跑步、读书和拍照。偶尔也会在这里写几句做项目时的小发现。</p>
+    {% if site.data.photos.size > 0 %}<a href="{{ '/photography.html' | relative_url }}">看照片</a>{% endif %}
+  {% endif %}
 </div>
-<script>
-  {%- include scripts/home.js -%}
-</script>

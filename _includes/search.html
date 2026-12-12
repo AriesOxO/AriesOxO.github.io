@@ -1,20 +1,18 @@
-{%- include snippets/get-locale-string.html key='CANCEL' -%}
-{%- assign _locale_cancel = __return -%}
-{%- include snippets/get-locale-string.html key='SEARCH' -%}
-{%- assign _locale_search = __return -%}
-
-{%- if site.search.provider == 'google' -%}
-  <script>window.useDefaultSearchBox = false;</script>
-{%- endif -%}
-
 {%- if site.search.provider -%}
+  <dialog class="site-search" id="site-search" aria-label="站内搜索">
+    <div class="site-search__body">
+      <div class="site-search__header">
+        <strong>站内搜索</strong>
+        <button class="site-search__close" type="button">关闭</button>
+      </div>
+      {%- if site.search.provider == 'default' -%}
+        {%- include search-providers/default/search.html -%}
+      {%- elsif site.search.provider == 'google' -%}
+        {%- include search-providers/google-custom-search-engine/search.html -%}
+      {%- elsif site.search.provider == 'custom' -%}
+        {%- include search-providers/custom/search.html -%}
+      {%- endif -%}
+    </div>
+  </dialog>
   <script>{%- include scripts/components/search.js -%}</script>
-{%- endif -%}
-
-{%- if site.search.provider == 'default' -%}
-  {%- include search-providers/default/search.html -%}
-{%- elsif site.search.provider == 'google' -%}
-  {%- include search-providers/google-custom-search-engine/search.html -%}
-{%- elsif site.search.provider == 'custom' -%}
-  {%- include search-providers/custom/search.html -%}
 {%- endif -%}

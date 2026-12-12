@@ -45,7 +45,7 @@
 
           {%- for _tag in include.article.tags -%}
             {%- assign _tag_path = __return -%}
-            {%- assign _tag_encode = _tag | strip | url_encode } -%}
+            {%- assign _tag_encode = _tag | strip | url_encode -%}
             <li>
               <a class="button button--secondary button--pill button--sm"
                 href="{{ _tag_path | append: _tag_encode | replace: '//', '/' }}">{{ _tag }}</a>
@@ -57,13 +57,13 @@
       {%- if _show_author or _show_date or _pageview -%}
         <ul class="right-col menu">
           {%- if _show_author  -%}
-            <li><i class="fas fa-user"></i> <span>{{ _author.name }}</span></li>
+            <li><span>{{ _author.name }}</span></li>
           {%- endif -%}
 
           {%- if _show_date -%}
             <li>
               {%- include snippets/get-locale-string.html key='ARTICLE_DATE_FORMAT' -%}
-              <i class="far fa-calendar-alt"></i> <span>{{ include.article.date | date: __return }}</span>
+              <time>{{ include.article.date | date: "%Y-%m-%d" }}</time>
             </li>
           {%- endif -%}
 
@@ -71,7 +71,7 @@
             {%- assign _words = include.article.content | number_of_words: "cjk" -%}
             {%- assign _reading_time = _words | divided_by: 300 -%}
             {%- if _reading_time < 1 -%}{%- assign _reading_time = 1 -%}{%- endif -%}
-            <li><i class="far fa-clock"></i> {{ _reading_time }} 分钟阅读</li>
+            <li>{{ _reading_time }} 分钟阅读</li>
           {%- endif -%}
 
           {%- if _pageview -%}

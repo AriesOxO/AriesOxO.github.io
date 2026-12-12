@@ -3,10 +3,13 @@ title: "fnOS 风扇控制开发日志（二）：架构设计与核心实现"
 date: 2026-03-29
 categories: [Python, NAS, 开发记录]
 tags: [fnOS, 风扇控制, 架构设计, hwmon, sysfs, 开发日志]
-description: "聊聊 fnOS-fan-control 的架构设计：为什么 sysfs 就是最好的抽象层，如何用线性插值实现平滑温控，以及 Web 管理界面的实现细节。"
+project: fnos-fan-control
+series: fnOS 风扇控制开发日志
+series_order: 2
+description: "从 hwmon 通道探测到分区配置，拆解 fnOS 风扇控制器的温度读取、曲线插值和异常处理，区分运行时兼容与落盘迁移。"
 ---
 
-上一篇聊了为什么要做这个项目。这一篇进入技术细节——架构怎么设计的，核心模块怎么实现的，踩了哪些坑。
+一块主板上可能有两颗风扇芯片，而且它们都叫自己的第一个通道 `pwm1`。这篇拆开控制器的三个步骤，看看它怎么识别通道、把温度换算成 PWM 占空比，再把设置保存到正确的区域。
 
 <!--more-->
 
@@ -33,49 +36,37 @@ class NCT6776Driver(FanDriver): ...
 └── temp1_label     # 温度标签
 ```
 
-**我要做的不是再写一层抽象，而是直接用好 sysfs 这个现成的抽象层。**
+所以我把通道管理建立在这组文件接口上。
 
 ### 硬件探测的实现
 
-`hardware.py` 的核心函数 `detect_hwmon_paths()` 做的事情很简单：扫描所有 hwmon 设备，找到有 `pwm` 文件的就认为可以控制。
+`Hardware.detect_hwmon_paths()` 扫描 hwmon 目录，把 CPU 传感器、硬盘传感器和 PWM 控制芯片分别记录下来。探测 PWM 时，程序检查 `pwm1` 到 `pwm8`，再看有没有同编号、能读到正转速的 `fanN_input`。
+
+探测完所有芯片，才知道有没有重名的通道。下面是 `_build_channel_index()` 的命名规则，略去了转速映射。
 
 ```python
-def detect_hwmon_paths():
-    """扫描 /sys/class/hwmon，返回所有可控风扇通道"""
-    channels = {}
-    for hwmon_dir in Path('/sys/class/hwmon').iterdir():
-        # 找到所有 pwmN 文件
-        for pwm_file in sorted(hwmon_dir.glob('pwm[0-9]*')):
-            if pwm_file.name.endswith('_enable'):
-                continue
-            channel_name = pwm_file.name  # pwm1, pwm2, ...
-            # 多芯片时加前缀避免冲突
-            if channel_name in channels:
-                chip_name = (hwmon_dir / 'name').read_text().strip()
-                channel_name = f"{chip_name}_{channel_name}"
-            channels[channel_name] = {
-                'pwm_path': str(pwm_file),
-                'enable_path': str(pwm_file) + '_enable',
-                'chip': chip_name
-            }
-    return channels
+channels = [ch for chip in chips for ch in chip["pwm_channels"]]
+has_conflict = len(channels) != len(set(channels))
+for index, chip in enumerate(chips):
+    prefix = f"chip{index}_" if has_conflict else ""
+    chip["global_pwm_channels"] = [
+        prefix + ch for ch in chip["pwm_channels"]
+    ]
 ```
 
-这个设计的好处是**对未知芯片天然兼容**——只要内核驱动加载了，hwmon 接口就在那里，我不需要提前知道用户的硬件型号。
+这样一来，只有一颗芯片的机器可以沿用 `pwm1`。两颗芯片同时提供 `pwm1` 时，配置里就能分别指定 `chip0_pwm1` 和 `chip1_pwm1`。探测到文件后，还要确认驱动支持写入，以及对应风扇能正常响应。
 
 ### 温度读取的优先级策略
 
 CPU 温度的读取需要一点技巧。不同平台的温度 label 不一样：
 
-| 平台 | 首选 label | 备选 |
-|------|-----------|------|
-| Intel | Package id 0 | Core 0 |
-| AMD | Tdie | Tctl |
-| ARM | cpu_thermal | thermal_zone |
+| 驱动 | 依次匹配的标签 |
+|------|---------------|
+| coretemp | Package id |
+| k10temp | Tdie、Tccd1、Tctl |
+| zenpower | Tdie、SVI2_P_Core |
 
-代码会按优先级扫描 label，找到第一个匹配的就用。读不到就返回 `None`，由上层决定如何处理。
-
-硬盘温度走 `drivetemp` 内核模块，安装时自动 `modprobe drivetemp`，之后硬盘温度就出现在 hwmon 里了。
+匹配不到时尝试 `temp1_input`，`cpu_thermal` 也走这条路径。硬盘读数来自 `drivetemp`，安装脚本会配置开机加载该模块。
 
 ## 温控核心：线性插值 + 多层保护
 
@@ -108,7 +99,7 @@ def interpolate(temp, curve):
             return p0 + ratio * (p1 - p0)
 ```
 
-这样风扇转速会随温度**平滑过渡**，不会出现突然加速的情况。
+例如 55°C 在 50°C 和 65°C 之间，走过了这段区间的三分之一。插值得到 50% 的 PWM 占空比，写入前还要换算到 0–255。风扇实际转速则由转速传感器反馈。
 
 ### 控制循环
 
@@ -124,13 +115,13 @@ def interpolate(temp, curve):
 
 这是整个项目最重要的部分。硬件控制程序如果出问题，后果可能是硬件损坏。我设计了 5 层保护：
 
-**第一层：绝对最低转速**
+**第一层：PWM 输出下限**
 
 ```python
-ABSOLUTE_MIN_PWM = 26  # 约 10%，风扇不会完全停转
+ABSOLUTE_MIN_PWM = 26  # 约为满量程的 10%
 ```
 
-无论用户怎么配置，PWM 值永远不会低于 26。
+程序给 PWM 指令设了下限。不同风扇的起转要求有差异，实际运行还要检查 RPM。
 
 **第二层：温度读取失败保护**
 
@@ -151,11 +142,11 @@ ABSOLUTE_MIN_PWM = 26  # 约 10%，风扇不会完全停转
 
 **第五层：看门狗**
 
-主进程之外有一个独立的 Bash 看门狗进程。如果主进程意外崩溃，看门狗会在 5 秒内检测到并恢复 `pwm_enable=2`，让 BIOS 接管风扇控制。
+主进程之外有一个独立的 Bash 看门狗进程。如果主进程意外崩溃，看门狗每隔 5 秒检查一次进程，检测到退出后尝试恢复 `pwm_enable=2`，让 BIOS 接管风扇控制。
 
 ```
 正常退出：SIGTERM → cleanup() → restore_safe_state()
-异常崩溃：看门狗 5s 内检测 → restore_safe_state()
+异常崩溃：看门狗轮询检测 → restore_safe_state()
 卸载：uninstall 脚本 → 扫描恢复所有 pwm_enable=2
 ```
 
@@ -180,7 +171,7 @@ POST /api/auth/login     # 登录认证
 
 ### 前端：单文件 SPA
 
-整个前端是一个 `index.html` 文件，约 2000 行，包含 HTML + CSS + JavaScript。
+整个前端是一个 `index.html` 文件，包含 HTML + CSS + JavaScript。
 
 页面结构：
 
@@ -232,7 +223,7 @@ POST /api/auth/login     # 登录认证
       "channels": ["pwm1"],
       "temp_source": "cpu",
       "mode": "auto",
-      "curve": [...]
+      "curve": [{"temp": 30, "pwm_percent": 25}, {"temp": 70, "pwm_percent": 90}]
     },
     {
       "id": "zone_disk",
@@ -240,17 +231,19 @@ POST /api/auth/login     # 登录认证
       "channels": ["pwm2"],
       "temp_source": "disk",
       "mode": "auto",
-      "curve": [...]
+      "curve": [{"temp": 30, "pwm_percent": 25}, {"temp": 70, "pwm_percent": 90}]
     }
   ]
 }
 ```
 
-`config_manager.py` 在运行时自动将 v1 格式包装成单区域的 v2 格式，**不改写配置文件**。这样老用户升级后配置文件不变，程序内部统一用 zones 格式处理。
+`normalize_config()` 可以把旧配置临时包装为单区结构，读取时不改文件。第一次调用 `update_zone()` 更新区域时，配置管理器会把 `zones` 保存到磁盘。即使只有一个风扇区域，切换模式也可能触发这次迁移。
+
+后来我遇到一个和这个细节有关的问题。界面还在提交全局曲线，控制循环却已经在读区域曲线。我在[第四篇修复记录]({% post_url 2026-12-13-fnos-fan-control-v1.1.3-fixes %})里写了如何复现和验证。
 
 ## 下一篇预告
 
-最后一篇聊多设备适配的实战经验：不同芯片的坑、FPK 打包的注意事项、测试策略，以及项目的整体复盘。
+下一篇聊多设备适配的实战经验：不同芯片的坑、FPK 打包的注意事项、测试策略，以及项目的整体复盘。
 
 ---
 

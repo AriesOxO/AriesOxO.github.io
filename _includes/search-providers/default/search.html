@@ -1,18 +1,14 @@
-<div class="search search--dark">
-  <div class="main">
-    <div class="search__header">{{ _locale_search }}</div>
-    <div class="search-bar">
-      <div class="search-box js-search-box">
-        <div class="search-box__icon-search"><i class="fas fa-search"></i></div>
-        <input type="text" />
-        <div class="search-box__icon-clear js-icon-clear">
-          <a><i class="fas fa-times"></i></a>
-        </div>
-      </div>
-      <button class="button button--theme-dark button--pill search__cancel js-search-toggle">
-        {{ _locale_cancel }}</button>
-    </div>
-    <div class="search-result js-search-result"></div>
-  </div>
+<div class="search-box js-search-box">
+  <input type="search" name="q" aria-label="搜索文章和项目"
+    placeholder="搜索文章和项目，如 fnOS…" autocomplete="off"
+    spellcheck="false" enterkeyhint="search" aria-controls="search-results">
+  <button type="button" class="search-box__clear" hidden>清空</button>
 </div>
-<script>{%- include search-providers/default/search.js -%}</script>
+<p class="search-status" role="status" aria-live="polite"></p>
+<span class="search-announce" aria-live="polite"></span>
+<button type="button" class="search-retry" hidden>重新加载</button>
+<div class="search-result js-search-result" id="search-results"></div>
+<script>
+  {%- include search-providers/default/search-data.js -%}
+  {%- include search-providers/default/search.js -%}
+</script>

@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: Limit分页重复数据问题分析
+title: "MySQL 分页导出重复了，为什么 DISTINCT 也没用？"
 categories:
   - 后端
   - 数据库
@@ -9,62 +9,50 @@ tags:
   - mysql
   - 分页
   - limit
+description: "单页查不到重复，拼起来却少了一条。用四个业务键区分去重、稳定排序和翻页期间的数据变化。"
+last_modified_at: 2026-12-13
 ---
 
-## 问题原因
-- 在进行一次数据导出的过程中，发现导出的数据包含重复数据，sql查询使用group进行分组子查询
-  之后再使用limit进行分组。业务上需要联表可能会出现重复数据，在单表上进行测试，分组根据唯一索引进行数据分组，
-  测试数据保证数据唯一。<br>
-- 问题sql如下：
-``` sql
-SELECT
-  *
-FROM
-    ( SELECT * FROM testTable GROUP BY testKey ) test
-  LIMIT 100,20
-```
-SQL获取testTable表中的数据并且根据testKey去重复，最后再获取分页数据的数据。验证过程中发现，使用distinct
-去重复数据再分页问题依旧。<br>
-- 问题SQL如下：
-``` sql
-	SELECT
-    *
-  FROM
-    ( SELECT DISTINCT testKey FROM testTable GROUP BY testKey ) test
-    LIMIT 100,5
+一次分批导出里，我给联表结果加了分组，又换成 DISTINCT。每页的数据单独看都没问题，拼起来却有重复。用四个假想的业务键和两次查询，就能看清问题出在哪里。
+
+<!--more-->
+
+## 两页各自唯一，拼起来为什么重复
+
+假设去重后只剩下 A、B、C、D，每页取两条。下面是一种可能的结果，
+用来说明缺少固定顺序时的问题。
+
+| 查询 | 这一次的完整顺序 | 按偏移量取到的内容 |
+| --- | --- | --- |
+| 第 1 页 | A、B、C、D | A、B |
+| 第 2 页 | C、A、B、D | B、D |
+
+两次查询各自都没有重复，但第二次查询跳过前两行后，B 又被取到，C 却漏了。
+问题发生在两次查询之间。
+
+## 在最终取页的位置明确顺序
+
+这次需要的是唯一的业务键，可以直接写出要导出的列。
+
+```sql
+SELECT DISTINCT testKey
+FROM testTable
+ORDER BY testKey
+LIMIT 100, 5;
 ```
 
-## 问题分析
-MySQL LIMIT 子句简介
-limit：子句用于select中，对输出结果集的行数进行约束，limit接收2个参数，但通常只用一个，两个参数都是整型数字。
+这个查询先得到不同的 `testKey`，按该键排序，再跳过前 100 行取至多 5 行。
+如果需要按时间排序，同一秒可能有多条记录，可以再加一个唯一键来决定并列记录的先后。
+如果需要导出同一键下的一整行，还得先定义业务上选哪一行，例如最后更新的记录。
 
-<br>以下是两个参数的说明：
+## 还有一种重复来自数据变化
 
-``` sql
-SELECT
-  column1,column2,...
-  FROM
-  table
-  LIMIT offset , count;
-```
-<br>参数:
-<br>The offset 是返回集的初始标注，起始点是0，不是1哦
-- 在google查找一番之后，limit分页数据不保证数据唯一，也就是在分页的过程中，由于顺序的不确定性可能会导致
-  将已经分页过的数据再次分页到新的数据集之中，可以保证当前分页数据集唯一，但是将每一个数据集也就是页数据汇总之后，会发现
-  其中包含有重复数据。呐如何解决这个问题呢？
+假设上一页读到 A、B。下一次查询前，A 前面插入了一条新记录。
+即便排序规则完全相同，跳过两条记录后仍可能再次读到 B。
 
-## 问题解决
-- limit获取按照不同的数据间距获取不同长度的数据，之所以重复是因为顺序不稳定，在确定顺序之后再去分页，呐这个问题就解决了
-  ，上面的需求，第一步先去重,group by 或者 distinct,然后再进行order by 排序，排序字段必须唯一，最后再分页
-  即可。
-- <br>参考sql：
-``` sql
-SELECT
-  *
-FROM
-    ( SELECT * FROM testTable GROUP BY testKey ) test
-ORDER BY
-  test.testKey
-  LIMIT 100,5
-```
-## [参考文章](https://zhuanlan.zhihu.com/p/359315847#:~:text=MySQL%E4%BD%BF%E7%94%A8limit%E8%BF%9B%E8%A1%8C%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2%E6%97%B6%EF%BC%8C%E5%8F%AF%E8%83%BD%E4%BC%9A%E5%87%BA%E7%8E%B0%E9%87%8D%E5%A4%8D%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%8F%AF%E4%BB%A5%E9%80%9A%E8%BF%87%E5%8A%A0%E4%B8%8Aorder%20by%E5%AD%90%E5%8F%A5%E5%B9%B6%E4%BF%9D%E8%AF%81%E6%8E%92%E5%BA%8F%E5%AD%97%E6%AE%B5%E7%9A%84%E5%94%AF%E4%B8%80%E6%80%A7%E6%9D%A5%E8%A7%A3%E5%86%B3%E3%80%82,%E7%BC%96%E8%BE%91%E4%BA%8E%202021-03-24%2018%3A25)
+对于导出任务，我会分别检查每次查询的排序是否唯一，以及整个导出期间是否读取同一批数据。
+前者决定顺序，后者决定哪些记录应该出现在最终文件里。
+
+[原文参考资料](https://zhuanlan.zhihu.com/p/359315847)
+
+同样是分批导出，若结果正确却迟迟不返回，可以继续看[循环里的重复查询]({% post_url 2025-02-17-记一次性能优化 %})。

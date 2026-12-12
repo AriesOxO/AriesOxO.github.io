@@ -1,4 +1,9 @@
-{%- if page.sidebar.nav -%}
+{% if page.project %}
+  {% assign previous_number = page.series_order | minus: 1 %}
+  {% assign next_number = page.series_order | plus: 1 %}
+  {% assign _previous = parts | where: 'series_order', previous_number | first %}
+  {% assign _next = parts | where: 'series_order', next_number | first %}
+{% elsif page.sidebar.nav %}
   {%- assign _sidebar_nav = site.data.navigation[page.sidebar.nav] -%}
   {%- if _sidebar_nav -%}
     {%- assign _find_cur = false -%}

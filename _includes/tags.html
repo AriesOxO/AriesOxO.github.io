@@ -1,73 +1,21 @@
-{%- assign _tags_by_count = site.tags | sort -%}
-
-<div class="site-tags js-tags">
-  {%- comment -%} 全部按钮 {%- endcomment -%}
-  <div class="tags-controls">
-    <button type="button" class="button button--secondary button--pill tag-button tag-button--all" data-encode="">
-      全部<div class="tag-button__count">{{ site.posts | size }}</div>
-    </button>
+<form class="archive-filters" aria-label="筛选文章" hidden>
+  <div class="archive-keyword">
+    <input type="search" name="q" aria-label="搜索文章"
+      placeholder="搜索标题、标签和摘要…" autocomplete="off">
+    <button type="submit">查找</button>
   </div>
-
-  {%- comment -%} 热门标签（≥3篇） {%- endcomment -%}
-  {%- assign _hot_count = 0 -%}
-  {%- for _tag in _tags_by_count -%}
-    {%- if _tag[1].size >= 3 -%}
-      {%- assign _hot_count = _hot_count | plus: 1 -%}
-    {%- endif -%}
-  {%- endfor -%}
-
-  {%- if _hot_count > 0 -%}
-  <div class="tags-section">
-    <div class="tags-section__label">🔥 热门标签</div>
-    <ul class="tags-section__list tags-section__list--hot">
-      {%- for _tag in _tags_by_count -%}
-        {%- if _tag[1].size >= 3 -%}
-          {%- if _tag[1].size >= 6 -%}
-            {%- assign _tier = 'hot-1' -%}
-          {%- else -%}
-            {%- assign _tier = 'hot-2' -%}
-          {%- endif -%}
-          <li><button type="button" class="tag-pill tag-pill--{{ _tier }}" data-encode="{{ _tag[0] | strip | url_encode }}">
-            {{ _tag[0] | strip }} <span class="tag-pill__count">{{ _tag[1].size }}</span>
-          </button></li>
-        {%- endif -%}
-      {%- endfor -%}
-    </ul>
+  <div class="archive-selects">
+    <select name="category" aria-label="分类"><option value="">全部分类</option></select>
+    <select name="project" aria-label="项目">
+      <option value="">全部项目</option>
+      {% assign projects = site.projects | sort: 'order' %}
+      {% for project in projects %}
+        <option value="{{ project.slug | escape }}">{{ project.title | escape }}</option>
+      {% endfor %}
+    </select>
+    <select name="series" aria-label="系列"><option value="">全部系列</option></select>
+    <select name="year" aria-label="年份"><option value="">全部年份</option></select>
+    <select name="tag" aria-label="标签"><option value="">全部标签</option></select>
   </div>
-  {%- endif -%}
-
-  {%- comment -%} 其余标签（<3篇） {%- endcomment -%}
-  {%- assign _rest_count = 0 -%}
-  {%- for _tag in _tags_by_count -%}
-    {%- if _tag[1].size < 3 -%}
-      {%- assign _rest_count = _rest_count | plus: 1 -%}
-    {%- endif -%}
-  {%- endfor -%}
-
-  {%- if _rest_count > 0 -%}
-  <div class="tags-section">
-    <button type="button" class="tags-section__toggle js-tags-toggle">
-      <span class="tags-section__label">📑 更多标签</span>
-      <span class="tags-section__badge">{{ _rest_count }}</span>
-      <span class="tags-section__arrow js-tags-arrow">▶</span>
-    </button>
-    <ul class="tags-section__list tags-section__list--rest js-tags-rest" style="display:none;">
-      {%- assign _sorted_rest = _tags_by_count -%}
-      {%- for _tag in _sorted_rest -%}
-        {%- if _tag[1].size < 3 and _tag[1].size >= 2 -%}
-          <li><button type="button" class="tag-pill tag-pill--warm" data-encode="{{ _tag[0] | strip | url_encode }}">
-            {{ _tag[0] | strip }} <span class="tag-pill__count">{{ _tag[1].size }}</span>
-          </button></li>
-        {%- endif -%}
-      {%- endfor -%}
-      {%- for _tag in _sorted_rest -%}
-        {%- if _tag[1].size < 2 -%}
-          <li><button type="button" class="tag-pill tag-pill--cool" data-encode="{{ _tag[0] | strip | url_encode }}">
-            {{ _tag[0] | strip }}
-          </button></li>
-        {%- endif -%}
-      {%- endfor -%}
-    </ul>
-  </div>
-  {%- endif -%}
-</div>
+  <div class="archive-hot" role="group" aria-label="热门标签"></div>
+</form>

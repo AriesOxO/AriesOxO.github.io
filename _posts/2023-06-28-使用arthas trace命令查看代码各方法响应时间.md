@@ -9,7 +9,6 @@ tags:
 - arthas
 - shell
 ---
-# arthas trace 命令查看代码各方法响应时间
 问题来了：
 1. 如何在线上系统运行的情况下定位问题代码？
 2. 如何避免修改原代码来定位问题代码？
@@ -55,12 +54,12 @@ arthas 还可以生成火焰图，我们本文不做详述。
 下载 arthas 后，命令打开对应文件夹，使用以下命令，即可启动 arthas：
 
 ```shell
-shell
-复制代码
 java -jar arthas-boot.jar
 ```
 
-![](../assets/static/QGUgbgvibo6TOmxCUZqccpvpnDe.webp)
+启动后，在列表中选择要分析的 Java 进程。
+
+![Arthas 启动界面](/assets/static/QGUgbgvibo6TOmxCUZqccpvpnDe.webp)
 
 ## trace 命令
 
@@ -82,13 +81,13 @@ trace com.xxxx.productmanage.ProductManageController index
 
 效果如图：
 
-![]({{ site.url }}/assets/static/WMwEbhGSkoYXaaxOlMGcvJb7nPe.webp)
+![](/assets/static/WMwEbhGSkoYXaaxOlMGcvJb7nPe.webp)
 
 我们请求 `index()` 方法对应的接口：浏览器刷新指定页面。
 
 查看命令行输出：
 
-![]({{ site.url }}/assets/static/Jd3MbtaM7obM2QxSEPzcN4Akn8d.webp)
+![](/assets/static/Jd3MbtaM7obM2QxSEPzcN4Akn8d.webp)
 
 可以清晰的看到各个方法的执行时间（貌似是命令行语言设置问题导致有些符号异常），如此，我们便可以轻松的定位到方法的执行时间。
 
@@ -124,7 +123,7 @@ Press Q or Ctrl+C to abort.Affect(class count: 2 , method count: 2) cost in 147 
 
 截图如下：
 
-![]({{ site.url }}/assets/static/WklhbDvqyowYsXxE9NScsj3YnDh.webp)
+![](/assets/static/WklhbDvqyowYsXxE9NScsj3YnDh.webp)
 
 #### 方法 2
 

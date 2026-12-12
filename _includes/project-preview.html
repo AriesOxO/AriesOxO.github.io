@@ -1,0 +1,11 @@
+{% if work.preview %}
+  <img class="work-shot" src="{{ work.preview | relative_url }}"
+    alt="{{ work.preview_alt | escape }}" {% unless include.hero %}loading="lazy"{% endunless %}>
+{% else %}
+  <span class="terminal" aria-label="终端示例">
+    <span aria-hidden="true">● ● ●</span>
+    <span><b>$</b> piz 查看磁盘使用情况</span>
+    <b>➜ df -h</b>
+    <span>[Y] 执行　[n] 取消　[e] 编辑</span>
+  </span>
+{% endif %}

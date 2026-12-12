@@ -3,12 +3,17 @@ title: "piz 开发日志（五）：跨平台工程化实践"
 date: 2026-03-17
 categories: [Rust, CLI, Engineering]
 tags: [piz, rust, cross-platform, ci, testing, 开发日志]
-description: "piz 开发日志最终篇。讲解 Windows 编码处理、Shell 集成的 eval 模式设计、SQLite 缓存系统、CI/CD 流水线、测试体系和自动更新机制。"
+project: piz
+series: piz 开发日志
+series_order: 5
+description: "从中文终端乱码到命令缓存，记录 piz 怎样处理不同平台的差异，以及为什么要分开看自动化测试与发布构建。"
 ---
 
-# piz 开发日志（五）：跨平台工程化实践
+在 Windows 上，命令能运行，中文结果却可能读不出来。换到另一个 Shell，命令执行成功，当前目录却没变。下面从这两个现象出发，回顾 piz 最初五篇开发日志里的工程实践。
 
-> 这是 piz 开发日志系列的最后一篇。一个 CLI 工具要在三个平台上稳定运行，需要处理大量的工程细节。
+<!--more-->
+
+> 本文记录 [piz](/projects/piz/) 到 v0.2.6 为止的设计。后续变化见[缓存设计番外]({% post_url 2026-12-13-piz-cache %})。
 
 ## Windows 编码：GBK 的噩梦与非侵入式解决方案
 
@@ -185,7 +190,7 @@ Invoke-Expression (piz init powershell | Out-String)
 | 特性 | SQLite | 文件系统 | JSON |
 |------|--------|----------|------|
 | 原子写入 | 天然支持 | 需要 rename trick | 全文重写 |
-| TTL + LRU | SQL 查询 | 需要自己实现 | 需要自己实现 |
+| 有效期与容量限制 | SQL 查询 | 需要自己实现 | 需要自己实现 |
 | 模糊搜索 | LIKE 查询 | 遍历文件名 | 遍历数组 |
 | 并发安全 | 内置文件锁 | 需要外部锁 | 需要外部锁 |
 | 编译成本 | rusqlite/bundled | 零 | 零 |
@@ -231,7 +236,7 @@ Key = SHA256( query.trim().to_lowercase() + "|" + os + "|" + shell )
 
 ### 淘汰策略
 
-双重淘汰：TTL 过期 + LRU 驱逐。
+v0.2.6 同时限制缓存的保存时间和条目数量。
 
 ```
 数据库打开时：
@@ -245,7 +250,9 @@ Key = SHA256( query.trim().to_lowercase() + "|" + os + "|" + shell )
         )
 ```
 
-打开数据库时清理过期条目，写入时检查总量并 LRU 驱逐。这保证了缓存不会无限增长。
+这里排序用的是写入时间 `created_at`。命中时不会刷新访问时间，因此一条很早写入、每天都在使用的命令，也可能先被淘汰。
+
+**后续变化**　v0.3.3 把模型和包管理器加入缓存键，默认有效期改为 48 小时。具体例子见[缓存设计番外]({% post_url 2026-12-13-piz-cache %})。
 
 ## 国际化：编译时保证的零成本方案
 
@@ -307,7 +314,7 @@ cargo test test_cache         # 运行缓存相关
 - 12 种注入模式各自的正反例
 - 19 种危险模式 + 25 种警告模式的匹配
 - 4 级响应解析回退
-- 缓存 CRUD + TTL + LRU
+- 缓存 CRUD + 有效期与容量限制
 - 修复响应解析
 - 国际化完整性
 - 配置序列化/反序列化
@@ -315,16 +322,7 @@ cargo test test_cache         # 运行缓存相关
 
 ### CI 流水线
 
-CI 在三个平台上运行：
-
-```yaml
-jobs:
-  lint:        # Ubuntu - fmt + clippy
-  test-linux:  # Ubuntu - cargo test
-  test-win:    # Windows - cargo test
-```
-
-macOS 测试在 v0.2.5 后被移除——因为没有 macOS 特有的平台代码（条件编译只区分 Windows 和非 Windows），在 Linux 上的测试已经覆盖了所有非 Windows 路径。
+[v0.2.6 的 CI 配置](https://github.com/AriesOxO/piz/blob/v0.2.6/.github/workflows/ci.yml)把任务拆成两组。Ubuntu 负责格式和静态检查，Ubuntu 和 Windows 分别编译并跑测试。macOS 出现在发布构建里，单凭构建成功还不能证明测试在 macOS 上全部通过。
 
 CI 的关键要求：
 - `cargo fmt --all -- --check`：代码格式必须一致
@@ -431,7 +429,7 @@ base_url = "https://api.openai.com"
 | regex | 正则表达式（安全检测、响应解析） |
 | anyhow + thiserror | 错误处理组合：anyhow 用于应用层，thiserror 用于库层 |
 | indicatif | 进度条和加载动画 |
-| async-trait | 异步 Trait 支持（稳定版 Rust 还不原生支持） |
+| async-trait | 为后端对象提供统一的异步调用接口 |
 
 特别说明 **reqwest 选择 rustls 而不是 native-tls**：native-tls 在 Linux 上依赖 OpenSSL，交叉编译（特别是 ARM64）时经常出问题。rustls 是纯 Rust 实现的 TLS，编译简单。
 
@@ -459,10 +457,3 @@ base_url = "https://api.openai.com"
 5. **编译器是最好的测试工具**——108 个翻译字段、12 种注入模式，漏了哪个编译器直接告诉你
 
 后续的计划包括：更多 LLM 后端支持、TUI 界面、插件系统等。欢迎在 GitHub 上提 issue 或 PR。
-
----
-
-*本文是 piz 开发日志系列的第 5 篇（完结），共 5 篇。*
-
-项目地址：[GitHub](https://github.com/AriesOxO/piz) 
-感谢阅读！如果觉得有用，给个 Star 就是最大的鼓励。

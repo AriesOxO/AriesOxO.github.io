@@ -14,14 +14,15 @@
 {%- assign _license = __return -%}
 
 <footer class="article__footer">
-  {%- if page.modify_date -%}
+  {% assign updated = page.last_modified_at | default: page.modify_date %}
+  {%- if updated -%}
     {%- include snippets/get-locale-string.html key='ARTICLE_DATE_FORMAT' -%}
     {%- assign _locale_date_format = __return -%}
 
     {%- include snippets/get-locale-string.html key='LAST_UPDATED' -%}
     {%- assign _locale_last_update = __return -%}
     <span>{{ _locale_last_update }}
-      <time itemprop="dateModified" datetime="{{ page.modify_date | date_to_xmlschema }}">{{ page.modify_date | date: _locale_date_format }}</time>
+      <time itemprop="dateModified" datetime="{{ updated | date_to_xmlschema }}">{{ updated | date: _locale_date_format }}</time>
     </span>
   {%- elsif page.date -%}
     <meta itemprop="dateModified" content="{{ page.date | date_to_xmlschema }}">
@@ -52,5 +53,4 @@
     {%- endif -%}
     <div class="article__license">{%- include article/footer/license.html license=_license_data -%}</div>
   {%- endif -%}
-  <script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/hijiki.model.json"},"display":{"position":"right","width":150,"height":300},"mobile":{"show":true},"log":false});</script></body>
 </footer>

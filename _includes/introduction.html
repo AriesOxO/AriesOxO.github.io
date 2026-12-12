@@ -1,0 +1,27 @@
+<section class="studio">
+  <div>
+    <h1>嗨，我是 meow<span>。</span></h1>
+    <p>我做 Java 后端，也用 Rust 和 Python 写工具。<br>这里记录我怎么让数据导出更快，让终端听懂人话，让家里的 NAS 安静一点。</p>
+    <div class="work-actions">
+      <a class="solid" href="#projects">看我的项目</a>
+      <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
+      <a href="{{ '/about.html' | relative_url }}">关于我</a>
+    </div>
+  </div>
+  <div class="studio-art">
+    <img width="460" height="270" alt="" src="{{ '/assets/images/logo/studio.svg' | relative_url }}">
+    <button class="mascot-toggle" type="button" aria-pressed="false">让黑猫作伴</button>
+  </div>
+</section>
+<script>{% include scripts/components/mascot.js %}</script>
+<div class="section-head" id="projects">
+  <h2>我做的项目</h2><a href="{{ '/projects.html' | relative_url }}">全部项目</a>
+</div>
+{% include works.html %}
+<div class="section-head"><h2>精选文章</h2></div>
+<div class="picks">
+  <a href="{% post_url 2025-02-17-记一次性能优化 %}"><small>后端性能</small>百万级数据导出为什么慢？用 Arthas 定位循环里的重复查询</a>
+  <a href="{% post_url 2026-12-11-辣评从用户体系到稳定发布 %}"><small>产品设计</small>有了账号，以前的评论算谁的？</a>
+  <a href="{% post_url 2026-03-17-piz-dev-blog-4-resilience %}"><small>AI 工具</small>模型输出不符合预期，piz 怎么处理？</a>
+  <a href="{% post_url 2026-03-29-fnos-fan-control-dev-blog-3-review %}"><small>硬件适配</small>给不同 NAS 做风扇控制，怎么验证兼容性？</a>
+</div>

@@ -1,52 +1,10 @@
-
-<footer class="footer py-4 js-page-footer">
-  <div class="footer-counter">
-    <img src="https://count.getloli.com/get/@:meow?theme=moebooru" alt="访客计数" onerror="this.style.display='none'">
-  </div>
-  <div class="main">
-
-    {%- assign _site_author = site.author -%}
-    {%- if _site_author.type == 'organization' -%}
-      {%- assign _site_author_itemtype = 'http://schema.org/Organization' -%}
-    {%- else -%}
-      {%- assign _site_author_itemtype = 'http://schema.org/Person' -%}
-    {%- endif -%}
-
-    <div itemscope itemtype="{{ _site_author_itemtype }}">
-      <meta itemprop="name" content="{{ _site_author.name }}">
-      {%- assign _site_author_url = _site_author.url | default: '/'-%}
-      {%- include snippets/get-nav-url.html path=_site_author_url -%}
-      {%- assign _site_author_url = __return -%}
-      <meta itemprop="url" content="{{ _site_author_url }}">
-      {%- if _site_author.bio -%}
-        <meta itemprop="description" content="{{ _site_author.bio }}">
-      {%- endif -%}
-      <div class="footer__author-links">
-        {%- include author-links.html author=_site_author -%}
-      </div>
-    </div>
-    {%- include snippets/get-locale-string.html key='COPYRIGHT_DATES' -%}
-    {%- assign _locale_copyright_dates = __return -%}
-    <div class="site-info mt-2">
-      <div>
-        {%- include snippets/get-locale-string.html key='COPYRIGHT_DATES' -%}
-        {%- assign _locale_copyright_dates = __return -%}
-        © {{ site.title }} {% assign earliestPost = site.posts | last %}
-         {{ earliestPost.date | date: "%Y" }}–{{ site.time | date: "%Y" }},
-        Powered by <a title="Jekyll is a simple, blog-aware, static site generator." href="http://jekyllrb.com/">Jekyll</a> & <a
-        title="TeXt is a super customizable Jekyll theme." href="https://github.com/kitian616/jekyll-TeXt-theme">TeXt Theme</a>.
-      </div>
-      <div class="site-stats">
-        {%- assign _start_date = '2022-11-10' | date: '%s' -%}
-        {%- assign _now = site.time | date: '%s' -%}
-        {%- assign _days = _now | minus: _start_date | divided_by: 86400 -%}
-        <span title="博客已运行天数">🗓 运行 {{ _days }} 天</span>
-        <span class="stats-sep">·</span>
-        <span title="文章总数">📝 {{ site.posts.size }} 篇文章</span>
-        <span class="stats-sep">·</span>
-        <a href="/feed.xml" title="RSS 订阅" style="color: inherit; text-decoration: none;"><i class="fas fa-rss"></i> RSS</a>
-      </div>
-    </div>
-  </div>
-  <script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>(function(){var isProject=document.querySelector('.project-hero')||document.querySelector('.project-doc');var isMobile=window.innerWidth<=768;var w=150,h=300;if(isMobile){w=80;h=160;}if(isProject&&isMobile){return;}L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/hijiki.model.json"},"display":{"position":"right","width":w,"height":h},"mobile":{"show":true},"log":false});})();</script>
+<footer class="endnote js-page-footer">
+  <span>© 2022–{{ site.time | date: '%Y' }} {{ site.author.name }}　{{ site.posts.size }} 篇文章</span>
+  <nav aria-label="页脚">
+    <a href="{{ '/friendLink.html' | relative_url }}">友链</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+    <a href="mailto:{{ site.author.email }}">邮箱</a>
+    <a href="{{ '/about.html#privacy' | relative_url }}">隐私</a>
+  </nav>
 </footer>

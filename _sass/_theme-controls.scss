@@ -1,9 +1,5 @@
-// One floating button cycles system, light, and dark without opening a menu.
+// The header control cycles system, light and dark.
 .theme-switcher {
-  position: fixed;
-  right: max(1.25rem, env(safe-area-inset-right));
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  z-index: 996;
   display: none;
   align-items: center;
   justify-content: center;
@@ -15,14 +11,14 @@
   background: var(--surface-color);
   border: 1px solid var(--border-color);
   border-radius: 50%;
-  box-shadow: 0 3px 14px rgba(0, 0, 0, .12);
+  box-shadow: none;
 
   &:hover {
     color: var(--primary-color);
     border-color: var(--primary-color);
   }
 
-  svg {
+  > svg {
     width: 22px;
     height: 22px;
   }

@@ -10,9 +10,13 @@ type: article
 
 <div class="layout--article">
   {%- include article/top/custom.html -%}
-  {%- include article-series.html -%}
+  <progress class="reading-progress d-print-none" aria-label="阅读进度" value="0" max="1"></progress>
+  {% include article-series.html %}
+  <details hidden class="reading-menu d-print-none">
+    <summary>文章目录</summary>
+  </details>
 
-  <div class="article__content" itemprop="articleBody">{{ content }}</div>
+  <div class="article__content" itemprop="articleBody">{{ content | replace: '<h1 ', '<h2 ' | replace: '<h1>', '<h2>' | replace: '</h1>', '</h2>' }}</div>
 
   {%- if _sharing -%}
     <section class="article__sharing d-print-none">{%- include sharing.html -%}</section>
@@ -21,7 +25,11 @@ type: article
   <div class="d-print-none">
     {%- include article-footer.html -%}
     {%- include article-section-navigator.html -%}
-    {%- include related-posts.html -%}
+    {% if page.project %}
+      <a href="{{ work.url | relative_url }}#journal">查看 {{ work.title | escape }} 的全部开发记录</a>
+    {% else %}
+      {% include related-posts.html %}
+    {% endif %}
   </div>
 
 </div>

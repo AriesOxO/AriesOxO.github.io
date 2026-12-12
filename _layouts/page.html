@@ -82,7 +82,7 @@ layout: base
       {%- endif -%}
 
 
-        <div class="page__content">
+        <div id="main" class="page__content">
         {%- if _article_header_type == 'overlay' or _article_header_type == 'cover' -%}
 
           {%- if _article_header_type == 'overlay' -%}
@@ -233,38 +233,22 @@ layout: base
   </div> {%- comment -%} end page__viewport {%- endcomment -%}
 {%- endif -%}
 
-<script>{%- include scripts/lib/modal.js -%}</script>
-{%- if _lightbox == true -%}
+{% if _lightbox == true %}
   <div class="modal d-print-none js-page-gallery-modal"><div class="gallery"></div></div>
-{%- endif -%}
-{%- if _header != false -%}
-  <div class="modal modal--overflow page__search-modal d-print-none js-page-search-modal">{%- include search.html -%}</div>
-{%- endif -%}
+  <script>
+    {% include scripts/lib/modal.js %}
+    {% include scripts/lib/gallery.js %}
+    {% include scripts/components/lightbox.js %}
+  </script>
+{% endif %}
 </div>
-
-
-<script>
-  {%- include scripts/lib/scroll-to.js -%}
-  {%- include scripts/lib/affix.js -%}
-  {%- include scripts/lib/toc.js -%}
-  {%- if _lightbox == true -%}
-    {%- include scripts/lib/gallery.js -%}
-    {%- include scripts/components/lightbox.js -%}
-  {%- endif -%}
-  {%- include scripts/page.js -%}
-</script>
-
-{%- if page.sidebar -%}
-<script>{%- include scripts/components/sidebar.js -%}</script>
-{%- endif -%}
-
-{%- if page.aside -%}
-<script>
-  /* toc must before affix, since affix need to konw toc' height. */
-  {%- if page.aside.toc -%}{%- include scripts/aside/toc.js -%}{%- endif -%}
-  {%- include scripts/aside/affix.js -%}
-</script>
-{%- endif -%}
+{% if page.sidebar %}
+  <script>
+    {% include scripts/lib/scroll-to.js %}
+    {% include scripts/lib/toc.js %}
+    {% include scripts/components/sidebar.js %}
+  </script>
+{% endif %}
 
 {%- include markdown-enhancements.html -%}
 {%- include pageview.html -%}

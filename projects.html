@@ -1,52 +1,15 @@
 ---
 layout: page
-titles:
-  en: &EN       Open Source
-  en-GB: *EN
-  en-US: *EN
-  en-CA: *EN
-  en-AU: *EN
-  zh-Hans: &ZH_HANS  开源
-  zh: *ZH_HANS
-  zh-CN: *ZH_HANS
-  zh-SG: *ZH_HANS
-  zh-Hant: &ZH_HANT  開源
-  zh-TW: *ZH_HANT
-  zh-HK: *ZH_HANT
+title: 项目
+description: 小说比赛平台辣评、终端助手 piz、飞牛 NAS 风扇控制器的产品演示、使用文档和开发记录。
+comment: false
 ---
-
-<div class="projects-hero">
-  <p class="projects-hero__desc">每个项目都是一场副本挑战 · 欢迎组队打 Boss 🐾</p>
-</div>
-
-<div class="projects-grid">
-  {% assign sorted_projects = site.projects | sort: 'order' %}
-  {% for project in sorted_projects %}
-  <a class="project-card" href="{{ project.url }}">
-    <div class="project-card__header">
-      {% if project.icon %}
-      <div class="project-card__icon">
-        <img src="{{ project.icon }}" alt="{{ project.title }}">
-      </div>
-      {% else %}
-      <div class="project-card__icon-fallback" style="background: linear-gradient(135deg, {{ project.color | default: '#2d8cf0' }}, {{ project.color | default: '#2d8cf0' }}99);">
-        {{ project.title | slice: 0 }}
-      </div>
-      {% endif %}
-      <div class="project-card__name">{{ project.title }}</div>
-    </div>
-    <div class="project-card__body">
-      <p class="project-card__tagline">{{ project.tagline }}</p>
-      <div class="project-card__meta">
-        <span class="status-badge status-badge--{{ project.status | default: 'active' }}">{{ project.status | default: 'active' }}</span>
-        {% for tag in project.tags %}
-        <span class="tech-tag">{{ tag }}</span>
-        {% endfor %}
-      </div>
-    </div>
-    <div class="project-card__footer">
-      进入副本
-    </div>
-  </a>
+{% include works.html %}
+{% assign works = site.projects | sort: 'order' %}
+<section class="journal-links">
+  <h2>按项目读开发记录</h2>
+  {% for work in works %}
+    {% assign logs = site.posts | where: 'project', work.project %}
+    <a href="{{ work.url | relative_url }}#journal">{{ work.title }} · {{ logs.size }} 篇</a>
   {% endfor %}
-</div>
+</section>

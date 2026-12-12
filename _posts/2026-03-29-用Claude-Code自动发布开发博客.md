@@ -14,8 +14,6 @@ tags:
 description: "分享如何用 Claude Code 技能系统 + GitHub CLI，实现从 Git 提交记录自动生成开发博客、一键推送到 GitHub Pages、自动飞书通知的完整工作流。"
 ---
 
-# 用 Claude Code 自动发布开发博客：从 Git 提交到 GitHub Pages 一键搞定
-
 > 写代码容易，写博客难——不是不会写，而是懒得整理。本文分享一个完整的自动化方案：一条命令，自动从 Git 提交记录中提炼开发日志，推送到 GitHub Pages 博客，并发送飞书通知。
 
 ---

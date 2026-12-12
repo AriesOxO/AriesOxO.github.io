@@ -7,8 +7,9 @@ comment: false
 <div class="layout--404">
   <div class="sign">
     <h1>404</h1>
-    <p>Page not found :(</p>
+    <p>页面走丢了，试试搜索标题或关键词。</p>
+    <button type="button" class="solid js-search-toggle">站内搜索</button>
+    <a href="{{ '/archive.html' | relative_url }}">浏览文章</a>　
+    <a href="{{ '/' | relative_url }}">回到首页</a>
   </div>
 </div>
-
-{{ content }}

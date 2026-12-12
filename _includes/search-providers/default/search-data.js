@@ -1,16 +1,32 @@
-window.TEXT_SEARCH_DATA={
-  {%- for _collection in site.collections -%}
-    {%- unless forloop.first -%},{%- endunless -%}
-    '{{ _collection.label }}':[
-      {%- for _article in _collection.docs -%}
-      {%- unless forloop.first -%},{%- endunless -%}
-      {'title':{{ _article.title | jsonify }},
-      'tags':{{ _article.tags | default: "" | join: " " | jsonify }},
-      'excerpt':{{ _article.content | strip_html | truncate: 120, "" | jsonify }},
-      {%- include snippets/prepend-baseurl.html path=_article.url -%}
-      {%- assign _url = __return -%}
-      'url':{{ _url | jsonify }}}
-      {%- endfor -%}
-    ]
-  {%- endfor -%}
-};
+(function() {
+  var search = window.search = {};
+  var dialog = document.getElementById('site-search');
+  var status = dialog.querySelector('.search-status');
+  var retry = dialog.querySelector('.search-retry');
+  var loading = false;
+
+  search.loadIndex = function(render) {
+    if (window.TEXT_SEARCH_DATA) {
+      render();
+      return;
+    }
+    if (loading) return;
+    loading = true;
+    status.textContent = '正在加载搜索索引…';
+    retry.hidden = true;
+    var script = document.createElement('script');
+    script.src = window.TEXT_VARIABLES.paths.search_js;
+    script.onload = script.onerror = function() {
+      loading = false;
+      script.remove();
+      if (!dialog.open) return;
+      if (window.TEXT_SEARCH_DATA) {
+        render();
+      } else {
+        status.textContent = '未能加载索引，请检查网络或重试。';
+        retry.hidden = false;
+      }
+    };
+    document.head.appendChild(script);
+  };
+})();

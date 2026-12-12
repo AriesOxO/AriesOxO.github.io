@@ -38,5 +38,16 @@
     }
   }, true);
   sync();
-  document.currentScript.parentNode.appendChild(script);
+  var container = document.currentScript.parentNode;
+  if (window.IntersectionObserver) {
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        observer.disconnect();
+        container.appendChild(script);
+      }
+    }, { rootMargin: '400px' });
+    observer.observe(container);
+  } else {
+    container.appendChild(script);
+  }
 })();

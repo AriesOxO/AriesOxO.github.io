@@ -1,142 +1,50 @@
 ---
 layout: base
 ---
-{%- include header.html -%}
-
-<!-- Hero -->
-<section class="project-hero" style="background: linear-gradient(135deg, {{ page.color | default: '#2d8cf0' }} 0%, {{ page.color | default: '#2d8cf0' }}bb 40%, #2a2a3e 100%);">
-  <div class="project-hero__content">
-    {% if page.icon %}
-    <div class="project-hero__icon">
-      <img src="{{ page.icon }}" alt="{{ page.title }}">
-    </div>
-    {% endif %}
-    <h1 class="project-hero__title">{{ page.title }}</h1>
-    {% if page.repo %}
-    <span class="project-hero__version js-project-version" data-repo="{{ page.repo }}">{{ page.version | default: '' }}</span>
-    {% endif %}
-    <p class="project-hero__tagline">{{ page.tagline }}</p>
-    <div class="project-hero__meta">
-      <span class="status-badge status-badge--{{ page.status | default: 'active' }}">{{ page.status | default: 'active' }}</span>
-      {% for tag in page.tags %}
-      <span class="tech-tag">{{ tag }}</span>
-      {% endfor %}
-    </div>
-    <div class="project-hero__actions">
-      {% if page.repo %}
-      <a href="{{ page.repo }}" target="_blank" rel="noopener" class="button button--outline-info button--pill button--lg">
-        <svg style="width:1em;height:1em;vertical-align:-0.15em;margin-right:0.4em;" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        GitHub
-      </a>
-      {% endif %}
-    </div>
-  </div>
-</section>
-
-<!-- Features -->
-{% if page.features and page.features.size > 0 %}
-<section class="project-features">
-  <div class="project-section__inner">
-    <h2 class="project-section-title">核心特性</h2>
-    <div class="project-features__grid">
-      {% for feature in page.features %}
-      <div class="feature-card">
-        <div class="feature-card__icon" style="color: {{ page.color | default: '#2d8cf0' }};">
-          <i class="{{ feature.icon }}"></i>
-        </div>
-        <h3 class="feature-card__title">{{ feature.title }}</h3>
-        <p class="feature-card__excerpt">{{ feature.excerpt }}</p>
+{% include header.html %}
+<main id="main" class="case">
+  {% assign work = page %}
+  {% assign parts = site.posts | where: 'project', page.project | sort: 'series_order' %}
+  <div class="case-intro">
+    <div>
+      <a href="{{ '/projects.html' | relative_url }}">全部项目</a>　{{ page.version }}
+      <h1>{{ page.title | escape }}</h1>
+      <p>{{ page.tagline }}</p>
+      <div class="work-actions">
+        <a class="solid" href="{{ page.quick_link | default: '#guide' }}">{{ page.quick_label | default: '阅读案例' }}</a>
+        {% if page.repo %}<a href="{{ page.repo }}">GitHub</a>{% endif %}
+        <a href="#journal">开发记录 ({{ parts.size }})</a>
       </div>
-      {% endfor %}
     </div>
+    <figure>
+      {% if page.preview %}<a href="{{ page.preview | relative_url }}">{% endif %}
+      {% include project-preview.html hero=true %}
+      {% if page.preview %}</a>{% endif %}
+      <figcaption>{{ page.preview_caption | default: '终端示例，确认后才会执行命令。' }}</figcaption>
+    </figure>
   </div>
-</section>
-{% endif %}
-
-<!-- 三栏文档区域 -->
-{% if content != "" %}
-<section class="project-doc">
-  <!-- 移动端导航按钮 -->
-  <button class="project-doc__nav-toggle d-print-none js-doc-nav-toggle">
-    <i class="fas fa-bars"></i> 文档导航
-  </button>
-
-  <div class="project-doc__layout">
-    <!-- 左侧：文档导航（H2 章节） -->
-    <nav class="project-doc__nav d-print-none js-doc-nav">
-      <div class="project-doc__nav-inner">
-        <h3 class="project-doc__nav-title">文档导航</h3>
-        <ul class="doc-nav-list js-doc-nav-list">
-          {% if page.nav %}
-            {% for item in page.nav %}
-            <li class="doc-nav-list__item">
-              <a href="#" data-section="{{ item.title }}">
-                {% if item.icon %}<i class="{{ item.icon }}"></i>{% endif %}
-                <span>{{ item.title }}</span>
-              </a>
-            </li>
-            {% endfor %}
-          {% endif %}
-          <!-- JS 会自动填充（如果 nav 未定义或为空） -->
-        </ul>
-      </div>
+  <dl class="case-features">
+    {% for feature in page.features %}
+      <div><dt>{{ feature.title }}</dt><dd>{{ feature.excerpt }}</dd></div>
+    {% endfor %}
+  </dl>
+  <section class="guide" id="guide">
+    <nav aria-label="文档导航" class="guide-nav">
+      <button type="button" aria-expanded="false" aria-controls="guide-links">文档导航</button>
+      <div id="guide-links"></div>
     </nav>
-
-    <!-- 中间：文档正文 -->
-    <div class="project-doc__main">
-      <div class="article__content js-article-content">
-        {{ content }}
-      </div>
-
-      <!-- Related Posts -->
-      {% if page.related_tag %}
-        {% assign related = site.posts | where_exp: "post", "post.tags contains page.related_tag" %}
-        {% if related.size > 0 %}
-        <div class="project-related-inline">
-          <h2>相关博文</h2>
-          <div class="project-related__grid">
-            {% for post in related limit:6 %}
-            <a href="{{ post.url }}" class="related-card">
-              <span class="related-card__date">{{ post.date | date: "%Y-%m-%d" }}</span>
-              <span class="related-card__title">{{ post.title }}</span>
-            </a>
-            {% endfor %}
-          </div>
-        </div>
-        {% endif %}
-      {% endif %}
+    <div class="guide-text">
+      <div class="article__content js-article-content">{{ content }}</div>
+      <section id="journal">
+        <h2>开发记录 · {{ parts.size }} 篇</h2>
+        {% include series-list.html %}
+      </section>
     </div>
-
-    <!-- 右侧：页内子目录（仅 H3） -->
-    <div class="project-doc__toc d-print-none">
-      <div class="project-doc__toc-inner">
-        <h3 class="project-doc__toc-title">本节目录</h3>
-        <ul class="doc-toc-list js-doc-toc-list"></ul>
-      </div>
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<!-- CTA -->
-{% if page.repo %}
-<section class="project-cta" style="border-top: 3px solid {{ page.color | default: '#2d8cf0' }}33;">
-  <p class="project-cta__text">觉得还不错？点个 Star 就是最好的打 call 喵~ 🐱</p>
-  <a href="{{ page.repo }}" target="_blank" rel="noopener" class="button button--primary button--pill button--xl">
-    ⭐ Star on GitHub
-  </a>
-</section>
-{% endif %}
-
-{%- include footer.html -%}
-
-{%- include markdown-enhancements.html -%}
-
+  </section>
+</main>
+{% include footer.html %}
+{% include markdown-enhancements.html %}
 <script>
-  {%- include scripts/lib/scroll-to.js -%}
-  {%- include scripts/common.js -%}
-</script>
-
-<script>
-  {%- include scripts/project.js -%}
+  {% include scripts/project.js %}
+  {% include scripts/article.js %}
 </script>

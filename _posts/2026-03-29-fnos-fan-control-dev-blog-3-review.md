@@ -3,10 +3,13 @@ title: "fnOS 风扇控制开发日志（三）：多设备适配、测试策略�
 date: 2026-03-29
 categories: [Python, NAS, 开发记录]
 tags: [fnOS, 风扇控制, 测试, FPK, 多设备适配, 开发日志]
-description: "fnOS-fan-control 开发日志最终篇：多芯片适配的实战经验、120 个测试用例的策略、FPK 打包踩坑记录，以及从零到 v1.1.0 的完整复盘。"
+project: fnos-fan-control
+series: fnOS 风扇控制开发日志
+series_order: 3
+description: "复盘 fnOS 风扇控制器 v1.1.0 的多芯片通道冲突、多区域调速、120 个自动化测试和 FPK 发布流程。"
 ---
 
-系列最后一篇，聊聊多设备适配的实战、测试策略、FPK 打包，以及整个项目的复盘总结。
+在开发机上，怎么验证两颗芯片的通道冲突，或者连续读不到温度时的表现？这篇回顾 v1.1.0 的适配与测试，讲清楚哪些情况能在电脑上模拟，哪些还得靠真机验证。
 
 <!--more-->
 
@@ -14,14 +17,9 @@ description: "fnOS-fan-control 开发日志最终篇：多芯片适配的实战�
 
 ### 支持的芯片家族
 
-经过测试和社区反馈，目前兼容的芯片包括：
+开发机上实际验证的芯片是 ITE IT8772E。对 IT8786E、Nuvoton NCT6776 和 Fintek F71882FG 等其他型号，程序依赖 Linux 驱动提供标准 hwmon 文件。兼容性要结合具体主板的通道接线、读数和 PWM 响应判断。
 
-| 芯片家族 | 常见型号 | 典型机型 |
-|---------|---------|---------|
-| ITE | IT8772E, IT8786E, IT8688E | 飞牛 F2 Pro 等 |
-| Nuvoton | NCT6776, NCT6775, NCT6798 | 部分第三方 NAS |
-| Fintek | F71882FG, F71868A | 老款主板 |
-| ARM | cpu_thermal | ARM 架构 NAS |
+还要分清传感器和安装包的支持范围。温度探测代码能读 `cpu_thermal`，当前发布的 FPK 在 `manifest` 里声明的平台是 x86。
 
 ### 踩过的坑
 
@@ -33,11 +31,11 @@ description: "fnOS-fan-control 开发日志最终篇：多芯片适配的实战�
 
 **坑 2：多芯片时通道名冲突**
 
-两块芯片都有 `pwm1`，直接用名字会冲突。解决方案是检测到冲突时自动加芯片名前缀：
+两块芯片都有 `pwm1`，直接用名字会冲突。解决方案是检测到冲突时自动加芯片序号前缀：
 
 ```
-chip0: it8772e → it8772e_pwm1
-chip1: nct6776 → nct6776_pwm1
+chip0: it8772e → chip0_pwm1
+chip1: nct6776 → chip1_pwm1
 ```
 
 **坑 3：BIOS 会抢回风扇控制权**
@@ -70,26 +68,17 @@ chip1: nct6776 → nct6776_pwm1
 ```
 tests/
 ├── mock_hardware.py        # 模拟硬件环境
-├── test_hardware.py        # 硬件抽象层（30 个测试）
-├── test_config_manager.py  # 配置管理（25 个测试）
-├── test_fan_controller.py  # 控制逻辑（27 个测试）
-└── test_web_server.py      # Web API + 认证（28 个测试）
+├── test_hardware.py        # 硬件抽象层（41 个测试）
+├── test_config_manager.py  # 配置管理（26 个测试）
+├── test_fan_controller.py  # 控制逻辑（28 个测试）
+└── test_web_server.py      # Web API + 认证（25 个测试）
 ```
 
 ### Mock 硬件
 
-真实测试需要 NAS 硬件，但开发环境是普通 PC。`mock_hardware.py` 模拟了完整的 hwmon sysfs 结构：
+测试分两种做法。硬件探测用例在临时目录里准备文件，检查程序能否找到通道、读到正确的温度。控制循环和 Web 接口测试则用 `MockHardware`，直接给读写方法提供模拟数据。
 
-```python
-class MockHardware:
-    """在 /tmp 下创建模拟的 hwmon 文件结构"""
-
-    def create_chip(self, name='it8772e', channels=1):
-        # 创建 /tmp/hwmon0/name, pwm1, pwm1_enable, fan1_input 等文件
-        # 支持读写，行为与真实 sysfs 一致
-```
-
-支持模拟 IT8772、NCT6776 和自定义芯片，可以测试多芯片冲突等边界场景。
+例如把模拟 CPU 温度设为 `None`，`read_cpu_temp()` 会累加失败次数，并返回上次有效温度。我可以连续触发几轮失败，检查控制器何时切换到全速保护。这套测试能验证软件路径，风扇起转、噪声和实际散热仍要回到机器上测。
 
 ### 测试重点
 
@@ -114,7 +103,7 @@ class MockHardware:
 - 并发读写安全
 
 **Web API 测试**：
-- 所有 12 个端点的正常流程
+- 状态查询、配置更新和模式切换
 - 输入校验（超大 body、非法 JSON、越界参数）
 - CORS 头部正确性
 - 密码认证流程
@@ -141,14 +130,14 @@ cmd/
 **关键脚本逻辑**：
 
 `main`（启动/停止）：
-- 启动时先启动看门狗进程，再启动主应用
-- 停止时先停主应用，再停看门狗
+- 启动主应用，确认进程存活后再启动看门狗
+- 正常停止时先停看门狗，再通知主应用退出
 - `status` 检查主进程是否存活
 
 `install_callback`（安装后）：
-- 检查 Python 3.11+ 是否可用
-- 加载 `drivetemp` 内核模块（硬盘温度监控）
-- 设置正确的文件权限
+- 准备重装时使用的清理脚本
+- 配置 `drivetemp` 模块在开机时加载
+- 保存安装向导的访问设置
 
 `uninstall_init`（卸载前）：
 - 停止服务
@@ -161,20 +150,7 @@ FPK 支持安装时弹出配置向导。我配置了一个端口选择向导，�
 
 ### CI 自动构建
 
-GitHub Actions 自动打包 FPK：
-
-```yaml
-# .github/workflows/build-fpk.yml
-- name: Build FPK
-  run: bash scripts/build-fpk.sh
-- name: Upload artifact
-  uses: actions/upload-artifact@v4
-  with:
-    name: fnos-fan-control.fpk
-    path: dist/*.fpk
-```
-
-每次 push 或 tag 都会自动构建，Release 页面可以直接下载。
+发布 Release 或手动运行[构建工作流](https://github.com/AriesOxO/fnos-fan-control/blob/v1.1.0/.github/workflows/build-fpk.yml)时，GitHub Actions 先把 `bin` 和 `ui` 打成 `app.tgz`，计算校验值，再连同生命周期脚本、向导、图标和清单一起打成 FPK。发布 Release 触发的构建还会把安装包附到对应版本。
 
 ## 项目复盘
 
@@ -182,7 +158,7 @@ GitHub Actions 自动打包 FPK：
 
 **1. 零依赖策略**
 
-从第一天就决定不引入第三方包，事后证明这是对的。NAS 用户的环境各不相同，零依赖意味着只要有 Python 就能跑，安装从不出问题。
+从第一天就决定不引入第三方包，事后证明这是对的。NAS 用户的环境各不相同，只用标准库减少了安装时需要处理的依赖。
 
 **2. 安全优先设计**
 
@@ -194,13 +170,13 @@ GitHub Actions 自动打包 FPK：
 
 **4. 渐进式多区域**
 
-v1 单风扇和 v2 多区域共存，老配置不用改，新功能可选启用。运行时自动适配，没有迁移负担。
+v1 单风扇和 v2 多区域共存，老配置不用改，新功能可选启用。读取旧配置时可以临时转换，后续写入区域时再迁移。
 
 ### 可以改进的地方
 
 **1. 前端多区域支持**
 
-后端的多区域功能已经完整，但前端还没有完全跟上。目前多区域配置需要手动编辑 JSON。这是 v1.2 的重点。
+后端的多区域功能已经完整，但前端还没有完全跟上。目前多区域配置需要手动编辑 JSON。后面我想把这个过程也放进界面里。
 
 **2. 温度历史图表**
 
@@ -214,9 +190,7 @@ v1 单风扇和 v2 多区域共存，老配置不用改，新功能可选启用�
 
 | 指标 | 数值 |
 |------|------|
-| 代码量（Python 后端） | ~1500 行 |
-| 代码量（前端） | ~2000 行 |
-| 代码量（Shell 脚本） | ~400 行 |
+| 复盘版本 | v1.1.0 |
 | 测试用例 | 120 个 |
 | API 端点 | 12 个 |
 | 第三方依赖 | 0 |

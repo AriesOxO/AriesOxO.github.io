@@ -1,138 +1,219 @@
-// -----------------------------------------------------------------------------
-// 7. Footer 统计信息
-// -----------------------------------------------------------------------------
-.site-stats {
-  margin-top: 0.4rem;
-  font-size: 0.82rem;
-  color: var(--text-color-d);
-  display: flex;
+.studio {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5%;
   align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
+  padding: 2.1rem 0;
 
-.stats-sep {
-  opacity: 0.5;
-}
-
-// -----------------------------------------------------------------------------
-// 9a. 首页 Hero Banner
-// -----------------------------------------------------------------------------
-.home-hero {
-  text-align: center;
-  padding: 2.5rem 1.5rem 2rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--border-color);
-
-  &__inner {
-    max-width: 600px;
-    margin: 0 auto;
+  img {
+    width: 100%;
+    height: auto;
   }
 
-  &__greeting {
-    font-size: 1.6rem;
-    font-weight: 700;
-    margin: 0 0 0.5rem;
-    color: var(--text-color);
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.25rem, 4vw, 3.35rem);
+    letter-spacing: -.04em;
   }
 
-  &__desc {
-    font-size: 0.95rem;
+  h1 span {
+    color: var(--primary-color);
+  }
+
+  p {
+    font-size: 1.06rem;
+    line-height: 1.9;
+  }
+}
+
+.layout--home, .profile {
+  padding-bottom: 3.5rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 2.8rem 0 1rem;
+
+  h1, h2 {
+    margin: 0;
+    font-size: 1.55rem;
+  }
+
+  a {
+    font-size: .91rem;
+  }
+}
+
+.picks a, .entry {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 1rem 0;
+  color: var(--heading-color);
+  border-top: 1px solid var(--border-color);
+}
+
+.picks small, .entry time {
+  font-size: .9rem;
+  color: var(--text-color-d);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry {
+  padding: 1.4rem 0;
+
+  h3 {
+    margin: 0;
+    font-size: 1.16rem;
+  }
+
+  p {
+    margin: .55rem 0 0;
+    font-size: .95rem;
     color: var(--text-color-d);
-    line-height: 1.7;
-    margin: 0 0 1.2rem;
-  }
-
-  &__actions {
-    display: flex;
-    justify-content: center;
-    gap: 0.8rem;
   }
 }
 
-@media (max-width: 600px) {
-  .home-hero {
-    padding: 1.5rem 1rem 1.2rem;
+@media (max-width: 700px) {
+  .studio, .picks a, .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .4rem;
+  }
 
-    &__greeting {
-      font-size: 1.3rem;
+  .studio {
+    padding: 1.25rem 0 0;
+
+    .studio-art {
+      width: 72%;
+      max-width: 290px;
+      margin: 1rem auto 0;
+    }
+
+    p {
+      font-size: 1rem;
     }
   }
+
+  .section-head {
+    margin-top: 1.8rem;
+  }
 }
 
-// -----------------------------------------------------------------------------
-// 9b. 关于页技术栈标签
-// -----------------------------------------------------------------------------
-.tech-pill {
-  display: inline-block;
-  padding: 0.3em 0.85em;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  background: var(--border-color);
+.studio-art {
+  position: relative;
+}
+
+.mascot-toggle {
+  position: absolute;
+  right: 6%;
+  bottom: -1.4rem;
+  display: none;
+  padding: .5rem;
+  font-size: .83rem;
   color: var(--text-color-d);
-  transition: all 0.15s ease;
+  cursor: pointer;
+  background: transparent;
+  border: none;
 
   &:hover {
-    background: var(--primary-color);
-    color: var(--on-primary-color);
+    color: var(--primary-color);
+    text-decoration: underline;
   }
 }
 
-// -----------------------------------------------------------------------------
-// 9. Footer 布局（左1/4计数器 + 右侧居中信息）
-// -----------------------------------------------------------------------------
-.footer {
-  position: relative;
+body:not(.show-mascot) [id="live2d-widget"] {
+  visibility: hidden;
+}
 
-  > .main {
-    width: 75%;
-    max-width: none;
-    margin-left: auto;
-    margin-right: 0;
-    padding-right: 25%;
-    text-align: center;
-  }
-
-  .footer-counter {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 25%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    img {
-      height: 72px;
-    }
+@media (min-width: 1380px) and (prefers-reduced-motion: no-preference) {
+  .mascot-toggle {
+    display: block;
   }
 }
 
-// 移动端 footer：纵向堆叠，全部居中
-@media (max-width: 768px) {
-  .footer {
-    flex-direction: column;
+@media (max-width: 1300px) {
+  .back-to-top {
+    display: none;
+  }
+}
 
-    .footer-counter {
-      position: static;
-      width: 100%;
-      justify-content: center;
-      margin-bottom: 0.5rem;
+html body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+}
 
-      img {
-        height: 48px;
-      }
-    }
+html .layout--page {
+  .article__header h1 {
+    font-size: clamp(1.75rem, 3vw, 2.3rem);
+    line-height: 1.38;
+    text-wrap: balance;
+  }
 
-    > .main {
-      width: 100%;
-      max-width: 100%;
-      margin: 0 auto;
-      padding-right: 1rem;
-      padding-left: 1rem;
-    }
+  .article__info .menu {
+    flex-wrap: wrap;
+  }
+
+  .layout--article .article__content {
+    font-size: 1.0625rem;
+    line-height: 1.88;
+  }
+}
+
+.has-aside .main {
+  max-width: 1080px;
+}
+
+.layout--page .col-main {
+  min-width: 0;
+}
+
+.article__content {
+  overflow-wrap: anywhere;
+
+  img:not(.emoji) {
+    height: auto;
+  }
+
+  figure {
+    max-width: 100%;
+    margin-inline: 0;
+  }
+
+  h2, h3, h4 {
+    scroll-margin-top: 1.25rem;
+    text-wrap: pretty;
+  }
+
+  figcaption {
+    font-size: .88rem;
+    color: var(--text-color-d);
+  }
+}
+
+summary {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, html[data-theme] {
+    scroll-behavior: auto;
+  }
+
+  .back-to-top, .work, .link-card, .memo-content {
+    transition: none;
+  }
+}
+
+@media (max-width: 660px) {
+  html .layout--page .layout--article .article__content {
+    font-size: 1rem;
+  }
+
+  .series-nav > a {
+    display: block;
+    float: none;
+    margin-bottom: .4rem;
   }
 }

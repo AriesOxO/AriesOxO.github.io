@@ -1,108 +1,170 @@
-// -----------------------------------------------------------------------------
-// 8. 归档页样式优化
-// -----------------------------------------------------------------------------
-
-// 年份分组标题
-.article-list__group-header {
-  position: relative;
-  font-size: 2rem;
-  font-weight: 700;
-  margin: 2.5rem 0 1rem;
-  padding-left: 1rem;
-  color: var(--text-color);
-  letter-spacing: -0.02em;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 4px;
-    height: 70%;
-    border-radius: 2px;
-    background: var(--primary-color);
-  }
-}
-
-// 年份折叠指示器
-.year-toggle {
-  font-size: 0.7em;
-  margin-right: 0.2rem;
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
-.year-count {
-  font-size: 0.5em;
-  font-weight: 400;
-  color: var(--text-color-d);
-  vertical-align: middle;
-}
-
-// 归档文章列表容器
 .layout--archive {
-  .article-list.items {
-    > section {
-      // 每个年份区块
-      &:first-child .article-list__group-header {
-        margin-top: 1rem;
-      }
-    }
+  [hidden] {
+    display: none;
+  }
 
-    // brief 模式下的 ul
-    ul.items {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1rem;
-      border-left: 2px solid var(--border-color);
-      margin-left: 0.5rem;
+  button,
+  select,
+  input {
+    min-width: 0;
+    min-height: 42px;
+    padding: .45rem .7rem;
+    font-size: 1rem;
+    color: var(--text-color);
+    background: var(--surface-color);
+    border: 1px solid var(--control-border-color);
+    border-radius: .5rem;
+  }
+
+  button,
+  select,
+  summary {
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+
+  button:not(:disabled):hover,
+  select:hover {
+    background: var(--surface-hover-color);
+  }
+
+  button:disabled {
+    cursor: default;
+    opacity: .6;
+  }
+
+  button[aria-pressed="true"],
+  button[type="submit"] {
+    color: var(--on-primary-color);
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+
+    &:hover {
+      text-decoration: underline;
     }
   }
 }
 
-// 每条归档条目
-.layout--archive .article-list .item {
-  padding: 0;
-  border-bottom: none;
+.archive-keyword,
+.archive-selects,
+.archive-hot,
+.archive-status {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .7rem;
+}
 
-  .item__content {
+.archive-keyword {
+  input { flex: 1; }
+
+  button { padding: .45rem 1.2rem; }
+}
+
+.archive-selects {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.25fr .85fr 1fr;
+
+  select { width: 100%; }
+
+  @media (max-width: 46rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    select:last-child { grid-column: 1 / -1; }
+  }
+}
+
+.archive-hot {
+  flex-wrap: wrap;
+  gap: .4rem;
+
+  button {
+    min-height: 34px;
+    padding: .25rem .75rem;
+    font-size: .875rem;
+    background: var(--surface-muted-color);
+    border-color: transparent;
+    border-radius: 1.5rem;
+  }
+
+  span {
+    margin-left: .15rem;
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.archive-status {
+  justify-content: space-between;
+  min-height: 44px;
+  padding-bottom: .4rem;
+  margin: 1rem 0 0;
+  font-size: .9rem;
+  color: var(--text-color-d);
+  border-bottom: 1px solid var(--border-color);
+
+  .archive-clear {
+    flex-shrink: 0;
+    padding: .25rem .5rem;
+    font-size: .9rem;
+    color: var(--primary-color);
+    text-decoration: underline;
+    background: transparent;
+    border: 0;
+  }
+}
+
+.archive-year {
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--border-color);
+
+  summary {
+    padding: .55rem 0;
+    font-size: 1.28rem;
+    font-weight: 650;
+    color: var(--heading-color);
+
+    &::marker { color: var(--primary-color); }
+
+    &:hover { color: var(--primary-color); }
+  }
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  a {
     display: flex;
     align-items: baseline;
     gap: 1rem;
-    padding: 0.45rem 0.8rem;
-    margin-left: -1px;
-    border-left: 2px solid transparent;
-    border-radius: 0 4px 4px 0;
-    transition: background 0.15s ease, border-color 0.15s ease;
+    min-height: 44px;
+    padding: .6rem .4rem;
+    line-height: 1.55;
+    color: var(--heading-color);
+    border-radius: .35rem;
 
-    &:hover {
-      background: var(--border-color);
-      border-left-color: var(--primary-color);
+    &:hover,
+    &:focus-visible {
+      color: var(--primary-color);
+      background: var(--surface-hover-color);
+    }
+
+    span {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
   }
 
-  // 日期
-  .item__meta {
+  time,
+  .archive-year-count {
     flex-shrink: 0;
-    font-size: 0.78rem;
-    font-family: monospace;
-    color: var(--text-color-d);
-    opacity: 0.75;
-    min-width: 5.5em;
-  }
-
-  // 标题链接
-  .item__header {
-    font-size: 0.93rem;
-    color: var(--text-color) !important;
+    font-size: .875rem;
     font-weight: 400;
-    line-height: 1.5;
-    transition: color 0.15s ease;
-
-    &:hover {
-      color: var(--primary-color) !important;
-      text-decoration: none;
-    }
+    color: var(--text-color-d);
+    font-variant-numeric: tabular-nums;
   }
+
+  .archive-year-count { margin-left: .5rem; }
 }

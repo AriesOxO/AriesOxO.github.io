@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: 用 AI 深度优化 GitHub Profile：从发现问题到自动化部署
+title: "用 AI 检查 GitHub 主页，我发现两个过期的数字"
 categories:
   - 工具分享
   - 效率提升
@@ -11,112 +11,57 @@ tags:
   - Vercel
   - 自动化
   - Claude Code
-description: "记录一次完整的 GitHub 主页优化过程：AI 诊断设计隐患、动态统计替换硬编码、自部署 Vercel 实例解决图片加载问题，以及 bio 定位优化。"
+description: "手写徽章、统计图和过长的技术栈都可能让主页难以维护。记录一次 GitHub Profile 改版，看看哪些信息值得长期保留。"
+last_modified_at: 2026-12-13
 ---
 
-# 用 AI 深度优化 GitHub Profile：从发现问题到自动化部署
+我的 GitHub 主页写着 35 个公开仓库，检查当天却只数到 11 个。另一枚徽章把 Star 总数少写了 11 个。让 Claude Code 帮我过了一遍 README，才发现这些数字一直是手填的。
 
-> GitHub Profile 是开发者的门面，但很多人（包括我）设置完就忘了维护。这次用 Claude Code 做了一次深度体检，发现了不少隐患，顺手全部修复。
+<!--more-->
 
----
+## 主页上的两个数字都过期了
 
-## 一、问题诊断：你的主页可能也有这些坑
+之前的 README 用静态徽章展示仓库和 Star 数。下面是写这篇文章时的记录，
+只反映那次检查的时间点。
 
-### 1.1 数据硬编码，悄悄过时
-
-之前的 README 用手写的 shields.io badge 展示统计：
-
-```markdown
-![公开仓库](https://img.shields.io/badge/公开仓库-35-blue)
-![总Stars](https://img.shields.io/badge/总Stars-31-yellow)
-```
-
-问题是这些数字是写死的。实际检查发现：
-
-| 指标 | 显示值 | 实际值 |
-|------|--------|--------|
+| 指标 | README 写的数值 | 当时核对的数值 |
+| --- | ---: | ---: |
 | 公开仓库 | 35 | 11 |
-| 总 Stars | 31 | 42 |
+| Star 总数 | 31 | 42 |
 
-数据不一致会给访问者留下「不维护」或「数据造假」的印象。这是最容易被忽视的隐患——静态 badge 永远不会自动更新。
+一个数字偏大，一个偏小。即使手动改对了，下次增减仓库或有人点 Star 后，还得再改。
+我决定先想清楚访客需要从这两个数字里知道什么。
 
-### 1.2 技术栈过于宽泛
+## 让作品解释技术栈
 
-列了 Rust/Go/Java/Python/C + 前端全家桶，但公开仓库主要是 Rust 和 Python。没有项目佐证的技术标签反而降低可信度。
+原来的简介列了好几门语言，很难看出每一门用在了哪里。我把重点移到两件可以直接体验的作品上。
 
-### 1.3 缺少活跃度证明
+- [piz](/projects/piz/) 把自然语言转成候选命令。读者从一个终端例子就能看到这个 Rust 工具怎么用。
+- [fnOS 风扇控制](/projects/fnos-fan-control/) 用 Python 管理 NAS 的风扇策略。看一张温控曲线，比读一串框架名更直接。
 
-没有贡献日历、连续提交记录等动态组件。对独立开发者来说，展示持续活跃比展示技术栈标签更有说服力。
+想继续了解活跃度的人，可以打开仓库看最近改动。即使统计图片没有加载，项目介绍和链接也要能单独读懂。
 
-### 1.4 访问计数器不可靠
+## 哪些数据还值得动态加载
 
-用了 `count.getloli.com` 的第三方服务，key 是 `:meow` 而不是用户名，稳定性存疑。
-
----
-
-## 二、动态统计：告别手动更新
-
-### 2.1 精选项目用 shields.io 动态 badge
-
-shields.io 提供基于 GitHub API 的动态 badge，全球 CDN 分发，非常稳定：
+对于想持续展示的单个项目，我把手写数字换成随仓库变化的徽章。当时的 README 片段如下。
 
 ```markdown
 ![Stars](https://img.shields.io/github/stars/AriesOxO/piz?style=flat-square)
 ```
 
-这个 badge 会实时反映仓库的 star 数，不需要手动维护。
+这样能省掉手工维护，但图片缓存可能让数字晚一点更新。仓库本身更适合查当前值。
 
-### 2.2 GitHub Stats 卡片
+另一个问题是 [github-readme-stats](https://github.com/anuraghazra/github-readme-stats)
+卡片有时加载不出来。当时我用 Vercel 单独部署了实例，再把 README 里的图片地址切过去。
+这让排查请求和观察部署状态更方便。上游服务配额、网络和图片缓存仍会影响结果。
 
-[github-readme-stats](https://github.com/anuraghazra/github-readme-stats) 提供漂亮的统计卡片，包括总 star、commit 数、PR 数、贡献评级等。但公共实例 `github-readme-stats.vercel.app` 有速率限制，高峰期经常加载失败。
+访问计数器我也改成了按用户名区分的版本。计数器只能作参考，
+图片请求次数和独立访客人数之间还有差别。
 
-### 2.3 Streak 统计
+## AI 帮我找了什么
 
-连续提交记录用 `streak-stats.demolab.com`，由原作者 DenverCoder1 官方维护，比旧的 herokuapp 实例稳定得多：
+让 Claude Code 阅读 README 时，最有用的一步是把容易过期的数字、依赖外部服务的图片、
+缺少对应作品的技术标签分开列出来。接着我自己核对数字、检查链接，再决定保留哪些信息。
 
-```markdown
-[![GitHub Streak](https://streak-stats.demolab.com?user=AriesOxO&theme=dark&hide_border=true)](https://git.io/streak-stats)
-```
-
----
-
-## 三、自部署 Vercel 实例：彻底解决加载问题
-
-公共 `github-readme-stats.vercel.app` 实例的速率限制是个老问题。根本解决方案是自己部署一个实例。
-
-### 3.1 部署步骤
-
-1. **Fork 仓库**：`gh repo fork anuraghazra/github-readme-stats --clone=false`
-2. **生成 GitHub Token**：Settings → Fine-grained tokens → Public Repositories (read-only)
-3. **Vercel 部署**：Import fork 的仓库，环境变量加 `PAT_1 = <token>`
-4. **获取专属域名**：部署完成后 Vercel 分配独立域名
-
-### 3.2 替换 URL
-
-部署完成后，把 README 中所有 `github-readme-stats.vercel.app` 替换为自己的域名：
-
-```markdown
-![Stats](https://your-instance.vercel.app/api?username=AriesOxO&show_icons=true&theme=dark&hide_border=true)
-![Top Langs](https://your-instance.vercel.app/api/top-langs/?username=AriesOxO&layout=compact&theme=dark&hide_border=true)
-```
-
-自己的实例没有共享速率限制，图片加载问题彻底解决。
-
----
-
-## 四、访问计数器替换
-
-将不稳定的第三方计数器换成 `komarev.com/ghpvc`，绑定自己的 GitHub 用户名：
-
-```markdown
-![profile views](https://komarev.com/ghpvc/?username=AriesOxO&style=flat-square&color=blue)
-```
-
----
-
-## 总结
-
-1. **数据要动态**：任何会变化的数字都不应该硬编码，用 API 驱动的 badge 代替
-2. **Bio 要有信息量**：3 秒让陌生人判断你是谁，别浪费这个高曝光位
-3. **公共服务有瓶颈**：依赖第三方免费实例要有 Plan B，自部署是最优解
-4. **定期体检**：Profile 设置完容易忘记维护，数据会悄悄过时
+最终检查很简单。把所有动态图片暂时拿掉，陌生人还能不能看懂我做过什么、从哪里试用、遇到问题该去哪里反馈？
+如果这些信息只能从图片里找到，我会再补一句文字。

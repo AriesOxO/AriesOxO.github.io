@@ -14,12 +14,13 @@ titles:
   zh-Hant: &ZH_HANT  攝影
   zh-TW: *ZH_HANT
   zh-HK: *ZH_HANT
-lightbox: true
+lightbox: false
 ---
 
 <div class="photography-page">
   <p class="photography-desc">用镜头记录世界 📷</p>
 
+  {% if site.data.photos.size > 0 %}
   <!-- 标签筛选 -->
   <div class="photography-filters">
     {% assign all_tags = "" | split: "" %}
@@ -53,8 +54,8 @@ lightbox: true
     {% endfor %}
   </div>
 
-  {% if site.data.photos.size == 0 %}
-  <p style="text-align: center; color: var(--text-color-d); padding: 3rem 0;">作品整理中，敬请期待~</p>
+  {% else %}
+  <p style="text-align: center; color: var(--text-color-d); padding: 3rem 0;">正在整理照片，先看看<a href="/memos.html">生活记录</a>。</p>
   {% endif %}
 </div>
 

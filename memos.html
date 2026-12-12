@@ -17,7 +17,7 @@ titles:
 ---
 
 <div class="memos-page">
-  <p class="memos-desc">碎片想法 · 日常记录 · 随手一记 ✍️</p>
+  <p class="memos-desc">日常想法和做项目时的小发现。{% if site.data.photos.size > 0 %}<a href="/photography.html">摄影作品</a>{% endif %}</p>
   <div class="memo-timeline">
     {% assign memos = site.data.memos %}
     {% for memo in memos %}

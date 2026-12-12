@@ -1,24 +1,27 @@
 ---
 layout: project
 title: piz
-tagline: "用自然语言操控终端的智能命令助手 — 告别死记硬背，描述即执行"
+tagline: "用日常语言描述任务，检查生成的终端命令，再决定是否执行。"
 description: "piz 是一款 Rust 编写的 CLI 工具，将自然语言翻译为 Shell 命令。支持多 LLM 后端、三层安全防护、本地缓存、命令纠错、交互式对话，跨平台开箱即用。"
 repo: https://github.com/AriesOxO/piz
 status: active
-version: v0.3.2
+version: v0.3.3
 tags: [Rust, CLI, AI, LLM]
 color: "#e8590c"
-order: 1
+project: piz
+order: 2
+quick_link: '#快速安装'
+quick_label: 快速安装
 features:
   - title: 自然语言驱动
     icon: fas fa-magic
-    excerpt: 用日常语言描述需求，自动生成适配当前系统和 Shell 的精确命令
+    excerpt: 根据当前操作系统、Shell 和项目类型生成候选命令。
   - title: 三层安全防护
     icon: fas fa-shield-alt
-    excerpt: Prompt 拒绝 + 注入检测（12 种攻击模式）+ 危险分级，杜绝恶意命令执行
+    excerpt: 通过模型提示、本地检查和风险分级，提醒你在执行前核对影响范围。
   - title: 多 LLM 后端
     icon: fas fa-brain
-    excerpt: 支持 OpenAI、Claude、Gemini、Ollama + 12 个兼容供应商，一键切换
+    excerpt: 可选 OpenAI、Claude、Gemini 和本地 Ollama，也支持兼容服务。
   - title: 跨平台开箱即用
     icon: fas fa-laptop-code
     excerpt: Windows / macOS / Linux 统一体验，Homebrew、Cargo、一键脚本多种安装方式
@@ -43,7 +46,7 @@ nav:
 ```bash
 $ piz 查看磁盘使用情况
   ➜ df -h
-  [Y] 执行  [n] 取消  [e] 编辑
+  [Y] 执行  [n] 取消  [e] 编辑  [r] 重新生成
 
 $ piz 找出所有大于100M的文件
   ➜ find . -size +100M -type f
@@ -52,7 +55,7 @@ $ piz 查看3000端口被谁占用
   ➜ lsof -i :3000
 ```
 
-你只需要说"想做什么"，piz 负责翻译成"怎么做"。
+以上是类 Unix 环境下的示例。实际输出取决于模型和当前环境。结果不合适时，可以编辑命令，或在确认菜单中选择重新生成。
 
 ## 快速安装
 
@@ -84,44 +87,35 @@ cargo install piz
 
 | 能力 | 说明 |
 |------|------|
-| 🗣 自然语言 → 命令 | 描述需求，得到精确命令 |
+| 🗣 自然语言 → 命令 | 描述需求，检查候选命令 |
 | 🔧 命令纠错 | `piz fix` 自动诊断失败命令，修复重试最多 3 轮 |
 | 💬 交互式对话 | `piz chat` 多轮对话模式，支持上下文跟进 |
 | 📖 命令解释 | `piz -e 'command'` 逐参数拆解命令含义 |
 | 🎯 多候选方案 | `-n 3` 生成多个命令方案，自主选择 |
-| ⚡ 本地缓存 | SQLite + TTL + LRU 淘汰，重复查询秒返回 |
+| ⚡ 本地缓存 | 按模型、包管理器和终端环境区分命令，默认保留 48 小时 |
 | 🐚 Shell 集成 | `piz init` 让 cd/export/source 在当前 Shell 生效，内置 p/pf/pc 快捷别名 |
 | 🔄 自动更新 | `piz update` 一键升级，后台静默检查新版本 |
 
 ## 安全机制
 
-piz 不盲目信任 LLM 输出，实现了**纵深防御**：
-
-**第一层 · Prompt 拒绝** — 非命令输入（闲聊、注入尝试）被 LLM 拒绝，不生成可执行命令
-
-**第二层 · 注入检测** — 本地正则扫描 12 种恶意模式（环境变量泄露、编码载荷、反弹 Shell、配置文件攻击等），命中直接拦截
-
-**第三层 · 危险分级** — 44 条规则分三级处理：
-
-| 级别 | 行为 | 示例 |
-|------|------|------|
-| ✅ 安全 | 自动执行 | `ls`、`df -h`、`git status` |
-| ⚠️ 警告 | 弹出确认 | `sudo apt install`、`chmod 755` |
-| 🚨 危险 | 红色警告 + 强制二次确认 | `rm -rf /`、`mkfs`、`DROP TABLE` |
+piz 会提示模型只处理命令请求，再在本地检查生成结果并评估风险。
+普通交互模式下，你可以选择执行、编辑、重新生成或取消。
+开启自动确认后，工具可能跳过被判为低风险的命令的确认步骤。
+涉及文件改动时，请先检查当前目录、目标路径和影响范围。
 
 ## 支持的 LLM 供应商
 
-原生支持 **4 种后端**：OpenAI · Claude · Gemini · Ollama（本地）
-
-通过 OpenAI 兼容协议额外支持 **12 个供应商**：DeepSeek · 硅基流动 · OpenRouter · Moonshot · 智谱GLM · 百度千帆 · 阿里DashScope · Mistral · Together · Minimax · 字节BytePlus 等
+可以配置 OpenAI、Claude、Gemini 和本地 Ollama。
+使用兼容 OpenAI 协议的服务时，还可选择 DeepSeek、硅基流动和 OpenRouter 等预设。
 
 ## 技术指标
 
 | 指标 | 数据 |
 |------|------|
-| 开发语言 | Rust (edition 2021) |
-| 代码规模 | 21 个模块，约 8,700 行 |
-| 自动化测试 | 437 个（344 单元 + 45 集成 + 48 平台专项） |
-| CI 覆盖 | Ubuntu / macOS / Windows 三平台 |
-| 当前版本 | v0.3.2 |
+| 开发语言 | Rust（2021 版） |
+| 常规 CI 测试 | Ubuntu、Windows |
+| 发布构建 | Linux 和 macOS 的 x64、ARM64，以及 Windows x64 |
+| 本页对应版本 | v0.3.3 |
 | 许可证 | MIT |
+
+[阅读 v0.3.3 的缓存设计取舍]({% post_url 2026-12-13-piz-cache %})

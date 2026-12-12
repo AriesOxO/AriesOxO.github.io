@@ -26,57 +26,43 @@ titles:
   # @end locale config
 ---
 
-<div class="layout--archive js-all">
-  {%- include tags.html -%}
-  <div class="js-result layout--archive__result d-none">
-    {%- include article-list.html articles=site.posts type='brief' show_info=true reverse=true group_by='year' -%}
+<div class="layout--archive">
+  {% include tags.html %}
+  <div class="archive-status">
+    <span role="status" aria-live="polite" class="js-archive-count">共 {{ site.posts.size }} 篇文章</span>
+    <button type="button" class="archive-clear" hidden>清除筛选</button>
+  </div>
+  <p class="archive-empty" hidden>没有匹配的文章。试试其他关键词，或清除筛选。</p>
+  <div class="archive-results">
+    {% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+    {% for year in years %}
+      <details class="archive-year" data-year="{{ year.name }}" open>
+        <summary>
+          {{ year.name }} 年
+          <span class="archive-year-count">{{ year.items.size }} 篇</span>
+        </summary>
+        <ul>
+          {% for post in year.items %}
+            <li data-tag="{{ post.tags | jsonify | escape }}"
+              data-category="{{ post.categories | jsonify | escape }}"
+              data-project="{{ post.project | escape }}"
+              data-series="{{ post.series | escape }}"
+              data-order="{{ post.series_order }}"
+              data-excerpt="{{ post.description | default: post.content | strip_html | strip_newlines | strip | truncate: 150, '' | escape }}">
+              <a href="{{ post.url | relative_url }}">
+                <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%m-%d' }}</time>
+                <span>{{ post.title | escape }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endfor %}
   </div>
 </div>
 
 <script>
   {%- include scripts/archieve.js -%}
-</script>
-
-<script>
-// 归档页年份折叠：默认只展开最新年份
-(function() {
-  var SOURCES = window.TEXT_VARIABLES.sources;
-  window.Lazyload.js(SOURCES.jquery, function() {
-    var $result = $('.js-result');
-    var $sections = $result.find('section');
-    if ($sections.length <= 1) return;
-
-    $sections.each(function(i) {
-      var $sec = $(this);
-      var $header = $sec.find('.article-list__group-header');
-      var $list = $sec.find('ul.items');
-      var count = $list.find('li.item').length;
-
-      // 给标题加文章数和折叠指示器
-      $header.css('cursor', 'pointer');
-      $header.attr('title', '点击展开/收起');
-      if (!$header.find('.year-count').length) {
-        $header.append('<span class="year-count"> (' + count + ' 篇)</span>');
-      }
-      if (!$header.find('.year-toggle').length) {
-        $header.prepend('<span class="year-toggle">▼ </span>');
-      }
-
-      // 非最新年份默认折叠
-      if (i > 0) {
-        $list.hide();
-        $header.find('.year-toggle').text('► ');
-      }
-
-      // 点击切换
-      $header.on('click', function() {
-        $list.slideToggle(200);
-        var $toggle = $(this).find('.year-toggle');
-        $toggle.text($toggle.text().trim() === '►' ? '▼ ' : '► ');
-      });
-    });
-  });
-})();
 </script>
 
 {{ content }}

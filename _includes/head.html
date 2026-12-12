@@ -2,24 +2,27 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
+<meta name="theme-color" content="#fafdfc">
 <script>{%- include scripts/theme.js -%}</script>
 
 {%- include snippets/get-article-title.html article=page -%}
-<title>{%- if __return -%}{{ __return }} - {{ site.title }}{%- else -%}{{ site.title }}{%- endif -%}</title>
+<title>{%- if __return -%}{{ __return | escape }} - {{ site.title }}{%- else -%}{{ site.title }}{%- endif -%}</title>
 
 {%- assign _page_desc = page.description | default: page.excerpt | strip_html | strip_newlines | strip | truncate: 160 | default: site.description -%}
 {%- assign _page_title_full = nil -%}
 {%- include snippets/get-article-title.html article=page -%}
 {%- if __return -%}{%- assign _page_title_full = __return | append: ' - ' | append: site.title -%}{%- else -%}{%- assign _page_title_full = site.title -%}{%- endif -%}
 {%- assign _page_url = nil -%}{%- include snippets/page-url.html -%}{%- assign _page_url = __return -%}
-{%- assign _page_image = page.cover | default: site.author.avatar -%}
+{% assign share_key = page.project | default: 'meow' %}
+{% assign share_path = '/assets/images/share/' | append: share_key | append: '.png' %}
+{% assign _page_image = page.cover | default: share_path %}
 
-<meta name="description" content="{{ _page_desc }}">
+<meta name="description" content="{{ _page_desc | escape }}">
 <link rel="canonical" href="{{ _page_url }}">
 
 <!-- Open Graph -->
-<meta property="og:title" content="{{ _page_title_full }}">
-<meta property="og:description" content="{{ _page_desc }}">
+<meta property="og:title" content="{{ _page_title_full | escape }}">
+<meta property="og:description" content="{{ _page_desc | escape }}">
 <meta property="og:url" content="{{ _page_url }}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:locale" content="zh_CN">
@@ -34,9 +37,9 @@
 {%- endif -%}
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{{ _page_title_full }}">
-<meta name="twitter:description" content="{{ _page_desc }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ _page_title_full | escape }}">
+<meta name="twitter:description" content="{{ _page_desc | escape }}">
 {%- if _page_image -%}
 <meta name="twitter:image" content="{{ _page_image | absolute_url }}">
 {%- endif -%}
@@ -54,6 +57,8 @@
 
 {%- include snippets/get-sources.html -%}
 {%- assign _sources = __return -%}
-<link rel="stylesheet" href="{{ _sources.font_awesome }}" >
+{% if page.sidebar or page.url == '/friendLink.html' or page.url == '/memos.html' or page.layout == 'article' %}
+<link rel="stylesheet" href="{{ _sources.font_awesome }}" media="print" onload="this.media='all'">
+{% endif %}
 
 {%- include head/custom.html -%}

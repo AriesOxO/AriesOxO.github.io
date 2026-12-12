@@ -5,25 +5,25 @@
 ///
 
 // main colors
-$main-color-1:     #a54a5c;
+$main-color-1:     #126d5c;
 $text-color-1:     #fff;
 
 $main-color-2:     #f3c584;
 $text-color-2:     #fff;
 
-$main-color-3:     #7cc7bb;
+$main-color-3:     #d9f2e9;
 $text-color-3:     #193d34;
 
 $main-color-theme-light: rgba(#000, .9);
 $main-color-theme-dark:  rgba(#fff, .9);
 
 // page background
-$background-color: #f8fcfb;
+$background-color: #fafdfc;
 
 // text colors
-$text-color-theme-light-d: #325f74;
-$text-color-theme-light:   #3e758f;
-$text-color-theme-light-l: #50758a;
+$text-color-theme-light-d: #142f2b;
+$text-color-theme-light:   #284742;
+$text-color-theme-light-l: #506c66;
 
 $text-color-theme-dark-d:  #fff;
 $text-color-theme-dark:    rgba(#fff, .95);
@@ -43,9 +43,9 @@ $footer-text-color: $text-color-3;
 $footer-background: $main-color-3;
 
 // border and shadow colors
-$border-color:     #3e758f;
+$border-color:     #284742;
 $border-color-l:   mix(#000, $background-color, 10%);
-$decorate-color:   rgba(#bb6170, .15);
+$decorate-color:   rgba(#126d5c, .15);
 $mask-color:       rgba(#000, .9);
 $select-color:     rgba($main-color-1, .5);
 

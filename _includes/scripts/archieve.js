@@ -1,135 +1,193 @@
-(function() {
-  var SOURCES = window.TEXT_VARIABLES.sources;
-  function queryString() {
-    // This function is anonymous, is executed immediately and
-    // the return value is assigned to QueryString!
-    var i = 0, queryObj = {}, pair;
-    var queryStr = window.location.search.substring(1);
-    var queryArr = queryStr.split('&');
-    for (i = 0; i < queryArr.length; i++) {
-      pair = queryArr[i].split('=');
-      // If first entry with this name
-      if (typeof queryObj[pair[0]] === 'undefined') {
-        queryObj[pair[0]] = pair[1];
-        // If second entry with this name
-      } else if (typeof queryObj[pair[0]] === 'string') {
-        queryObj[pair[0]] = [queryObj[pair[0]], pair[1]];
-        // If third or later entry with this name
-      } else {
-        queryObj[pair[0]].push(pair[1]);
-      }
-    }
-    return queryObj;
+(function () {
+  var root = document.querySelector('.layout--archive');
+  var form = root.querySelector('.archive-filters');
+  var status = root.querySelector('.js-archive-count');
+  var clear = root.querySelector('.archive-clear');
+  var empty = root.querySelector('.archive-empty');
+  var hot = form.querySelector('.archive-hot');
+  var fields = ['tag', 'category', 'project', 'series', 'year'];
+  var names = { java: 'Java', mysql: 'MySQL', javascript: 'JavaScript',
+    rust: 'Rust', go: 'Go', python: 'Python', llm: 'LLM', fnos: 'fnOS' };
+  var counts = { tag: {}, category: {}, series: {}, year: {} };
+  var projects = Object.create(null);
+  var results = root.querySelector('.archive-results');
+  var groups = Array.prototype.slice.call(results.children);
+
+  function normalize(value) {
+    return String(value).trim().toLowerCase();
   }
 
-  var setUrlQuery = (function() {
-    var baseUrl =  window.location.href.split('?')[0];
-    return function(query) {
-      if (typeof query === 'string') {
-        window.history.replaceState(null, '', baseUrl + query);
-      } else {
-        window.history.replaceState(null, '', baseUrl);
-      }
-    };
-  })();
-
-  window.Lazyload.js(SOURCES.jquery, function() {
-    var $tags = $('.js-tags');
-    var $articleTags = $tags.find('button');
-    var $tagShowAll = $tags.find('.tag-button--all');
-    var $result = $('.js-result');
-    var $sections = $result.find('section');
-    var sectionArticles = [];
-    var $lastFocusButton = null;
-    var sectionTopArticleIndex = [];
-    var hasInit = false;
-
-    $sections.each(function() {
-      sectionArticles.push($(this).find('.item'));
+  function unique(values) {
+    return values.filter(function (value, index) {
+      return value && values.indexOf(value) === index;
     });
+  }
 
-    function init() {
-      var i, index = 0;
-      for (i = 0; i < $sections.length; i++) {
-        sectionTopArticleIndex.push(index);
-        index += $sections.eq(i).find('.item').length;
-      }
-      sectionTopArticleIndex.push(index);
-    }
-
-    function searchButtonsByTag(_tag/*raw tag*/) {
-      if (!_tag) {
-        return $tagShowAll;
-      }
-      var _buttons = $articleTags.filter('[data-encode="' + _tag + '"]');
-      if (_buttons.length === 0) {
-        return $tagShowAll;
-      }
-      return _buttons;
-    }
-    function buttonFocus(target) {
-      if (target) {
-        target.addClass('focus');
-        $lastFocusButton && !$lastFocusButton.is(target) && $lastFocusButton.removeClass('focus');
-        $lastFocusButton = target;
-      }
-    }
-
-    function tagSelect (tag/*raw tag*/, target) {
-      var result = {}, $articles;
-      var i, j, k, _tag;
-
-      for (i = 0; i < sectionArticles.length; i++) {
-        $articles = sectionArticles[i];
-        for (j = 0; j < $articles.length; j++) {
-          if (tag === '' || tag === undefined) {
-            result[i] || (result[i] = {});
-            result[i][j] = true;
-          } else {
-            var tags = $articles.eq(j).data('tags').split(',');
-            for (k = 0; k < tags.length; k++) {
-              if (tags[k] === tag) {
-                result[i] || (result[i] = {});
-                result[i][j] = true; break;
-              }
-            }
+  // Aggregate counts per article, including posts tagged with multiple aliases.
+  var articles = groups.map(function (group) {
+    return Array.prototype.map.call(group.querySelectorAll('li'), function (item) {
+      var data = item.dataset;
+      var values = { year: [group.dataset.year], project: [data.project],
+        series: [data.series], tag: JSON.parse(data.tag) || [],
+        category: JSON.parse(data.category) || [] };
+      var article = { item: item };
+      article.query = normalize([item.querySelector('span').textContent,
+        values.tag.join(' '), data.excerpt].join(' '));
+      fields.forEach(function (key) {
+        var labels = values[key];
+        var keys = labels.map(normalize);
+        article[key] = unique(keys);
+        if (key === 'project') { return; }
+        article[key].forEach(function (value) {
+          if (!Object.prototype.hasOwnProperty.call(counts[key], value)) {
+            counts[key][value] = { label: names[value] ||
+              labels[keys.indexOf(value)], count: 0 };
           }
-        }
+          counts[key][value].count++;
+        });
+      });
+      if (data.project && data.series) {
+        projects[normalize(data.project)] = normalize(data.series);
       }
-
-      for (i = 0; i < sectionArticles.length; i++) {
-        result[i] && $sections.eq(i).removeClass('d-none');
-        result[i] || $sections.eq(i).addClass('d-none');
-        for (j = 0; j < sectionArticles[i].length; j++) {
-          if (result[i] && result[i][j]) {
-            sectionArticles[i].eq(j).removeClass('d-none');
-          } else {
-            sectionArticles[i].eq(j).addClass('d-none');
-          }
-        }
-      }
-
-      hasInit || ($result.removeClass('d-none'), hasInit = true);
-
-
-      if (target) {
-        buttonFocus(target);
-        _tag = target.attr('data-encode');
-        if (_tag === '' || typeof _tag !== 'string') {
-          setUrlQuery();
-        } else {
-          setUrlQuery('?tag=' + _tag);
-        }
-      } else {
-        buttonFocus(searchButtonsByTag(tag));
-      }
-    }
-
-    var query = queryString(), _tag = query.tag;
-    init(); tagSelect(_tag);
-    $tags.on('click', 'button', function() {
-      tagSelect($(this).data('encode'), $(this));
+      return article;
     });
-
   });
+
+  Object.keys(counts).forEach(function (key) {
+    var values = Object.keys(counts[key]);
+    values.sort(function (a, b) {
+      return key === 'year' ? Number(b) - Number(a) : a.localeCompare(b, 'zh');
+    });
+    values.forEach(function (value) {
+      var option = document.createElement('option');
+      option.value = value;
+      option.textContent = counts[key][value].label;
+      form.elements[key].appendChild(option);
+    });
+  });
+
+  Object.keys(counts.tag).sort(function (a, b) {
+    return counts.tag[b].count - counts.tag[a].count;
+  }).slice(0, 6).forEach(function (tag) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.value = tag;
+    button.textContent = counts.tag[tag].label;
+    var count = document.createElement('span');
+    count.textContent = ' ' + counts.tag[tag].count;
+    button.appendChild(count);
+    button.addEventListener('click', function () {
+      form.elements.tag.value = form.elements.tag.value === tag ? '' : tag;
+      apply();
+    });
+    hot.appendChild(button);
+  });
+
+  var bySeries = false;
+  function render() {
+    var query = normalize(form.elements.q.value);
+    var active = fields.filter(function (key) { return form.elements[key].value; });
+    var filtered = !!(query || active.length);
+    var ordered = !!(form.elements.series.value || form.elements.project.value);
+    var total = 0;
+    var hotCounts = Object.create(null);
+    var tag = form.elements.tag.value;
+    var otherFilters = active.filter(function (key) { return key !== 'tag'; });
+    groups.forEach(function (group, index) {
+      var visible = 0;
+      var posts = articles[index];
+      if (ordered !== bySeries) {
+        // Keep the original chronological array intact for clearing filters.
+        var list = group.querySelector('ul');
+        var sorted = ordered ? posts.slice().sort(function (a, b) {
+          return Number(a.item.dataset.order) - Number(b.item.dataset.order);
+        }) : posts;
+        sorted.forEach(function (post) { list.appendChild(post.item); });
+        results.appendChild(groups[ordered ? groups.length - index - 1 : index]);
+      }
+      posts.forEach(function (post) {
+        var matches = post.query.indexOf(query) >= 0 && otherFilters.every(function (key) {
+          return post[key].indexOf(form.elements[key].value) >= 0;
+        });
+        if (matches) {
+          post.tag.forEach(function (name) {
+            hotCounts[name] = (hotCounts[name] || 0) + 1;
+          });
+          matches = !tag || post.tag.indexOf(tag) >= 0;
+        }
+        post.item.hidden = !matches;
+        if (matches) { visible++; }
+      });
+      group.hidden = !visible;
+      group.open = filtered || index === 0;
+      group.querySelector('.archive-year-count').textContent = visible + ' 篇';
+      total += visible;
+    });
+    Array.prototype.forEach.call(hot.children, function (button) {
+      var count = hotCounts[button.value] || 0;
+      button.querySelector('span').textContent = ' ' + count;
+      button.setAttribute('aria-pressed', button.value === tag);
+      button.disabled = !count && button.value !== tag;
+    });
+    bySeries = ordered;
+    status.textContent = (filtered ? '找到 ' : '共 ') + total + ' 篇文章' +
+      (ordered && total ? ' · 按系列顺序' : '');
+    clear.hidden = !filtered;
+    empty.hidden = !!total;
+  }
+
+  function apply() {
+    var url = new URL(window.location.href);
+    fields.concat('q').forEach(function (key) {
+      var value = form.elements[key].value.trim();
+      if (value) { url.searchParams.set(key, value); }
+      else { url.searchParams.delete(key); }
+    });
+    if (url.href !== window.location.href) {
+      window.history.pushState(null, '', url.href);
+    }
+    render();
+  }
+
+  function restore() {
+    var params = new URL(window.location.href).searchParams;
+    form.elements.q.value = params.get('q') || '';
+    fields.forEach(function (key) {
+      var value = normalize(params.get(key) || '');
+      if (key === 'series' && projects[value]) { value = projects[value]; }
+      var select = form.elements[key];
+      var previous = select.querySelector('[data-unknown]');
+      if (previous) { previous.remove(); }
+      select.value = value;
+      if (value && !select.value) {
+        var unknown = document.createElement('option');
+        unknown.dataset.unknown = '';
+        unknown.value = value;
+        unknown.textContent = params.get(key);
+        select.appendChild(unknown);
+        select.value = value;
+      }
+    });
+    render();
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    apply();
+  });
+  form.addEventListener('change', function (event) {
+    if (event.target.tagName === 'SELECT') { apply(); }
+  });
+  form.elements.q.addEventListener('search', apply);
+  clear.addEventListener('click', function () {
+    form.reset();
+    form.querySelectorAll('[data-unknown]').forEach(function (option) {
+      option.remove();
+    });
+    apply();
+    form.elements.q.focus();
+  });
+  window.addEventListener('popstate', restore);
+  restore();
+  form.hidden = false;
 })();
