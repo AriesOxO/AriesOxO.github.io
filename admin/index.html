@@ -10,6 +10,8 @@ permalink: /admin/
 <title>博客管理后台</title>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script src="/admin/vendor/js-yaml.min.js"></script>
+<script src="/admin/content.js"></script>
 <style>
 /* === CSS 变量与主题 === */
 :root {
@@ -178,7 +180,7 @@ a:hover { text-decoration: underline; }
 .meta-row { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .meta-row--full { grid-column: 1 / -1; }
 .meta-row label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
-.meta-row input {
+.meta-row select, .meta-row textarea, .meta-row input {
   padding: 6px 10px; border: 1px solid var(--border-color);
   border-radius: 4px; background: var(--bg-secondary);
   color: var(--text-primary); font-size: 0.875rem;
@@ -311,14 +313,51 @@ a:hover { text-decoration: underline; }
   .header { padding: 10px 14px; }
   .header h1 { font-size: 1rem; }
 }
+[hidden] { display: none !important; }
+.meta-row input[type=checkbox] { width: auto; }
+.meta-row textarea { font: inherit; min-height: 4em; }
+#review { margin: 0 0 12px; font-size: .875rem; }
+.list-toolbar, .editor-header, .editor-header-actions { flex-wrap: wrap; gap: 8px; }
+.editor-pane, .preview-pane { min-width: 0; }
+.editor-meta { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 </style>
 </head>
 <body>
+{% capture editor_data %}
+{
+  "rules": {{ site.data.content_rules | jsonify }},
+  "series": {{ site.data.series | jsonify }},
+  "templates": {
+    {% for name in site.data.content_rules.templates %}
+    {% capture sample %}{% include templates/{{ name }}.md %}{% endcapture %}
+    {{ name | jsonify }}: {{ sample | jsonify }}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  },
+  "projects": [
+    {% for p in site.projects %}
+    {"project": {{ p.project | jsonify }}, "title": {{ p.title | jsonify }},
+     "path": {{ p.relative_path | jsonify }}, "order": {{ p.order | jsonify }},
+     "tags": {{ p.tags | jsonify }}, "featured": {{ p.featured | jsonify }}}
+    {% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "posts": [
+    {% for p in site.posts %}
+    {"project": {{ p.project | jsonify }}, "title": {{ p.title | jsonify }},
+     "path": {{ p.path | jsonify }}, "series_order": {{ p.series_order | jsonify }},
+     "featured": {{ p.featured | jsonify }}, "featured_order": {{ p.featured_order | jsonify }}}
+    {% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+{% endcapture %}
+<script id="content-db" type="application/json">{{ editor_data | replace: '<', '\u003c' }}</script>
+
 <!-- 登录视图 -->
 <div id="view-login" class="login-view" style="display:none;">
   <div class="login-card">
     <h2>博客管理后台</h2>
-    <p>使用 GitHub 账号登录以管理博客文章</p>
+    <p>使用 GitHub 账号登录以管理文章和项目</p>
     <button class="btn btn-primary btn-lg" onclick="doLogin()">
       <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       使用 GitHub 登录
@@ -340,12 +379,14 @@ a:hover { text-decoration: underline; }
     <div id="panel-list">
       <div class="list-toolbar">
         <button class="btn btn-primary" onclick="showEditor(null)">+ 新建文章</button>
+        <button class="btn btn-outline" onclick="showEditor(null, true)">+ 新建项目</button>
         <select id="filter-status" class="search-input" style="flex:0 0 auto;min-width:auto;" onchange="filterPosts()">
           <option value="all">全部</option>
-          <option value="published">已发布</option>
+          <option value="project">项目</option>
+          <option value="published">已发布文章</option>
           <option value="draft">草稿</option>
         </select>
-        <input type="text" id="search-input" class="search-input" placeholder="搜索文章..." oninput="filterPosts()">
+        <input type="text" id="search-input" class="search-input" placeholder="搜索文章和项目..." oninput="filterPosts()">
       </div>
       <div id="posts-container" class="posts-container">
         <div class="loading">加载中...</div>
@@ -367,7 +408,30 @@ a:hover { text-decoration: underline; }
           <label>标题<span class="required-mark">*</span></label>
           <input type="text" id="meta-title" placeholder="文章标题">
         </div>
-        <div class="meta-row">
+        <div class="meta-row"><label for="meta-description">摘要 *</label><textarea id="meta-description" placeholder="读者遇到什么问题，能从这里学到什么？"></textarea></div>
+        <div class="meta-row" data-mode="article"><label for="meta-type">文章类型</label><select id="meta-type" onchange="chooseType()">
+          <option value="article">技术文章</option><option value="development-log">开发记录</option>
+          <option value="troubleshooting">排障记录</option><option value="life">生活随笔</option>
+        </select></div>
+        <div class="meta-row" data-mode="article"><label for="meta-association">关联项目</label><select id="meta-association" onchange="chooseProject()"></select></div>
+        <div class="meta-row" data-mode="project"><label for="meta-project">项目标识 *</label><input type="text" id="meta-project"></div>
+        <div class="meta-row" data-mode="project"><label for="meta-tagline">一句话介绍 *</label><input type="text" id="meta-tagline"></div>
+        <div class="meta-row" data-mode="project"><label for="meta-order">项目排序 *</label><input type="number" id="meta-order"></div>
+        <div class="meta-row" data-mode="project"><label for="meta-version">版本</label><input type="text" id="meta-version"></div>
+        <div class="meta-row" data-mode="project"><label for="meta-repo">源码地址</label><input type="text" id="meta-repo"></div>
+        <div class="meta-row" data-mode="project"><label for="meta-quick_link">快速入口</label><input type="text" id="meta-quick_link"></div>
+        <div class="meta-row" data-mode="project"><label for="meta-quick_label">入口文案</label><input type="text" id="meta-quick_label"></div>
+        <div class="meta-row" data-mode="project"><label for="meta-preview">项目预览图路径</label><input type="text" id="meta-preview"></div>
+        <div class="meta-row" data-mode="project"><label for="meta-preview_alt">图片替代文本</label><input type="text" id="meta-preview_alt"></div>
+        <div class="meta-row" data-mode="project"><label for="meta-preview_caption">图注</label><input type="text" id="meta-preview_caption"></div>
+        <div class="meta-row" data-mode="project"><label for="meta-simulated">模拟数据</label><input type="checkbox" id="meta-simulated"></div>
+        <div class="meta-row" data-mode="article"><label for="meta-series_order">篇序</label><input type="number" id="meta-series_order"></div>
+        <div class="meta-row"><label for="meta-cover">分享封面路径</label><input type="text" id="meta-cover"></div>
+        <div class="meta-row"><label for="meta-featured">首页精选</label><input type="checkbox" id="meta-featured"></div>
+        <div class="meta-row" data-mode="article"><label for="meta-featured_order">精选排序</label><input type="number" id="meta-featured_order"></div>
+        <div class="meta-row" data-mode="article"><label for="meta-featured_title">精选标题</label><input type="text" id="meta-featured_title"></div>
+        <div class="meta-row" data-mode="article"><label for="meta-featured_label">精选主题</label><input type="text" id="meta-featured_label"></div>
+        <div class="meta-row" data-mode="article">
           <label>分类</label>
           <input type="text" id="meta-category" placeholder="如：Java" list="category-list">
           <datalist id="category-list">
@@ -376,7 +440,7 @@ a:hover { text-decoration: underline; }
             <option value="开发记录"><option value="Linux"><option value="Rust">
           </datalist>
         </div>
-        <div class="meta-row">
+        <div class="meta-row" data-mode="article">
           <label>系列</label>
           <input type="text" id="meta-series" placeholder="可选，系列名称">
         </div>
@@ -388,6 +452,7 @@ a:hover { text-decoration: underline; }
           <input type="hidden" id="meta-tags">
         </div>
       </div>
+      <p id="review" role="status"></p>
       <div class="editor-toolbar">
         <button class="btn btn-outline btn-sm" onclick="insertMd('bold')" title="加粗 (Ctrl+B)"><strong>B</strong></button>
         <button class="btn btn-outline btn-sm" onclick="insertMd('italic')" title="斜体 (Ctrl+I)"><em>I</em></button>
@@ -591,11 +656,12 @@ async function loadPosts() {
   const container = document.getElementById('posts-container');
   container.innerHTML = '<div class="loading"><div class="loading-spinner"></div>加载文章列表中...</div>';
   try {
-    const [posts, drafts] = await Promise.all([
+    const [posts, drafts, projects] = await Promise.all([
       loadDir('_posts', 'published'),
-      loadDir('_drafts', 'draft')
+      loadDir('_drafts', 'draft'),
+      loadDir('_projects', 'project')
     ]);
-    currentPosts = [...posts, ...drafts].sort((a, b) => b.date.localeCompare(a.date));
+    currentPosts = [...posts, ...drafts, ...projects].sort((a, b) => b.date.localeCompare(a.date));
     filterPosts();
   } catch (e) {
     container.innerHTML = `<div class="empty-state" style="color:var(--danger)">
@@ -612,7 +678,9 @@ function renderPosts(posts) {
     return;
   }
   container.innerHTML = posts.map(p => {
-    const badge = p.status === 'draft'
+    const badge = p.status === 'project'
+      ? '<span class="badge badge-published">项目</span>'
+      : p.status === 'draft'
       ? '<span class="badge badge-draft">草稿</span>'
       : '<span class="badge badge-published">已发布</span>';
     return `
@@ -665,49 +733,126 @@ function showList() {
   loadPosts();
 }
 
-function showEditor(file) {
+const db = JSON.parse(document.getElementById('content-db').textContent);
+const field = key => document.getElementById('meta-' + key);
+const editor = document.getElementById('editor-textarea');
+let projectMode = false;
+const controls = () => document.querySelectorAll('.editor-meta [id^="meta-"]:not(#meta-tags)');
+
+function showEditor(file, project = false) {
+  clearTimeout(autoSaveTimer);
+  editingFile = file;
+  projectMode = project;
+  const type = project ? 'project' : 'article';
   document.getElementById('panel-list').style.display = 'none';
   document.getElementById('panel-editor').style.display = 'flex';
-  // 清空表单
-  document.getElementById('meta-title').value = '';
-  document.getElementById('meta-category').value = '';
-  document.getElementById('meta-series').value = '';
-  document.getElementById('meta-draft').checked = false;
-  document.getElementById('editor-textarea').value = '';
-  document.getElementById('preview-pane').innerHTML = '';
-  setTags('');
-  editingFile = file;
-  preservedFm = {};
+  document.querySelectorAll('[data-mode]').forEach(el => {
+    el.hidden = el.dataset.mode !== type;
+  });
+  document.getElementById('btn-save').disabled = false;
+  document.getElementById('btn-save').textContent = project ? '保存项目' : '保存文章';
+  field('draft').closest('label').hidden = project;
+  field('project').readOnly = !!file;
+  document.getElementById('tag-input').value = '';
+  field('association').replaceChildren(new Option('独立文章', ''));
+  for (const p of db.projects) field('association').add(new Option(p.title, p.project));
+  fillForm(BlogContent.create(db, type, '', ''), db.templates[type]);
   isDirty = false;
 }
 
+function fillForm(meta, body) {
+  preservedFm = meta;
+  for (const el of controls()) {
+    const key = el.id.slice(5);
+    if (el.type === 'checkbox') el.checked = !!meta[key];
+    else el.value = meta[key] ?? '';
+  }
+  field('type').value = meta.type || (meta.project ? 'development-log' : 'article');
+  field('association').value = meta.project || '';
+  field('draft').checked = !projectMode && (editingFile?.status === 'draft' || meta.published === false);
+  setTags(Array.isArray(meta.tags) ? meta.tags.join(', ') : meta.tags);
+  editor.value = body;
+  updatePreview(false);
+  reviewContent();
+}
+
+function chooseType() {
+  const type = field('type').value;
+  if (!editingFile && (!editor.value.trim() || Object.values(db.templates).includes(editor.value))) {
+    editor.value = db.templates[type];
+  }
+  if (type !== 'development-log') {
+    field('association').value = '';
+    field('series').value = '';
+    field('series_order').value = '';
+  }
+  updatePreview();
+}
+
+function chooseProject() {
+  const id = field('association').value;
+  field('type').value = id ? 'development-log' : 'article';
+  chooseType();
+  if (id) {
+    const next = BlogContent.seriesFor(db, id);
+    field('series').value = next.series;
+    field('series_order').value = id === preservedFm.project ? preservedFm.series_order : next.series_order;
+    if (!tagList.length) setTags(next.tags.join(', '));
+    if (!field('category').value && !preservedFm.categories) field('category').value = '开发记录';
+  }
+  scheduleAutoSave();
+}
+
 async function editPost(path, sha, name, status) {
-  showEditor({ path, sha, name, status });
-  showToast('加载文章内容...', 'info');
   try {
-    const data = await apiRequest(`/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`);
-    const content = decodeBase64(data.content);
-    editingFile.sha = data.sha;
-    // 解析 front matter
-    const fmMatch = content.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-    if (fmMatch) {
-      parseFrontMatter(fmMatch[1]);
-      document.getElementById('editor-textarea').value = fmMatch[2];
-    } else {
-      document.getElementById('editor-textarea').value = content;
-    }
-    // 草稿目录的文章默认勾选草稿
-    if (status === 'draft') document.getElementById('meta-draft').checked = true;
-    updatePreview();
-    isDirty = false;
-    showToast('文章已加载', 'success');
+    const data = await apiRequest('/repos/' + REPO_OWNER + '/' + REPO_NAME + '/contents/' + path);
+    const doc = BlogContent.parse(decodeBase64(data.content));
+    showEditor({ path, sha: data.sha, name, status }, status === 'project');
+    fillForm(doc.meta, doc.body);
   } catch (e) {
-    showToast(`加载失败: ${e.message}`, 'error');
+    showToast('加载失败，请检查网络或 YAML 格式', 'error');
   }
 }
 
-// 已被表单接管的字段，其余字段原样保留
-const MANAGED_KEYS = ['title', 'category', 'tags', 'series', 'published'];
+function formMeta() {
+  const meta = { ...preservedFm };
+  for (const el of controls()) {
+    if (el.closest('[data-mode][hidden]')) continue;
+    const key = el.id.slice(5);
+    if (key === 'type' && !meta.type && el.value === (meta.project ? 'development-log' : 'article')) continue;
+    if (el.type === 'checkbox') {
+      if (el.checked || key in meta) meta[key] = el.checked;
+    } else if (!el.value.trim()) {
+      if (meta[key] !== '') delete meta[key];
+    } else {
+      meta[key] = el.type === 'number' ? Number(el.value) : el.value.trim();
+    }
+  }
+  if (!projectMode) {
+    if (meta.association) meta.project = meta.association;
+    else delete meta.project;
+    delete meta.association;
+    if (field('draft').checked) meta.published = false;
+    else if (meta.published === false) delete meta.published;
+  }
+  if (tagList.length || meta.tags) meta.tags = tagList.slice();
+  return meta;
+}
+
+function reviewContent() {
+  for (const key of ['featured_order', 'featured_title', 'featured_label']) {
+    field(key).parentElement.hidden = projectMode || !field('featured').checked;
+  }
+  const group = projectMode ? 'projects' : 'posts';
+  const items = db[group].filter(p => p.path !== editingFile?.path);
+  const meta = formMeta();
+  const report = BlogContent.check({ ...db, [group]: items }, meta, editor.value, projectMode);
+  if (projectMode && items.some(p => p.project === meta.project)) report.errors.push('项目标识已存在');
+  const output = document.getElementById('review');
+  output.textContent = [...report.errors, ...report.warnings].join(' · ') || '内容检查通过';
+  output.style.color = report.errors.length ? 'var(--danger)' : 'var(--text-secondary)';
+  return report;
+}
 
 // ============================================================
 // 标签 chips 管理
@@ -764,81 +909,6 @@ function initTagInput() {
   });
 }
 
-function parseFrontMatter(fm) {
-  preservedFm = {};
-  const lines = fm.split('\n');
-  let i = 0;
-  const fields = {};
-  while (i < lines.length) {
-    const line = lines[i];
-    const m = line.match(/^([\w-]+):\s*(.*)$/);
-    if (!m) { i++; continue; }
-    const key = m[1];
-    let rawVal = m[2];
-    // YAML 块标量 (| 或 >) 或多行数组：收集后续缩进行
-    if (rawVal === '|' || rawVal === '>' || rawVal === '') {
-      const block = [];
-      let j = i + 1;
-      while (j < lines.length && (lines[j].match(/^\s+/) || lines[j].trim() === '')) {
-        block.push(lines[j]); j++;
-      }
-      if (block.length) {
-        fields[key] = rawVal + '\n' + block.join('\n');
-        i = j; continue;
-      }
-    }
-    fields[key] = rawVal;
-    i++;
-  }
-  // 填入表单 / 保留未知
-  for (const [key, val] of Object.entries(fields)) {
-    const clean = String(val).replace(/^["']|["']$/g, '');
-    if (key === 'title') document.getElementById('meta-title').value = clean;
-    else if (key === 'category') document.getElementById('meta-category').value = clean;
-    else if (key === 'tags') {
-      // 支持 [a, b] 行内格式；YAML 列表格式取每行 - 项
-      let tags;
-      if (val.includes('\n')) {
-        tags = val.split('\n').map(l => l.replace(/^\s*-\s*/, '').trim()).filter(Boolean);
-      } else {
-        tags = val.replace(/^\[|\]$/g, '').split(',').map(t => t.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
-      }
-      setTags(tags.join(', '));
-    }
-    else if (key === 'series') document.getElementById('meta-series').value = clean;
-    else if (key === 'published') document.getElementById('meta-draft').checked = (clean === 'false');
-    else preservedFm[key] = val; // 未知字段原样保留
-  }
-}
-
-function buildFrontMatter() {
-  const title = document.getElementById('meta-title').value.trim();
-  const category = document.getElementById('meta-category').value.trim();
-  const tags = document.getElementById('meta-tags').value.trim();
-  const series = document.getElementById('meta-series').value.trim();
-  const isDraft = document.getElementById('meta-draft').checked;
-
-  let fm = '---\n';
-  fm += `title: "${title.replace(/"/g, '\\"')}"\n`;
-  if (category) fm += `category: ${category}\n`;
-  if (tags) {
-    const arr = tags.split(',').map(t => t.trim()).filter(Boolean);
-    fm += `tags: [${arr.join(', ')}]\n`;
-  }
-  if (series) fm += `series: "${series.replace(/"/g, '\\"')}"\n`;
-  if (isDraft) fm += `published: false\n`;
-  // 回写保留的未知字段
-  for (const [key, val] of Object.entries(preservedFm)) {
-    if (String(val).includes('\n')) {
-      fm += `${key}: ${val}\n`;
-    } else {
-      fm += `${key}: ${val}\n`;
-    }
-  }
-  fm += '---\n';
-  return fm;
-}
-
 // ============================================================
 // 保存文章
 // ============================================================
@@ -850,19 +920,27 @@ async function savePost() {
     showToast('请输入文章标题', 'error');
     return;
   }
-  const isDraft = document.getElementById('meta-draft').checked;
-  const targetDir = isDraft ? '_drafts' : '_posts';
-  const content = document.getElementById('editor-textarea').value;
-  const fullContent = buildFrontMatter() + '\n' + content;
+  const isDraft = !projectMode && field('draft').checked;
+  const report = reviewContent();
+  if (report.errors.length && (!isDraft || report.errors.some(e => e.includes('凭据')))) {
+    showToast(report.errors.join('、'), 'error');
+    return;
+  }
+  const targetDir = projectMode ? '_projects' : isDraft ? '_drafts' : '_posts';
+  const meta = formMeta();
+  const fullContent = '---\n' + BlogContent.dump(meta) + '---\n' + editor.value;
   const encoded = encodeBase64(fullContent);
 
   // 确定文件名
   let filename;
   if (editingFile && editingFile.name) {
     filename = editingFile.name;
+    if (!isDraft && !projectMode && !/^\d{4}-\d{2}-\d{2}-/.test(filename)) {
+      filename = BlogContent.today() + '-' + filename;
+    }
   } else {
-    const date = new Date().toISOString().slice(0, 10);
-    filename = `${date}-${generateSlug(title)}.md`;
+    const date = BlogContent.today();
+    filename = projectMode ? meta.project + '.md' : `${date}-${generateSlug(title)}.md`;
   }
   const path = `${targetDir}/${filename}`;
   const oldPath = editingFile && editingFile.path;
@@ -870,7 +948,7 @@ async function savePost() {
 
   setBtnLoading(btn, true, '保存中...');
   try {
-    const body = { message: `docs: ${editingFile && editingFile.path ? '更新' : '新建'}${isDraft ? '草稿' : '文章'} ${filename}`, content: encoded };
+    const body = { message: `docs: ${editingFile && editingFile.path ? '更新' : '新建'}${projectMode ? '项目' : isDraft ? '草稿' : '文章'} ${filename}`, content: encoded };
     // 移动时不带 sha（新文件），否则带 sha（更新）
     if (!isMoving && editingFile && editingFile.sha) body.sha = editingFile.sha;
     const res = await apiRequest(`/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`, {
@@ -886,7 +964,12 @@ async function savePost() {
         body: JSON.stringify({ message: `docs: 移动文章 ${filename}`, sha: editingFile.sha })
       });
     }
-    editingFile = { path, sha: res.content.sha, name: filename, status: isDraft ? 'draft' : 'published' };
+    editingFile = { path, sha: res.content.sha, name: filename, status: projectMode ? 'project' : isDraft ? 'draft' : 'published' };
+    const group = projectMode ? 'projects' : 'posts';
+    db[group] = db[group].filter(p => p.path !== oldPath);
+    if (!isDraft) db[group].push({ ...meta, path });
+    if (projectMode) field('project').readOnly = true;
+    preservedFm = meta;
     isDirty = false;
     clearLocalDraft();
     showToast(isDraft ? '已保存为草稿' : '保存成功！', 'success');
@@ -897,7 +980,7 @@ async function savePost() {
       showToast(`保存失败: ${e.message}`, 'error');
     }
   } finally {
-    setBtnLoading(btn, false, '保存文章');
+    setBtnLoading(btn, false, projectMode ? '保存项目' : '保存文章');
   }
 }
 
@@ -913,6 +996,7 @@ const LOCAL_DRAFT_KEY = 'admin_local_draft';
 
 function collectDraft() {
   return {
+    meta: formMeta(), file: editingFile, projectMode,
     title: document.getElementById('meta-title').value,
     category: document.getElementById('meta-category').value,
     tags: document.getElementById('meta-tags').value,
@@ -925,17 +1009,19 @@ function collectDraft() {
 }
 
 function scheduleAutoSave() {
+  reviewContent();
   isDirty = true;
   if (autoSaveTimer) clearTimeout(autoSaveTimer);
   autoSaveTimer = setTimeout(() => {
     const d = collectDraft();
-    if (d.title || d.content) {
+    if ((d.title || d.content) && !reviewContent().errors.some(e => e.includes("凭据"))) {
       localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(d));
     }
   }, 1000);
 }
 
 function clearLocalDraft() {
+  clearTimeout(autoSaveTimer);
   localStorage.removeItem(LOCAL_DRAFT_KEY);
 }
 
@@ -946,6 +1032,13 @@ function restoreLocalDraft() {
     const d = JSON.parse(raw);
     const when = new Date(d.savedAt).toLocaleString('zh-CN');
     if (confirm(`检测到未保存的草稿（${when}）\n标题：${d.title || '(无标题)'}\n\n是否恢复？`)) {
+      if (d.meta) {
+        showEditor(d.file, d.projectMode);
+        fillForm(d.meta, d.content);
+        field('draft').checked = !!d.draft;
+        isDirty = true;
+        return;
+      }
       showEditor(d.path ? { path: d.path, name: d.path.split('/').pop() } : null);
       document.getElementById('meta-title').value = d.title || '';
       document.getElementById('meta-category').value = d.category || '';
@@ -961,11 +1054,7 @@ function restoreLocalDraft() {
 }
 
 function generateSlug(title) {
-  // 使用时间戳作为 slug（避免中文 URL 编码问题）
-  const ts = Date.now().toString(36);
-  // 尝试提取英文单词
-  const english = title.replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').toLowerCase();
-  return english || ts;
+  return title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || Date.now().toString(36);
 }
 
 // ============================================================
@@ -974,6 +1063,11 @@ function generateSlug(title) {
 let deleting = false;
 async function deletePost(path, sha, name) {
   if (deleting) return;
+  const project = db.projects.find(p => p.path === path);
+  if (project && (db.series[project.project] || db.posts.some(p => p.project === project.project))) {
+    showToast('请先在仓库中处理关联文章和系列配置', 'error');
+    return;
+  }
   if (!confirm(`确定要删除文章「${name}」吗？此操作不可撤销。`)) return;
   deleting = true;
   showToast('删除中...', 'info');
@@ -998,12 +1092,11 @@ async function deletePost(path, sha, name) {
 // ============================================================
 // Markdown 预览
 // ============================================================
-function updatePreview() {
-  const md = document.getElementById('editor-textarea').value;
-  const raw = marked.parse(md);
-  const html = window.DOMPurify ? DOMPurify.sanitize(raw) : raw;
-  document.getElementById('preview-pane').innerHTML = html;
-  scheduleAutoSave();
+function updatePreview(save = true) {
+  const pane = document.getElementById('preview-pane');
+  if (window.marked && window.DOMPurify) pane.innerHTML = DOMPurify.sanitize(marked.parse(editor.value));
+  else pane.textContent = editor.value;
+  if (save) scheduleAutoSave();
 }
 
 // ============================================================
@@ -1178,11 +1271,8 @@ function initDragDrop() {
 // 全局事件：快捷键 + 未保存保护
 // ============================================================
 function initGlobalEvents() {
-  // meta 输入框变更标记 dirty
-  ['meta-title', 'meta-category', 'meta-series'].forEach(id => {
-    document.getElementById(id).addEventListener('input', scheduleAutoSave);
-  });
-  document.getElementById('meta-draft').addEventListener('change', () => { isDirty = true; });
+  document.querySelector('.editor-meta').addEventListener('input', scheduleAutoSave);
+  field('draft').addEventListener('change', scheduleAutoSave);
   initTagInput();
 
   // 关闭/刷新页面前提醒

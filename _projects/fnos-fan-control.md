@@ -1,5 +1,7 @@
 ---
 layout: project
+featured: true
+simulated: true
 project: fnos-fan-control
 title: fnos-fan-control
 tagline: "为飞牛 NAS 调节风扇转速，让 CPU 和硬盘各用一条温控曲线"

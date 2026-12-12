@@ -1,4 +1,8 @@
 ---
+featured: true
+featured_order: 3
+featured_label: AI 工具
+featured_title: 模型输出不符合预期，piz 怎么处理？
 title: "piz 开发日志（四）：容错与智能——解析回退与自动修复"
 date: 2026-03-17
 categories: [Rust, CLI, AI]

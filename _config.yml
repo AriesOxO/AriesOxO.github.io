@@ -198,6 +198,7 @@ exclude:
   - AGENTS.md
   - CLAUDE.md
   - Rakefile
+  - /scripts
   - /docs
   - /node_modules
   - /screenshots

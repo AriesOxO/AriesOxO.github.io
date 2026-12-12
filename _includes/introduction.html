@@ -17,11 +17,14 @@
 <div class="section-head" id="projects">
   <h2>我做的项目</h2><a href="{{ '/projects.html' | relative_url }}">全部项目</a>
 </div>
-{% include works.html %}
+{% include works.html featured=true %}
 <div class="section-head"><h2>精选文章</h2></div>
+{% assign picks = site.posts | where: 'featured', true | sort: 'featured_order' %}
 <div class="picks">
-  <a href="{% post_url 2025-02-17-记一次性能优化 %}"><small>后端性能</small>百万级数据导出为什么慢？用 Arthas 定位循环里的重复查询</a>
-  <a href="{% post_url 2026-12-11-辣评从用户体系到稳定发布 %}"><small>产品设计</small>有了账号，以前的评论算谁的？</a>
-  <a href="{% post_url 2026-03-17-piz-dev-blog-4-resilience %}"><small>AI 工具</small>模型输出不符合预期，piz 怎么处理？</a>
-  <a href="{% post_url 2026-03-29-fnos-fan-control-dev-blog-3-review %}"><small>硬件适配</small>给不同 NAS 做风扇控制，怎么验证兼容性？</a>
+  {% for pick in picks limit:site.data.content_rules.maxPosts %}
+    <a href="{{ pick.url | relative_url }}">
+      <small>{{ pick.featured_label | default: pick.categories.first | escape }}</small>
+      {{ pick.featured_title | default: pick.title | escape }}
+    </a>
+  {% endfor %}
 </div>

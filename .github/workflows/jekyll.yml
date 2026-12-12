@@ -15,6 +15,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate content
+        run: npm run check:content && npm run check:projects && npm run test:content && npm run test:theme
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -26,6 +31,8 @@ jobs:
         run: bundle exec jekyll build --destination ./_site
         env:
           JEKYLL_ENV: production
+      - name: Check internal links
+        run: npm run check:links
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
   deploy:

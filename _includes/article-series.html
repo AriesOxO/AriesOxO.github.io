@@ -4,7 +4,7 @@
   <nav class="series-nav" aria-label="项目与系列">
     <a href="{{ work.url | relative_url }}">{{ work.title | escape }} 项目</a>
     <details>
-      <summary>系列目录　{{ page.series_order }} / {{ parts.size }}</summary>
+      <summary>系列目录　第 {{ page.series_order }} 篇 · 共 {{ parts.size }} 篇</summary>
       {% include series-list.html %}
     </details>
   </nav>

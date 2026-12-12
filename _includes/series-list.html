@@ -1,18 +1,9 @@
 <ol class="series-list">
   {% for part in parts %}
-    {% if part.project == 'laping-platform' %}
-      {% case part.series_order %}
-        {% when 1 %}{% assign chapter = '起源与架构' %}
-        {% when 3 %}{% assign chapter = '投稿、评论与比赛' %}
-        {% when 9 %}{% assign chapter = '管理与用户体验' %}
-        {% when 14 %}{% assign chapter = '性能与工程化' %}
-        {% when 29 %}{% assign chapter = '从测试到发布' %}
-        {% when 32 %}{% assign chapter = '用户体系与持续维护' %}
-        {% else %}{% assign chapter = nil %}
-      {% endcase %}
-    {% endif %}
+    {% assign series = site.data.series[part.project] %}
+    {% assign chapter = series.chapters | where: 'start', part.series_order | first %}
     <li>
-      {% if chapter and part.project == 'laping-platform' %}<strong>{{ chapter }}</strong>{% endif %}
+      {% if chapter %}<strong>{{ chapter.title | escape }}</strong>{% endif %}
       <a href="{{ part.url | relative_url }}"{% if page.url == part.url %} aria-current="page"{% endif %}>{{ part.title | escape }}</a>
     </li>
   {% endfor %}

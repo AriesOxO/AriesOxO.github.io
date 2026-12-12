@@ -13,21 +13,23 @@ layout: base
       <div class="work-actions">
         <a class="solid" href="{{ page.quick_link | default: '#guide' }}">{{ page.quick_label | default: '阅读案例' }}</a>
         {% if page.repo %}<a href="{{ page.repo }}">GitHub</a>{% endif %}
-        <a href="#journal">开发记录 ({{ parts.size }})</a>
+        {% if parts.size > 0 %}<a href="#journal">开发记录 ({{ parts.size }})</a>{% endif %}
       </div>
     </div>
     <figure>
       {% if page.preview %}<a href="{{ page.preview | relative_url }}">{% endif %}
       {% include project-preview.html hero=true %}
       {% if page.preview %}</a>{% endif %}
-      <figcaption>{{ page.preview_caption | default: '终端示例，确认后才会执行命令。' }}</figcaption>
+      {% if page.preview_caption %}<figcaption>{{ page.preview_caption | escape }}</figcaption>{% endif %}
     </figure>
   </div>
+  {% if page.features.size > 0 %}
   <dl class="case-features">
     {% for feature in page.features %}
       <div><dt>{{ feature.title }}</dt><dd>{{ feature.excerpt }}</dd></div>
     {% endfor %}
   </dl>
+  {% endif %}
   <section class="guide" id="guide">
     <nav aria-label="文档导航" class="guide-nav">
       <button type="button" aria-expanded="false" aria-controls="guide-links">文档导航</button>
@@ -35,10 +37,12 @@ layout: base
     </nav>
     <div class="guide-text">
       <div class="article__content js-article-content">{{ content }}</div>
+      {% if parts.size > 0 %}
       <section id="journal">
         <h2>开发记录 · {{ parts.size }} 篇</h2>
         {% include series-list.html %}
       </section>
+      {% endif %}
     </div>
   </section>
 </main>

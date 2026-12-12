@@ -1,11 +1,14 @@
 {% assign works = site.projects | sort: 'order' %}
+{% if include.featured %}
+  {% assign works = works | where: 'featured', true | slice: 0, site.data.content_rules.maxProjects %}
+{% endif %}
 <div class="works">
   {% for work in works %}
     <a class="work" href="{{ work.url | relative_url }}">
       <span class="work-visual">{% include project-preview.html %}</span>
       <strong>{{ work.title | escape }} <span aria-hidden="true">↗</span></strong>
-      <span>{{ work.tagline }}</span>
-      <small>{{ work.tags | join: ' · ' }}{% if work.preview %}　模拟数据{% endif %}</small>
+      <span>{{ work.tagline | escape }}</span>
+      <small>{{ work.tags | join: ' · ' }}{% if work.simulated %}　模拟数据{% endif %}</small>
     </a>
   {% endfor %}
 </div>

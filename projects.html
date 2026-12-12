@@ -10,6 +10,6 @@ comment: false
   <h2>按项目读开发记录</h2>
   {% for work in works %}
     {% assign logs = site.posts | where: 'project', work.project %}
-    <a href="{{ work.url | relative_url }}#journal">{{ work.title }} · {{ logs.size }} 篇</a>
+    {% if logs.size > 0 %}<a href="{{ work.url | relative_url }}#journal">{{ work.title }} · {{ logs.size }} 篇</a>{% endif %}
   {% endfor %}
 </section>

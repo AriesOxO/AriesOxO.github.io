@@ -15,7 +15,8 @@
 {%- assign _page_url = nil -%}{%- include snippets/page-url.html -%}{%- assign _page_url = __return -%}
 {% assign share_key = page.project | default: 'meow' %}
 {% assign share_path = '/assets/images/share/' | append: share_key | append: '.png' %}
-{% assign _page_image = page.cover | default: share_path %}
+{% assign share_file = site.static_files | where: 'path', share_path | first %}
+{% assign _page_image = page.cover | default: share_file.path | default: '/assets/images/share/meow.png' %}
 
 <meta name="description" content="{{ _page_desc | escape }}">
 <link rel="canonical" href="{{ _page_url }}">

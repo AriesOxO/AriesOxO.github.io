@@ -1,4 +1,8 @@
 ---
+featured: true
+featured_order: 4
+featured_label: 硬件适配
+featured_title: 给不同 NAS 做风扇控制，怎么验证兼容性？
 title: "fnOS 风扇控制开发日志（三）：多设备适配、测试策略与项目复盘"
 date: 2026-03-29
 categories: [Python, NAS, 开发记录]

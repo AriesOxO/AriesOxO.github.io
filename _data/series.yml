@@ -1,0 +1,16 @@
+piz:
+  name: piz 开发日志
+  tags: [piz, Rust, CLI]
+laping-platform:
+  name: 辣评开发记录
+  tags: [辣评, Go, Vue]
+  chapters:
+    - {start: 1, title: 起源与架构}
+    - {start: 3, title: 投稿、评论与比赛}
+    - {start: 9, title: 管理与用户体验}
+    - {start: 14, title: 性能与工程化}
+    - {start: 29, title: 从测试到发布}
+    - {start: 32, title: 用户体系与持续维护}
+fnos-fan-control:
+  name: fnOS 风扇控制开发日志
+  tags: [fnOS, NAS, Python]

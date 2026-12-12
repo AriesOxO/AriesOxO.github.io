@@ -1,5 +1,8 @@
 ---
 layout: project
+featured: true
+demo: terminal
+preview_caption: 终端示例，确认后才会执行命令。
 title: piz
 tagline: "用日常语言描述任务，检查生成的终端命令，再决定是否执行。"
 description: "piz 是一款 Rust 编写的 CLI 工具，将自然语言翻译为 Shell 命令。支持多 LLM 后端、三层安全防护、本地缓存、命令纠错、交互式对话，跨平台开箱即用。"

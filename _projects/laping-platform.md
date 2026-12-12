@@ -1,5 +1,7 @@
 ---
 layout: project
+featured: true
+simulated: true
 project: laping-platform
 title: 辣评
 tagline: 小说比赛的作品与评论平台，让参赛者找回多年前的作品，让组织者核清每一届的成绩。
