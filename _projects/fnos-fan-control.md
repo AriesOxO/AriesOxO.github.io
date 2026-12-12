@@ -5,7 +5,7 @@ tagline: "飞牛NAS 风扇控制器 — 自定义温控曲线、多模式控制�
 description: "飞牛NAS (fnOS) 的 FPK 风扇控制应用，支持四种运行模式、自定义温控曲线、多风扇区域独立控制、Web 深色主题管理界面，纯 Python 零依赖。"
 repo: https://github.com/AriesOxO/fnos-fan-control
 status: active
-version: v1.1.1
+version: v1.1.3
 tags: [Python, NAS, fnOS, 硬件控制]
 color: "#19be6b"
 order: 2
@@ -52,7 +52,7 @@ nav:
 
 | 版本 | 下载 | 说明 |
 |------|------|------|
-| **v1.1.1**（推荐） | [fan-control-1.1.1.fpk](https://github.com/AriesOxO/fnos-fan-control/releases/download/v1.1.1/fan-control-1.1.1.fpk) | 修复安装和启动问题 |
+| **v1.1.3**（推荐） | [fan-control-1.1.3.fpk](https://github.com/AriesOxO/fnos-fan-control/releases/download/v1.1.3/fan-control-1.1.3.fpk) | 修复单区域配置下手动转速和温控曲线保存问题 |
 
 > 历史版本请前往 [GitHub Releases](https://github.com/AriesOxO/fnos-fan-control/releases) 页面查看。
 
@@ -89,7 +89,7 @@ http://你的NAS地址:端口
 
 ```bash
 # 通过 CLI 安装
-appcenter-cli install-fpk fan-control-1.1.1.fpk -v 1
+appcenter-cli install-fpk fan-control-1.1.3.fpk -v 1
 ```
 
 ### 卸载与重装
@@ -234,7 +234,15 @@ ssh user@nas 'cd /tmp/fpk-src && fnpack build'
 
 ## 更新日志
 
-### v1.1.1（最新）
+### v1.1.3（最新）
+- 修复单风扇区域配置下手动转速未保存到区域配置的问题
+- 修复单区域切换到新版配置格式后，温控曲线没有写入区域配置的问题
+
+### v1.1.2
+- 修复单区域配置迁移后温控曲线保存丢失的问题
+- 桌面入口改为直接打开应用根路径，移除多余的访问路径配置
+
+### v1.1.1
 - 修复 manifest URL 尖括号导致应用中心安装失败
 - 修复 v2 配置格式下启动崩溃
 - 移除设置界面多余配置项
