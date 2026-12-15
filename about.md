@@ -2,13 +2,13 @@
 layout: page
 title: 关于 meow
 comment: false
-description: 我是 meow，写 Java 后端，也开发终端助手 piz、飞牛 NAS 风扇控制器和小说比赛平台辣评。欢迎通过邮件或 GitHub 交流。
+description: 我是 meow，一名全栈开发者，关注从后端服务到前端交互的实现与打磨，也记录技术实践、产品探索和生活中的小发现。
 ---
 <div class="article__content profile" markdown="1">
 <img src="{{ site.author.avatar | relative_url }}" alt="" width="96" height="96">
 
-我是 meow，一名后端开发工程师。工作里常和 Java、Spring Boot、MyBatis、MySQL 打交道。
-下班后，我喜欢把身边的小麻烦写成工具。
+我是一名全栈开发者，从后端服务到前端交互，都喜欢亲手实现和打磨。我关注的不只是代码能不能运行，也在意产品是否好用、问题是否真正解决。
+这里记录技术实践、产品探索和生活中的小发现。
 
 想聊技术、产品或合作，可以[写邮件给我](mailto:{{ site.author.email }})，
 也可以在 [GitHub](https://github.com/{{ site.author.github }}) 找到我。
