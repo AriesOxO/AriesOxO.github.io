@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570">
+<title>Windows 本地大模型部署结构</title>
+<desc>量化 GGUF 分片和视觉投影文件由 llama.cpp 服务加载，在 CPU 和 GPU 上协作推理，再向本机和可信局域网客户端提供接口。</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111b2b"/><stop offset="1" stop-color="#08111e"/></linearGradient><linearGradient id="mint"><stop stop-color="#42d9b5"/><stop offset="1" stop-color="#55b8ed"/></linearGradient></defs>
+<rect width="1200" height="570" rx="28" fill="url(#bg)"/><text x="64" y="72" fill="#eef5ff" font-family="Segoe UI,sans-serif" font-size="30" font-weight="700">本地模型运行结构</text><text x="64" y="108" fill="#9db1c8" font-family="Segoe UI,sans-serif" font-size="17">Windows · Qwen4-35B-A3B UD-IQ4_XS · llama.cpp</text>
+<g font-family="Segoe UI,sans-serif">
+<rect x="58" y="157" width="260" height="287" rx="22" fill="#142338" stroke="#31445b" stroke-width="2"/><text x="88" y="199" fill="#55dfbd" font-size="18" font-weight="700">模型目录</text>
+<rect x="82" y="222" width="211" height="74" rx="13" fill="#1b2c43"/><text x="99" y="252" fill="#f1f6ff" font-size="15">GGUF 分片 1</text><text x="99" y="276" fill="#9db1c8" font-size="13">约 19.11 GiB</text>
+<rect x="82" y="308" width="211" height="74" rx="13" fill="#1b2c43"/><text x="99" y="338" fill="#f1f6ff" font-size="15">GGUF 分片 2</text><text x="99" y="362" fill="#9db1c8" font-size="13">约 10.73 GiB</text>
+<rect x="82" y="394" width="211" height="34" rx="10" fill="#183c42"/><text x="96" y="416" fill="#8cf3d4" font-size="13">mmproj-F16 · 视觉输入</text>
+<path d="M329 300h58" stroke="url(#mint)" stroke-width="5"/><path d="m381 290 15 10-15 10" fill="none" stroke="#55dfbd" stroke-width="5"/>
+<rect x="402" y="157" width="365" height="287" rx="22" fill="#142338" stroke="#31445b" stroke-width="2"/><text x="434" y="199" fill="#55dfbd" font-size="18" font-weight="700">llama.cpp 服务</text>
+<rect x="432" y="221" width="305" height="82" rx="15" fill="#1b2c43"/><text x="457" y="254" fill="#f1f6ff" font-size="16">llama-server.exe</text><text x="457" y="280" fill="#9db1c8" font-size="14">OpenAI 兼容 API · 端口 8888</text>
+<rect x="432" y="316" width="145" height="94" rx="15" fill="#183b42"/><text x="458" y="353" fill="#8cf3d4" font-size="18" font-weight="700">GPU</text><text x="458" y="381" fill="#bdd6e0" font-size="14">8 GB 显存</text>
+<rect x="592" y="316" width="145" height="94" rx="15" fill="#2d2c4d"/><text x="618" y="353" fill="#d4b9ff" font-size="18" font-weight="700">CPU + 内存</text><text x="618" y="381" fill="#c8c4e5" font-size="14">i7-12700 · 32 GB</text>
+<path d="M778 300h58" stroke="url(#mint)" stroke-width="5"/><path d="m830 290 15 10-15 10" fill="none" stroke="#55dfbd" stroke-width="5"/>
+<rect x="852" y="157" width="290" height="287" rx="22" fill="#142338" stroke="#31445b" stroke-width="2"/><text x="882" y="199" fill="#55dfbd" font-size="18" font-weight="700">直接连接</text>
+<rect x="881" y="225" width="232" height="71" rx="14" fill="#1b2c43"/><text x="906" y="255" fill="#f1f6ff" font-size="15">本机浏览器</text><text x="906" y="278" fill="#9db1c8" font-size="13">127.0.0.1</text>
+<rect x="881" y="312" width="232" height="91" rx="14" fill="#1b2c43"/><text x="906" y="345" fill="#f1f6ff" font-size="15">可信家庭局域网</text><text x="906" y="371" fill="#9db1c8" font-size="13">OpenAI 兼容客户端</text>
+<text x="60" y="511" fill="#9db1c8" font-size="15">模型文件大于显存，采用 CPU / GPU 混合推理。局域网只在受信任的私有网络内开放。</text></g></svg>

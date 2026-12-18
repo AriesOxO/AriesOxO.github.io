@@ -14,3 +14,6 @@ laping-platform:
 fnos-fan-control:
   name: fnOS 风扇控制开发日志
   tags: [fnOS, NAS, Python]
+glancerelay:
+  name: 屏脉 GlanceRelay 开发记录
+  tags: [屏脉, Windows, Android]
