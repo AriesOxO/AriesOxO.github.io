@@ -6,7 +6,7 @@ tagline: "把闲置 Android 手机变成 Windows 电脑的实时性能副屏。"
 description: "屏脉在 Windows 采集电脑硬件状态，并在 Android 仪表盘中实时呈现。支持局域网 Wi-Fi 与蓝牙直连、硬件曲线、横屏常亮和护屏设置，不使用账号或云端监控。"
 repo: https://github.com/AriesOxO/GlanceRelay
 status: active
-version: v1.1.0
+version: v1.1.1
 tags: [Windows, Android, 硬件监控, 开源]
 color: "#42d9b5"
 order: 4
@@ -70,6 +70,6 @@ Wi-Fi 使用 HTTPS 与证书固定。蓝牙使用随机挑战、双向密钥认�
 
 ## 版本与源码
 
-首个正式版为 v1.1.0。今后版本、安装包、变更说明和 SHA-256 文件校验清单都从[最新正式版页面](https://github.com/AriesOxO/GlanceRelay/releases/latest)获取。这里维护相对长期稳定的项目介绍和入门步骤。
+当前版本为 [v1.1.1](https://github.com/AriesOxO/GlanceRelay/releases/tag/v1.1.1)。从 v1.1.0 或同名测试版升级时，请手动下载对应安装包。升级后，Windows 可从托盘检查更新，Android 可从「设置 → 关于屏脉」查看下载进度、重试或继续安装。详情见[GlanceRelay v1.1.1 更新]({% post_url 2026-12-18-glancerelay-update %})。今后版本、安装包、变更说明和 SHA-256 文件校验清单都从[最新正式版页面](https://github.com/AriesOxO/GlanceRelay/releases/latest)获取。这里维护相对长期稳定的项目介绍和入门步骤。
 
 项目自有代码采用 [GPL-3.0-only](https://github.com/AriesOxO/GlanceRelay/blob/main/LICENSE.md)。LibreHardwareMonitor、PawnIO 等第三方组件保留各自许可，详见[第三方组件说明](https://github.com/AriesOxO/GlanceRelay/blob/main/THIRD_PARTY_NOTICES.md)。功能变更和兼容结论会在本页的[屏脉开发记录](#journal)中持续补充。
