@@ -1,7 +1,7 @@
 ---
 layout: article
 author: meow
-title: "GlanceRelay v1.1.1 更新"
+title: "屏脉 GlanceRelay 开发记录（二）｜v1.1.1 更新"
 date: 2026-12-18 17:55:00 +0800
 categories: [开发记录, 开源项目]
 tags: [屏脉, Windows, Android, 应用更新]

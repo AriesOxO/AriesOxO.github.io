@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: "fnOS 风扇控制 v1.1.3：为什么保存成功，刷新后却变回原值？"
+title: "fnOS 风扇控制开发日志（四）｜v1.1.3：为什么保存成功，刷新后却变回原值？"
 date: 2026-12-13
 categories:
   - 开发记录
