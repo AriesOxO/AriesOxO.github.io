@@ -1,7 +1,7 @@
 ---
 layout: article
 author: meow
-title: GlanceRelay v1.3.0：发现电脑后直接申请连接
+title: 屏脉 GlanceRelay 开发记录（三）｜v1.3.0：发现电脑后直接申请连接
 date: 2026-12-19
 description: "手机已经发现电脑，却还要扫码才能连接。记录屏脉 v1.3.0 怎样加入电脑确认配对、调整横屏设置，以及微信小程序蓝牙当前的稳定性边界。"
 tags:
