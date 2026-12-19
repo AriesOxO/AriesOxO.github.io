@@ -39,6 +39,8 @@ Windows 端每秒采集并发送电脑指标，Android 端将它们组织成卡�
 
 ## 首次使用：安装、配对、确认数据
 
+> v1.3.0 已支持发现电脑后申请连接、由电脑确认配对，扫码保留为快捷方式。以下记录项目起步时的使用流程，当前入门步骤见[项目页]({{ '/projects/glancerelay/' | relative_url }})，改动背景见[最新开发记录]({% post_url 2026-12-19-glancerelay-130-pairing %})。
+
 1. 在[正式版本页](https://github.com/AriesOxO/GlanceRelay/releases/latest)下载 Windows x64 安装包和 Android APK。一般联网使用选轻量版；需要离线安装时选择完整版。
 2. Windows 安装器会检测 .NET 运行环境。若缺失，会先展示依赖和下载地址，等待用户确认后下载安装，再复检。PawnIO 驱动也会在首次启动时检查。
 3. 在 Windows 托盘菜单打开“配对手机”，在 Android 应用中选择“配对”，扫描电脑显示的二维码。
