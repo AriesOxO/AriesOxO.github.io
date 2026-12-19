@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="910" viewBox="0 0 1400 910" role="img" aria-label="本地测试：119 项全部通过">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f805d"/></marker></defs>
+<rect width="1400" height="910" fill="#f7faf8"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#233c32">
+<text x="60" y="78" font-size="43" fill="#233c32" text-anchor="start" font-weight="700">本地测试：119 项全部通过</text>
+<text x="60" y="126" font-size="25" fill="#60776b" text-anchor="start" font-weight="400">Node.js test runner · 真实输出排版，非终端截图</text>
+<rect x="60" y="185" width="1280" height="580" rx="18" fill="#edf3ef" stroke="#c9ddd2" stroke-width="2"/>
+<text x="95" y="234" font-size="29" fill="#2f805d" text-anchor="start" font-weight="700">npm test</text>
+<text x="95" y="291" font-size="26" fill="#233c32" text-anchor="start" font-weight="400">✔ 旧超时执行清理后不能结算新人工重试，结果必须来自新执行 (46.5814ms)</text>
+<text x="95" y="342" font-size="26" fill="#233c32" text-anchor="start" font-weight="400">ℹ tests 119</text>
+<text x="95" y="393" font-size="26" fill="#233c32" text-anchor="start" font-weight="400">ℹ suites 0</text>
+<text x="95" y="444" font-size="26" fill="#233c32" text-anchor="start" font-weight="400">ℹ pass 119</text>
+<text x="95" y="495" font-size="26" fill="#233c32" text-anchor="start" font-weight="400">ℹ fail 0</text>
+<text x="95" y="546" font-size="26" fill="#233c32" text-anchor="start" font-weight="400">ℹ cancelled 0</text>
+<text x="95" y="597" font-size="26" fill="#233c32" text-anchor="start" font-weight="400">ℹ skipped 0</text>
+<text x="95" y="648" font-size="26" fill="#233c32" text-anchor="start" font-weight="400">ℹ todo 0</text>
+<text x="95" y="699" font-size="26" fill="#233c32" text-anchor="start" font-weight="400">ℹ duration_ms 16246.8864</text>
+<text x="60" y="800" font-size="27" fill="#60776b" text-anchor="start" font-weight="400">包含超时、取消、清理、重试以及历史指标保留等回归行为。</text>
+<line x1="60" y1="818" x2="1340" y2="818" stroke="#c9ddd2"/>
+<text x="60" y="856" font-size="22" fill="#60776b" text-anchor="start" font-weight="400">来源：2026-12-19 本地执行日志末尾 9 行 · 耗时按原始输出保留。</text>
+</g></svg>

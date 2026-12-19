@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000" role="img" aria-label="一次登录，对应一份独立租约">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f805d"/></marker></defs>
+<rect width="1400" height="1000" fill="#f7faf8"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#233c32">
+<text x="60" y="78" font-size="43" fill="#233c32" text-anchor="start" font-weight="700">一次登录，对应一份独立租约</text>
+<text x="60" y="126" font-size="25" fill="#60776b" text-anchor="start" font-weight="400">店务通 v0.2.6 · 远程授权流程示意</text>
+<rect x="60" y="175" width="1280" height="80" rx="18" fill="#e0f1e7" stroke="#c9ddd2" stroke-width="2"/>
+<text x="90" y="227" font-size="31" fill="#233c32" text-anchor="start" font-weight="700">租约身份 = 用户 + 应用登录会话 + 平台</text>
+<rect x="60" y="300" width="390" height="180" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="88" y="350" font-size="30" fill="#233c32" text-anchor="start" font-weight="700">01  申请与校验</text>
+<text x="88" y="394" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">检查用户会话与平台归属</text>
+<text x="88" y="434" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">同平台防止抢占他人窗口</text>
+<rect x="505" y="300" width="390" height="180" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="533" y="350" font-size="30" fill="#233c32" text-anchor="start" font-weight="700">02  隔离运行资源</text>
+<text x="533" y="394" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">独立 Browser / Display</text>
+<text x="533" y="434" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">VNC 端口仅监听回环地址</text>
+<rect x="950" y="300" width="390" height="180" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="978" y="350" font-size="30" fill="#233c32" text-anchor="start" font-weight="700">03  用户完成登录</text>
+<text x="978" y="394" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">只操作当前租约的桌面</text>
+<text x="978" y="434" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">活动续租并检查过期</text>
+<polyline points="450,390 505,390" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="895,390 950,390" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1145,480 1145,575" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="950" y="575" width="390" height="180" rx="18" fill="#e0f1e7" stroke="#c9ddd2" stroke-width="2"/>
+<text x="978" y="625" font-size="30" fill="#233c32" text-anchor="start" font-weight="700">04  采集授权</text>
+<text x="978" y="669" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">读取平台授权与 Cookie</text>
+<text x="978" y="709" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">校验实际平台店铺身份</text>
+<rect x="505" y="575" width="390" height="180" rx="18" fill="#e0f1e7" stroke="#c9ddd2" stroke-width="2"/>
+<text x="533" y="625" font-size="30" fill="#233c32" text-anchor="start" font-weight="700">05  加密保存</text>
+<text x="533" y="669" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">AES-256-GCM</text>
+<text x="533" y="709" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">保存授权与 Storage State</text>
+<rect x="60" y="575" width="390" height="180" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="88" y="625" font-size="30" fill="#233c32" text-anchor="start" font-weight="700">06  关闭与释放</text>
+<text x="88" y="669" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">关闭浏览器、连接与进程</text>
+<text x="88" y="709" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">释放桌面和临时目录</text>
+<polyline points="950,665 895,665" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="505,665 450,665" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="60" y="800" width="1280" height="95" rx="18" fill="#edf3ef" stroke="#c9ddd2" stroke-width="2"/>
+<text x="90" y="840" font-size="29" fill="#233c32" text-anchor="start" font-weight="700">失败、关闭、会话退出或过期</text>
+<text x="90" y="878" font-size="25" fill="#60776b" text-anchor="start" font-weight="400">回收当前租约及资源；授权采集失败不保留临时登录会话。</text>
+<line x1="60" y1="908" x2="1340" y2="908" stroke="#c9ddd2"/>
+<text x="60" y="946" font-size="22" fill="#60776b" text-anchor="start" font-weight="400">来源：sessionFor / authorization 路由 / remote-desktop.mjs · 阶段名称为流程描述。</text>
+</g></svg>

@@ -1,0 +1,16 @@
+{
+  "command": "npm test",
+  "source": "2026-12-19 本地测试输出",
+  "presentation": "真实输出排版，非终端截图",
+  "lastNineLines": [
+    "✔ 旧超时执行清理后不能结算新人工重试，结果必须来自新执行 (46.5814ms)",
+    "ℹ tests 119",
+    "ℹ suites 0",
+    "ℹ pass 119",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 16246.8864"
+  ]
+}

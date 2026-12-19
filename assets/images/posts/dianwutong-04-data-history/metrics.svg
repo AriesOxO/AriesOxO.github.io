@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="970" viewBox="0 0 1400 970" role="img" aria-label="缺失、清除与零，分别处理">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f805d"/></marker></defs>
+<rect width="1400" height="970" fill="#f7faf8"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#233c32">
+<text x="60" y="78" font-size="43" fill="#233c32" text-anchor="start" font-weight="700">缺失、清除与零，分别处理</text>
+<text x="60" y="126" font-size="25" fill="#60776b" text-anchor="start" font-weight="400">历史快照合并 · 每列独立从同一旧记录更新，以下均为合成数据</text>
+<rect x="60" y="175" width="1280" height="130" rx="18" fill="#e0f1e7" stroke="#c9ddd2" stroke-width="2"/>
+<text x="90" y="220" font-size="27" fill="#2f805d" text-anchor="start" font-weight="700">旧记录</text>
+<text x="90" y="274" font-size="34" fill="#233c32" text-anchor="start" font-weight="700">预计收入 100.00 元   /   有效订单 10 单   /   客单价 10.00 元</text>
+<rect x="60" y="355" width="400" height="440" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="88" y="414" font-size="40" fill="#2f805d" text-anchor="start" font-weight="700">undefined</text>
+<text x="88" y="461" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">本次未提供</text>
+<line x1="88" y1="493" x2="432" y2="493" stroke="#c9ddd2"/>
+<text x="88" y="550" font-size="31" fill="#233c32" text-anchor="start" font-weight="400">保留收入 100.00 元</text>
+<text x="88" y="614" font-size="31" fill="#233c32" text-anchor="start" font-weight="400">保留有效订单 10 单</text>
+<text x="88" y="678" font-size="31" fill="#233c32" text-anchor="start" font-weight="400">客单价 10.00 元</text>
+<text x="88" y="756" font-size="24" fill="#60776b" text-anchor="start" font-weight="400">记录 retainedMetrics</text>
+<rect x="500" y="355" width="400" height="440" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="528" y="414" font-size="40" fill="#2f805d" text-anchor="start" font-weight="700">null</text>
+<text x="528" y="461" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">明确清除 / 不可用</text>
+<line x1="528" y1="493" x2="872" y2="493" stroke="#c9ddd2"/>
+<text x="528" y="550" font-size="31" fill="#233c32" text-anchor="start" font-weight="400">预计收入 —</text>
+<text x="528" y="614" font-size="31" fill="#233c32" text-anchor="start" font-weight="400">有效订单 —</text>
+<text x="528" y="678" font-size="31" fill="#233c32" text-anchor="start" font-weight="400">客单价 —</text>
+<text x="528" y="756" font-size="24" fill="#60776b" text-anchor="start" font-weight="400">零与未知保持区别</text>
+<rect x="940" y="355" width="400" height="440" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="968" y="414" font-size="40" fill="#2f805d" text-anchor="start" font-weight="700">0</text>
+<text x="968" y="461" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">有效零值，覆盖旧记录</text>
+<line x1="968" y1="493" x2="1312" y2="493" stroke="#c9ddd2"/>
+<text x="968" y="550" font-size="31" fill="#233c32" text-anchor="start" font-weight="400">预计收入 0.00 元</text>
+<text x="968" y="614" font-size="31" fill="#233c32" text-anchor="start" font-weight="400">有效订单 0 单</text>
+<text x="968" y="678" font-size="31" fill="#233c32" text-anchor="start" font-weight="400">客单价 —</text>
+<text x="968" y="756" font-size="24" fill="#60776b" text-anchor="start" font-weight="400">订单为零时清除客单价</text>
+<text x="60" y="845" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">示例输入：expectedIncome 与 recordCount 取同列值；averageOrderValue 未提供。</text>
+<line x1="60" y1="878" x2="1340" y2="878" stroke="#c9ddd2"/>
+<text x="60" y="916" font-size="22" fill="#60776b" text-anchor="start" font-weight="400">来源：createPerformanceStore · 展示值反映可用性，订单未知时内部数量可为 0。</text>
+</g></svg>

@@ -2,5 +2,5 @@ maxPosts: 4
 maxProjects: 3
 minTags: 2
 maxTags: 5
-tags: [Java, Spring Boot, MySQL, Docker, Rust, CLI, AI, LLM, Go, Vue, SQLite, Python, NAS, fnOS, Linux, JavaScript, GitHub Actions]
+tags: [Java, Spring Boot, MySQL, Docker, Rust, CLI, AI, LLM, Go, Vue, SQLite, Python, NAS, fnOS, Linux, JavaScript, GitHub Actions, 店务通, Node.js, Playwright, 工程实践]
 templates: [article, development-log, troubleshooting, project, life]

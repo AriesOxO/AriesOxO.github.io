@@ -17,3 +17,21 @@ fnos-fan-control:
 glancerelay:
   name: 屏脉 GlanceRelay 开发记录
   tags: [屏脉, Windows, Android]
+
+dianwutong:
+  name: 店务通开发记录
+  tags:
+    - 店务通
+    - Node.js
+    - SQLite
+  chapters:
+    - start: 1
+      title: 起点与架构
+    - start: 3
+      title: 会话与数据
+    - start: 5
+      title: 任务与交互
+    - start: 7
+      title: 效率与验证
+    - start: 9
+      title: 开源与复盘

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120" role="img" aria-label="一个进程，明确的资源边界">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f805d"/></marker></defs>
+<rect width="1400" height="1120" fill="#f7faf8"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#233c32">
+<text x="60" y="78" font-size="43" fill="#233c32" text-anchor="start" font-weight="700">一个进程，明确的资源边界</text>
+<text x="60" y="126" font-size="25" fill="#60776b" text-anchor="start" font-weight="400">店务通 v0.2.6 · 实际模块关系示意</text>
+<rect x="510" y="175" width="380" height="120" rx="18" fill="#e0f1e7" stroke="#c9ddd2" stroke-width="2"/>
+<text x="538" y="225" font-size="32" fill="#233c32" text-anchor="start" font-weight="700">静态浏览器界面</text>
+<text x="538" y="269" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">HTML · CSS · JavaScript</text>
+<polyline points="700,295 700,355" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="725" y="335" font-size="23" fill="#2f805d" text-anchor="start" font-weight="400">请求 / WebSocket</text>
+<rect x="510" y="355" width="380" height="130" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="538" y="405" font-size="32" fill="#233c32" text-anchor="start" font-weight="700">认证 HTTP 服务</text>
+<text x="538" y="449" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">用户会话与数据归属校验</text>
+<polyline points="510,420 225,420 225,570" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="240" y="530" font-size="23" fill="#2f805d" text-anchor="start" font-weight="400">读写</text>
+<polyline points="700,485 700,570" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="725" y="535" font-size="23" fill="#2f805d" text-anchor="start" font-weight="400">浏览器操作</text>
+<rect x="60" y="570" width="330" height="155" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="88" y="620" font-size="32" fill="#233c32" text-anchor="start" font-weight="700">SQLite</text>
+<text x="88" y="664" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">门店 · 业绩 · 授权状态</text>
+<text x="88" y="704" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">加密会话 · 持久任务</text>
+<rect x="480" y="570" width="440" height="155" rx="18" fill="#e0f1e7" stroke="#c9ddd2" stroke-width="2"/>
+<text x="508" y="620" font-size="30" fill="#233c32" text-anchor="start" font-weight="700">有界 browserOperations</text>
+<text x="508" y="664" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">限制并发与等待容量</text>
+<text x="508" y="704" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">平台锁避免同平台冲突</text>
+<rect x="1010" y="570" width="330" height="155" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="1038" y="620" font-size="32" fill="#233c32" text-anchor="start" font-weight="700">任务调度器</text>
+<text x="1038" y="664" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">扫描持久 sync_jobs</text>
+<text x="1038" y="704" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">查询 → 保存 → 推送</text>
+<polyline points="1175,570 1175,420 890,420" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1040" y="390" font-size="23" fill="#2f805d" text-anchor="start" font-weight="400">服务内调度</text>
+<polyline points="1010,650 920,650" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="700,725 700,825" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="400" y="825" width="500" height="155" rx="18" fill="#e0f1e7" stroke="#c9ddd2" stroke-width="2"/>
+<text x="428" y="875" font-size="32" fill="#233c32" text-anchor="start" font-weight="700">每个平台独立浏览器</text>
+<text x="428" y="919" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">独立 Context / 页面</text>
+<text x="428" y="959" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">远程模式：独立 Desktop</text>
+<polyline points="900,900 1010,900" fill="none" stroke="#2f805d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1010" y="825" width="330" height="155" rx="18" fill="white" stroke="#c9ddd2" stroke-width="2"/>
+<text x="1038" y="875" font-size="32" fill="#233c32" text-anchor="start" font-weight="700">已授权的平台</text>
+<text x="1038" y="919" font-size="26" fill="#60776b" text-anchor="start" font-weight="400">适配查询与状态采集</text>
+<line x1="60" y1="1028" x2="1340" y2="1028" stroke="#c9ddd2"/>
+<text x="60" y="1066" font-size="22" fill="#60776b" text-anchor="start" font-weight="400">来源：server.mjs 与 lib/ · Desktop 为远程登录模式的资源。</text>
+<text x="60" y="1097" font-size="22" fill="#60776b" text-anchor="start" font-weight="400">查询结果保存到 SQLite；推送使用用户配置的机器人。</text>
+</g></svg>

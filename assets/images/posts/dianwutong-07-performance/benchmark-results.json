@@ -1,0 +1,337 @@
+{
+  "benchmarkDate": "2026-12-19",
+  "scope": "Windows 本机模拟负载。独立副本和 SQLite，禁用调度，未配置机器人；前端健康检查模拟。未调整 SQLite 或系统性能参数。",
+  "baselineCommit": "74361e7",
+  "fixture": {
+    "shops": 31,
+    "platforms": 92,
+    "records": 10920,
+    "daysPerSeededPlatform": 120,
+    "rawPayloadBytes": 2095
+  },
+  "httpMethod": "各版本预热3次，随后交错执行各25次真实HTTP请求；延迟包括读取及解析完整JSON响应。P50/P95使用排序后的nearest-rank。",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.14.1",
+    "cpus": 20,
+    "memoryGiB": 32
+  },
+  "versions": {
+    "baseline": {
+      "applicationVersion": "0.2.5",
+      "fixtureCounts": {
+        "shops": 31,
+        "platforms": 92,
+        "records": 10920
+      },
+      "http": {
+        "samples": [
+          {
+            "iteration": 1,
+            "elapsedMs": 290.85,
+            "bytes": 252599
+          },
+          {
+            "iteration": 2,
+            "elapsedMs": 195.63,
+            "bytes": 252599
+          },
+          {
+            "iteration": 3,
+            "elapsedMs": 208.94,
+            "bytes": 252599
+          },
+          {
+            "iteration": 4,
+            "elapsedMs": 266.62,
+            "bytes": 252599
+          },
+          {
+            "iteration": 5,
+            "elapsedMs": 179.29,
+            "bytes": 252599
+          },
+          {
+            "iteration": 6,
+            "elapsedMs": 234.37,
+            "bytes": 252599
+          },
+          {
+            "iteration": 7,
+            "elapsedMs": 290.86,
+            "bytes": 252599
+          },
+          {
+            "iteration": 8,
+            "elapsedMs": 225.19,
+            "bytes": 252599
+          },
+          {
+            "iteration": 9,
+            "elapsedMs": 199.86,
+            "bytes": 252599
+          },
+          {
+            "iteration": 10,
+            "elapsedMs": 130.88,
+            "bytes": 252599
+          },
+          {
+            "iteration": 11,
+            "elapsedMs": 227.52,
+            "bytes": 252599
+          },
+          {
+            "iteration": 12,
+            "elapsedMs": 145.59,
+            "bytes": 252599
+          },
+          {
+            "iteration": 13,
+            "elapsedMs": 360.11,
+            "bytes": 252599
+          },
+          {
+            "iteration": 14,
+            "elapsedMs": 251.8,
+            "bytes": 252599
+          },
+          {
+            "iteration": 15,
+            "elapsedMs": 185.2,
+            "bytes": 252599
+          },
+          {
+            "iteration": 16,
+            "elapsedMs": 148.61,
+            "bytes": 252599
+          },
+          {
+            "iteration": 17,
+            "elapsedMs": 268.19,
+            "bytes": 252599
+          },
+          {
+            "iteration": 18,
+            "elapsedMs": 172.8,
+            "bytes": 252599
+          },
+          {
+            "iteration": 19,
+            "elapsedMs": 306.78,
+            "bytes": 252599
+          },
+          {
+            "iteration": 20,
+            "elapsedMs": 305.77,
+            "bytes": 252599
+          },
+          {
+            "iteration": 21,
+            "elapsedMs": 200,
+            "bytes": 252599
+          },
+          {
+            "iteration": 22,
+            "elapsedMs": 132.86,
+            "bytes": 252599
+          },
+          {
+            "iteration": 23,
+            "elapsedMs": 133.21,
+            "bytes": 252599
+          },
+          {
+            "iteration": 24,
+            "elapsedMs": 196.71,
+            "bytes": 252599
+          },
+          {
+            "iteration": 25,
+            "elapsedMs": 122.02,
+            "bytes": 252599
+          }
+        ],
+        "p50ms": 200,
+        "p95ms": 306.78,
+        "minimumMs": 122.02,
+        "maximumMs": 360.11,
+        "meanMs": 215.19,
+        "responseBytes": 252599
+      },
+      "frontend": {
+        "initialNodes": 4420,
+        "visibleNodes": 292,
+        "nodesAfterRender": 4420,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "mockedChecks": 0,
+        "measuredView": "overview",
+        "forcedLayout": true
+      }
+    },
+    "optimized": {
+      "applicationVersion": "0.2.6",
+      "fixtureCounts": {
+        "shops": 31,
+        "platforms": 92,
+        "records": 10920
+      },
+      "http": {
+        "samples": [
+          {
+            "iteration": 1,
+            "elapsedMs": 35.21,
+            "bytes": 65048
+          },
+          {
+            "iteration": 2,
+            "elapsedMs": 37.75,
+            "bytes": 65048
+          },
+          {
+            "iteration": 3,
+            "elapsedMs": 34.74,
+            "bytes": 65048
+          },
+          {
+            "iteration": 4,
+            "elapsedMs": 75.4,
+            "bytes": 65048
+          },
+          {
+            "iteration": 5,
+            "elapsedMs": 46.32,
+            "bytes": 65048
+          },
+          {
+            "iteration": 6,
+            "elapsedMs": 108.64,
+            "bytes": 65048
+          },
+          {
+            "iteration": 7,
+            "elapsedMs": 44.78,
+            "bytes": 65048
+          },
+          {
+            "iteration": 8,
+            "elapsedMs": 86.55,
+            "bytes": 65048
+          },
+          {
+            "iteration": 9,
+            "elapsedMs": 89.69,
+            "bytes": 65048
+          },
+          {
+            "iteration": 10,
+            "elapsedMs": 36.16,
+            "bytes": 65048
+          },
+          {
+            "iteration": 11,
+            "elapsedMs": 61.41,
+            "bytes": 65048
+          },
+          {
+            "iteration": 12,
+            "elapsedMs": 80.4,
+            "bytes": 65048
+          },
+          {
+            "iteration": 13,
+            "elapsedMs": 121.76,
+            "bytes": 65048
+          },
+          {
+            "iteration": 14,
+            "elapsedMs": 44.77,
+            "bytes": 65048
+          },
+          {
+            "iteration": 15,
+            "elapsedMs": 100.36,
+            "bytes": 65048
+          },
+          {
+            "iteration": 16,
+            "elapsedMs": 54.12,
+            "bytes": 65048
+          },
+          {
+            "iteration": 17,
+            "elapsedMs": 42.29,
+            "bytes": 65048
+          },
+          {
+            "iteration": 18,
+            "elapsedMs": 87.68,
+            "bytes": 65048
+          },
+          {
+            "iteration": 19,
+            "elapsedMs": 68.56,
+            "bytes": 65048
+          },
+          {
+            "iteration": 20,
+            "elapsedMs": 30.01,
+            "bytes": 65048
+          },
+          {
+            "iteration": 21,
+            "elapsedMs": 31.97,
+            "bytes": 65048
+          },
+          {
+            "iteration": 22,
+            "elapsedMs": 32.53,
+            "bytes": 65048
+          },
+          {
+            "iteration": 23,
+            "elapsedMs": 69.66,
+            "bytes": 65048
+          },
+          {
+            "iteration": 24,
+            "elapsedMs": 78.39,
+            "bytes": 65048
+          },
+          {
+            "iteration": 25,
+            "elapsedMs": 31.88,
+            "bytes": 65048
+          }
+        ],
+        "p50ms": 54.12,
+        "p95ms": 108.64,
+        "minimumMs": 30.01,
+        "maximumMs": 121.76,
+        "meanMs": 61.24,
+        "responseBytes": 65048
+      },
+      "frontend": {
+        "initialNodes": 439,
+        "visibleNodes": 286,
+        "nodesAfterRender": 439,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "mockedChecks": 0,
+        "measuredView": "overview",
+        "forcedLayout": true
+      }
+    }
+  },
+  "comparison": {
+    "p50ReductionPercent": 72.94,
+    "p95ReductionPercent": 64.59,
+    "responseReductionPercent": 74.25,
+    "domReductionPercent": 90.07
+  }
+}

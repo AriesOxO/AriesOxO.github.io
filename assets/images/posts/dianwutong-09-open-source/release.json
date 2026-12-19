@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/AriesOxO/dianwutong",
+  "queriedAt": "2026-12-19",
+  "visibility": "public",
+  "license": "MIT",
+  "version": "v0.2.6",
+  "ci": {
+    "runId": 50359667133,
+    "conclusion": "success",
+    "jobs": [
+      "Node.js 22",
+      "Node.js 24",
+      "security",
+      "container"
+    ]
+  },
+  "codeql": {
+    "runId": 50359666242,
+    "conclusion": "success"
+  },
+  "enabledSecurityFeatures": [
+    "private vulnerability reporting",
+    "Dependabot",
+    "secret scanning",
+    "push protection"
+  ],
+  "primaryBranch": {
+    "requiredChecks": 3,
+    "administratorException": true
+  },
+  "presentation": "根据查询结果整理，非 GitHub 页面截图"
+}
