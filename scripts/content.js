@@ -4,7 +4,8 @@ const { createHash } = require('node:crypto');
 const { parseArgs } = require('node:util');
 const c = require('../admin/content');
 const read = path => fs.readFileSync(path, 'utf8');
-const hash = (path, text) => createHash('sha256').update(path + '\n' + text).digest('hex');
+const hash = (path, text) => createHash('sha256')
+  .update(path + '\n' + text.replace(/\r\n/g, '\n')).digest('hex');
 const files = dir => fs.readdirSync(dir).filter(name => name.endsWith('.md'));
 const config = name => c.load(read('_data/' + name + '.yml'));
 
@@ -56,8 +57,8 @@ function main() {
   if (['post', 'project'].includes(command)) return generate(db, command === 'project');
   const project = command === 'projects';
   const group = project ? 'projects' : 'posts';
-  // Only exact, unchanged legacy files retain a waiver for missing summaries or H1s.
-  const legacy = new Set(read('scripts/legacy.sha256').trim().split('\n'));
+  // 只忽略换行格式差异；路径和实际内容未变的旧文才豁免摘要与一级标题检查。
+  const legacy = new Set(read('scripts/legacy.sha256').trim().split(/\r?\n/));
   const docs = project ? projects : posts;
   for (const { meta, body, path, name, digest } of docs) {
     const others = { ...db, [group]: db[group].filter(p => p !== meta) };
