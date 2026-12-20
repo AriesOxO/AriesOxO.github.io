@@ -3,10 +3,10 @@ layout: project
 project: glancerelay
 title: 屏脉 GlanceRelay
 tagline: "把闲置 Android 手机变成 Windows 或 Mac 的实时性能副屏。"
-description: "屏脉在 Windows 或 Mac 采集电脑状态，发送到 Android 横屏仪表盘。支持 Wi-Fi、蓝牙，Windows 与 Android 新增 USB 数据线直连；无需账号或云端监控。微信小程序正在开发中。"
+description: "屏脉在 Windows 或 Mac 采集电脑状态，发送到 Android 横屏仪表盘。支持 Wi-Fi、蓝牙及 Windows 与 Android 的 USB 数据线直连，设置适配小窗口与旧手机；无需账号或云端监控。微信小程序正在开发中。"
 repo: https://github.com/AriesOxO/GlanceRelay
 status: active
-version: v1.4.0
+version: v1.4.1
 tags: [Windows, Android, 硬件监控, 开源]
 color: "#42d9b5"
 order: 4
@@ -139,7 +139,9 @@ nav:
 
 在 Android 开启 USB 调试，用支持数据传输的数据线连接电脑并授权。打开 Windows 电脑端“配对手机”，点击“USB 数据线直连”，再用 Android 版屏脉扫描 USB 专用二维码。手机显示“USB 数据线 · 已连接”且数据持续刷新后即可查看，无需网络共享。Windows 轻量版和离线版均包含 USB 工具；首次使用需要手机对应的 USB 驱动。
 
-完整操作和断线排查见 [v1.4.0 使用说明](https://github.com/AriesOxO/GlanceRelay/blob/v1.4.0/docs/development/使用说明.md)，实现与实测结果见[USB 数据线开发记录]({% post_url 2026-12-20-glancerelay-140-usb %})。
+完整操作和断线排查见 [v1.4.1 使用说明](https://github.com/AriesOxO/GlanceRelay/blob/v1.4.1/docs/development/使用说明.md)，实现与实测结果见[USB 数据线开发记录]({% post_url 2026-12-20-glancerelay-140-usb %})。
+
+设置按钮、侧栏和下拉框按文字长度排列，点击下拉文字或箭头均可展开选项。小窗口中的卡片设置分行排列，滑块与数值保持对应，内容可在面板内滚动；增大字号后控件同步增高。电脑与手机前后截图、主题与护屏调整见[界面布局开发记录]({% post_url 2026-12-21-glancerelay-141-controls %})。
 
 ## 连接与隐私
 
@@ -160,6 +162,6 @@ Wi-Fi 使用 HTTPS 与证书固定。USB 经 ADB 数据隧道传输，保留 HTT
 
 ## 版本与源码
 
-当前版本为 [v1.4.0](https://github.com/AriesOxO/GlanceRelay/releases/tag/v1.4.0)，Windows、Mac 和 Android 使用统一版本。此次新增 Windows 与 Android 的 USB 数据线直连，完善隧道恢复与连接提示，并同步使用说明；正式 APK 沿用原签名，普通覆盖升级保留配置。最新变化见[USB 数据线开发记录]({% post_url 2026-12-20-glancerelay-140-usb %})，此前配对流程见[v1.3.0 开发记录]({% post_url 2026-12-19-glancerelay-130-pairing %})。安装包、变更说明和 SHA-256 文件校验清单均从[最新正式版页面](https://github.com/AriesOxO/GlanceRelay/releases/latest)获取。
+当前版本为 [v1.4.1](https://github.com/AriesOxO/GlanceRelay/releases/tag/v1.4.1)，Windows、Mac 和 Android 使用统一版本。此次统一调整侧栏、卡片布局、主题与护屏控件，改善小窗口与旧 WebView 显示，并同步使用说明；正式 APK 沿用原签名，普通覆盖升级保留配置。最新变化和前后截图见[界面布局开发记录]({% post_url 2026-12-21-glancerelay-141-controls %})，USB 直连见[v1.4.0 开发记录]({% post_url 2026-12-20-glancerelay-140-usb %})，此前配对流程见[v1.3.0 开发记录]({% post_url 2026-12-19-glancerelay-130-pairing %})。安装包、变更说明和 SHA-256 文件校验清单均从[最新正式版页面](https://github.com/AriesOxO/GlanceRelay/releases/latest)获取。
 
-项目自有代码采用 [GPL-3.0-only](https://github.com/AriesOxO/GlanceRelay/blob/main/LICENSE.md)。LibreHardwareMonitor、PawnIO 等第三方组件保留各自许可，详见[第三方组件说明](https://github.com/AriesOxO/GlanceRelay/blob/main/THIRD_PARTY_NOTICES.md)。功能变更和兼容结论会在本页的[屏脉开发记录](#journal)中持续补充。
+项目自有代码采用 [MIT 许可证](https://github.com/AriesOxO/GlanceRelay/blob/main/LICENSE.md)。LibreHardwareMonitor、PawnIO 等第三方组件保留各自许可，详见[第三方组件说明](https://github.com/AriesOxO/GlanceRelay/blob/main/THIRD_PARTY_NOTICES.md)。功能变更和兼容结论会在本页的[屏脉开发记录](#journal)中持续补充。
