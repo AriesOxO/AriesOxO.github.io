@@ -17,6 +17,81 @@ preview_alt: "fnOS 风扇控制器手动模式，模拟数据显示 CPU 温度�
 preview_caption: "v1.1.3 手动调速界面 · 模拟数据"
 quick_link: '#下载安装'
 quick_label: 下载安装
+hero_title: 给 CPU 和硬盘，|各一条温控曲线。
+eyebrow: 飞牛 NAS 风扇控制
+hero_intro: >-
+  把温度、风扇转速和运行模式放到同一页。
+  为不同区域选择温度来源与控制曲线，在 Web 界面查看状态和调整设置。
+hero_note: x86 · fnOS 1.1.8+ · 安装前确认主板驱动与 PWM 通道支持
+hero_image: /assets/images/projects/fnos/editor.png
+hero_alt: 单区域六节点温控曲线编辑器，预览温度与 PWM 占空比的对应关系
+hero_caption: v1.1.3 单区域曲线编辑界面 · 模拟数据
+scenes:
+  - title: 随温度变化，调整风扇输出
+    text: >-
+      为单区域设置 2 到 10 个温度节点，先看曲线预览再保存。
+      可以自动生成后微调，刷新页面核对设置，并观察实际温度和转速。
+    image: /assets/images/projects/fnos/editor.png
+    alt: 六节点温控曲线编辑器，显示温度与 PWM 占空比的对应关系
+    caption: v1.1.3 单区域曲线编辑界面 · 模拟数据
+  - title: CPU 与硬盘，分别管理
+    text: >-
+      每个风扇区域可以绑定自己的 PWM 通道、温度来源和控制曲线。
+      页面分别展示读数与运行模式；多区域通道和曲线通过配置文件或区域接口设置。
+    image: /assets/images/projects/fnos/zones.png
+    alt: CPU 与硬盘两个风扇区域的温度、转速和运行模式
+    caption: v1.1.3 双区域管理界面 · 模拟数据
+  - title: 需要固定输出时，切到手动模式
+    text: >-
+      默认、自动、手动和全速四种模式各有用途。
+      手动设置的是 PWM 占空比，实际转速以 RPM 读数为准。
+    image: /assets/images/projects/fnos/manual.png
+    alt: 手动模式的温度、RPM 转速和 PWM 占空比调节滑块
+    caption: v1.1.3 手动调速界面 · 模拟数据
+steps:
+  - title: 先确认安装与硬件条件
+    text: >-
+      使用 x86 平台的 fnOS 1.1.8 或更高版本，先在应用中心安装 python312。
+      风扇能否控制还取决于主板接线、驱动与写入权限。
+    link: '#兼容性'
+    label: 查看兼容范围
+  - title: 下载并上传 FPK
+    text: >-
+      下载安装包，在飞牛应用中心选择手动安装并上传。
+      安装向导可设置访问密码，也可留空。
+    link: '#下载安装'
+    label: 查看安装步骤
+  - title: 读到状态后，再调整设置
+    text: >-
+      从飞牛桌面打开应用，确认能读到温度与转速。
+      如果显示仅监控，先排查驱动和通道；调速后持续观察温度与 RPM。
+    link: '#使用教程'
+    label: 阅读使用教程
+downloads:
+  - label: 下载 v1.1.3 FPK
+    text: 适用于符合安装与硬件要求的 x86 飞牛 NAS
+    url: https://github.com/AriesOxO/fnos-fan-control/releases/download/v1.1.3/fan-control-1.1.3.fpk
+  - label: 所有发行版本
+    text: 查看版本说明与历史安装包
+    url: https://github.com/AriesOxO/fnos-fan-control/releases
+faq:
+  - question: 所有飞牛 NAS 都能调节风扇吗？
+    answer: >-
+      不能。当前 FPK 面向 x86，开发机验证的芯片为 ITE IT8772E。
+      其他硬件通过 hwmon 通用探测，能否控制取决于主板接线、驱动和写入权限。
+      仅监控状态表示当前没有可用的控制通道。
+  - question: 手动设置的百分比就是实际转速吗？
+    answer: >-
+      百分比表示 PWM 占空比，不是 RPM 转速百分比。
+      不同风扇的起转要求不同，保存设置后应核对实际转速和温度。
+  - question: 多区域曲线可以直接在页面编辑吗？
+    answer: >-
+      当前曲线编辑器用于单区域。多个区域的通道、温度来源和曲线通过
+      配置文件或区域接口设置，页面可以查看区域读数并切换运行模式。
+  - question: 读取温度或写入 PWM 失败时会怎样？
+    answer: >-
+      应用根据连续失败次数尝试全速保护或降级到默认模式，并由看门狗检查进程。
+      这些机制仍依赖芯片和驱动正确响应，不能替代实机温度与转速检查。
 features:
   - title: 四种运行模式
     icon: fas fa-sliders-h

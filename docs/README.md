@@ -15,6 +15,13 @@
 - [项目案例](content/project-guide.md)
 - [分类、标签与系列](content/taxonomy.md)
 - [视觉与交互](design/design-system.md)
+- [项目主页](design/project-homepages.md)
+
+### 当前设计讨论
+
+| 文档 | 状态 | 说明 |
+|------|------|------|
+| [项目主页参考与设计方向](discuss/project-homepage-references.md) | 草案 | 六个工具主页参考、桌面与手机截图、五个项目首屏概念 |
 
 ### 历史设计参考（与当前实现冲突时以现行规范为准）
 

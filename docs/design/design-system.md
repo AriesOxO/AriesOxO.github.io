@@ -6,6 +6,10 @@ source: _sass/custom.scss、_includes/introduction.html、_layouts/project.html
 
 沿用 forest 主题的薄荷绿强调色、正文排版与现有深浅色变量。新内容复用文章布局、项目卡片和案例页，避免在 Markdown 内单独设字号、背景色或固定宽度。
 
+项目主页在共享布局中使用各项目的强调色，并随博客明暗主题调整对比度。
+首屏、场景、上手和 FAQ 的组织见[项目主页](project-homepages.md)，
+原有正文排版和开发记录关联继续复用。
+
 ## 图片
 
 文章配图归到 `assets/images/posts/<slug>/`，项目预览归到 `assets/images/projects/<slug>/`。裁到关键操作区域，保留必要上下文。替代文本描述图里能验证的结果。图注注明模拟数据或版本，示例终端只用于对应工具。

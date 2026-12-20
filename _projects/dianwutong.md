@@ -21,6 +21,77 @@ preview_alt: 店务通桌面概览，三个演示门店的经营数据和平台�
 preview_caption: v0.2.6 本地运行截图；门店、金额和授权状态均为合成演示数据
 quick_link: 'https://github.com/AriesOxO/dianwutong/releases/tag/v0.2.6'
 quick_label: 查看开源版本
+hero_title: 多门店经营，|打开一页就能查看。
+eyebrow: 多平台商家管理 · 可自行部署
+hero_intro: >-
+  在同一页查看多个门店的经营数据，保留历史查询与同步依据。
+  缺失值、真实零值和预计口径分别展示，方便核对每一次变化。
+hero_note: 经营概览 · 历史查询 · 定时同步 · 平台授权后使用
+scenes:
+  - title: 今天经营怎样，一页查看
+    text: >-
+      按门店与平台查看经营概览，保留日期、数据来源和同步状态。
+      预计收入、财务待结算和未提供指标分别展示，回看时有据可查。
+    image: /assets/images/projects/dianwutong/desktop-overview.png
+    alt: 三个演示门店的经营概览，显示金额、订单与平台同步状态
+    caption: v0.2.6 本地运行截图 · 门店、金额与授权状态均为合成演示数据
+  - title: 选一段时间，核对历史变化
+    text: >-
+      选择门店、平台与日期区间，查看已保存的经营记录。
+      历史同步保留已有指标，缺失结果不会直接抹掉之前的有效数据。
+    image: /assets/images/projects/dianwutong/desktop-history.png
+    alt: 按门店、平台和日期查询的历史经营记录与区间汇总
+    caption: v0.2.6 历史查询界面 · 合成演示数据
+  - title: 按时同步，也保留失败线索
+    text: >-
+      设置同步时段与通知时间，由持久任务队列安排执行。
+      到期补偿与人工重试保留成功结果和失败明细，方便排查异常。
+    image: /assets/images/projects/dianwutong/desktop-settings.png
+    alt: 同步与推送设置、钉钉通知配置，以及最近任务状态
+    caption: v0.2.6 设置界面 · 合成演示数据，未配置真实通知凭据
+steps:
+  - title: 准备运行环境
+    text: >-
+      准备 Node.js 22.14+ 与 npm 10+，获取源码并安装依赖。
+      按说明安装 Playwright Chromium，或使用仓库提供的容器流程。
+    link: '#第一次运行'
+    label: 查看部署步骤
+  - title: 配置账号与加密密钥
+    text: >-
+      复制环境配置示例，填写自己的管理员账号、强口令和随机加密密钥。
+      对外提供服务时使用 HTTPS 与支持 WebSocket 的反向代理。
+    link: https://github.com/AriesOxO/dianwutong#readme
+    label: 阅读配置说明
+  - title: 授权平台，再核对同步
+    text: >-
+      启动服务后，为自己的门店完成平台授权。
+      核对日期、金额口径与同步状态，再按需设置定时任务和钉钉通知。
+    link: '#当前边界与后续维护'
+    label: 了解当前边界
+downloads:
+  - label: 查看 v0.2.6
+    text: 当前开源发行说明与源码
+    url: https://github.com/AriesOxO/dianwutong/releases/tag/v0.2.6
+  - label: 部署与配置文档
+    text: 环境要求、账号配置与兼容范围
+    url: https://github.com/AriesOxO/dianwutong#readme
+faq:
+  - question: 目前支持哪些平台？
+    answer: >-
+      项目围绕淘宝闪购、美团外卖和京东秒送的门店经营数据提供查询与同步。
+      使用需要完成对应平台授权，实际可取得的指标取决于平台返回与账号权限。
+  - question: 页面中的金额都是已结算收入吗？
+    answer: >-
+      不是。预计收入、财务待结算与未提供指标有不同含义；京东当天的
+      待结算采用预计口径。请结合日期、平台和页面标记核对，缺失值不等于零。
+  - question: 可以自动申诉低星评价吗？
+    answer: >-
+      当前淘宝低星评价支持只读同步和查询，自动申诉尚未实现。
+      平台人机验证也可能阻挡同步，模拟测试不能证明真实账号上的限制已经解除。
+  - question: 截图和测试代表真实商家验收吗？
+    answer: >-
+      本页截图使用合成演示数据。本地回归与 CI 验证接口、任务和基础运行链路，
+      真实商家账单、通知和完整 VNC 客户端仍需在对应环境验收。
 features:
   - title: 经营数据与历史
     icon: fas fa-chart-line

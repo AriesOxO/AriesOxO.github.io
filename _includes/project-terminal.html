@@ -1,0 +1,29 @@
+<div class="project-terminal" aria-label="piz 终端命令示例">
+  <div class="project-terminal-bar">
+    <span>piz / 终端示例</span>
+    <span>类 Unix 环境</span>
+  </div>
+  <div class="project-terminal-tabs" aria-label="选择终端示例">
+    <button class="project-terminal-tab" type="button"
+      data-terminal-example="disk" aria-pressed="true"
+      aria-controls="terminal-demo-body">磁盘空间</button>
+    <button class="project-terminal-tab" type="button"
+      data-terminal-example="files" aria-pressed="false"
+      aria-controls="terminal-demo-body">查找大文件</button>
+    <button class="project-terminal-tab" type="button"
+      data-terminal-example="port" aria-pressed="false"
+      aria-controls="terminal-demo-body">端口占用</button>
+  </div>
+  <div class="project-terminal-body" id="terminal-demo-body"
+    aria-live="polite" aria-atomic="true">
+    <p class="project-terminal-prompt"><span aria-hidden="true">$ </span>
+      <span data-terminal-prompt>piz 查看磁盘使用情况</span></p>
+    <span class="project-terminal-label">候选命令</span>
+    <pre class="project-terminal-command"><code data-terminal-command>df -h</code></pre>
+    <p class="project-terminal-description" data-terminal-description>
+      查看各文件系统的容量、已用空间与剩余空间。
+    </p>
+    <p class="project-terminal-choice">[Y] 执行　[n] 取消　[e] 编辑</p>
+    <p class="project-terminal-footnote">命令示意，实际结果取决于模型与环境。</p>
+  </div>
+</div>

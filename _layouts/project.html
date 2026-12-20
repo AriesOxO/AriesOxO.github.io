@@ -2,47 +2,206 @@
 layout: base
 ---
 {% include header.html %}
-<main id="main" class="case">
-  {% assign work = page %}
-  {% assign parts = site.posts | where: 'project', page.project | sort: 'series_order' %}
-  <div class="case-intro">
-    <div>
-      <a href="{{ '/projects.html' | relative_url }}">全部项目</a>　{{ page.version }}
-      <h1>{{ page.title | escape }}</h1>
-      <p>{{ page.tagline }}</p>
-      <div class="work-actions">
-        <a class="solid" href="{{ page.quick_link | default: '#guide' }}">{{ page.quick_label | default: '阅读案例' }}</a>
-        {% if page.repo %}<a href="{{ page.repo }}">GitHub</a>{% endif %}
-        {% if parts.size > 0 %}<a href="#journal">开发记录 ({{ parts.size }})</a>{% endif %}
-      </div>
-    </div>
-    <figure>
-      {% if page.preview %}<a href="{{ page.preview | relative_url }}">{% endif %}
-      {% include project-preview.html hero=true %}
-      {% if page.preview %}</a>{% endif %}
-      {% if page.preview_caption %}<figcaption>{{ page.preview_caption | escape }}</figcaption>{% endif %}
-    </figure>
-  </div>
-  {% if page.features.size > 0 %}
-  <dl class="case-features">
-    {% for feature in page.features %}
-      <div><dt>{{ feature.title }}</dt><dd>{{ feature.excerpt }}</dd></div>
-    {% endfor %}
-  </dl>
-  {% endif %}
-  <section class="guide" id="guide">
-    <nav aria-label="文档导航" class="guide-nav">
-      <button type="button" aria-expanded="false" aria-controls="guide-links">文档导航</button>
-      <div id="guide-links"></div>
+{% assign work = page %}
+{% assign parts = site.posts | where: 'project', page.project
+  | sort: 'series_order' %}
+{% assign hero_image = page.hero_image | default: page.preview %}
+{% assign hero_alt = page.hero_alt | default: page.preview_alt %}
+{% assign hero_caption = page.hero_caption | default: page.preview_caption %}
+{% assign quick_link = page.quick_link | default: '#guide' %}
+{% if page.steps.size > 0 %}{% assign quick_link = '#start' %}{% endif %}
+{% assign quick_start = quick_link | slice: 0, 1 %}
+<main id="main" class="case project-home"
+  data-project="{{ page.project | escape }}">
+  <div class="project-topline">
+    <a href="{{ '/projects.html' | relative_url }}">← 全部项目</a>
+    <nav class="project-local-nav" aria-label="项目导航">
+      <a href="#overview">功能与场景</a>
+      <a href="#start">开始使用</a>
+      <a href="#guide">使用文档</a>
+      {% if parts.size > 0 %}<a href="#journal">开发记录</a>{% endif %}
     </nav>
-    <div class="guide-text">
-      <div class="article__content js-article-content">{{ content }}</div>
-      {% if parts.size > 0 %}
-      <section id="journal">
-        <h2>开发记录 · {{ parts.size }} 篇</h2>
-        {% include series-list.html %}
-      </section>
+  </div>
+
+  <section class="project-hero" aria-labelledby="project-title">
+    <div class="project-copy">
+      <div class="project-eyebrow">
+        <span>{{ page.eyebrow | default: page.title | escape }}</span>
+        {% if page.version %}<span>{{ page.version | escape }}</span>{% endif %}
+      </div>
+      <p class="project-name">{{ page.title | escape }}</p>
+      <h1 class="project-title" id="project-title">
+        {% if page.hero_title %}
+          {% assign title_lines = page.hero_title | split: '|' %}
+          {% for line in title_lines %}<span>{{ line | escape }}</span>{% endfor %}
+        {% else %}{{ page.title | escape }}{% endif %}
+      </h1>
+      <p class="project-lead">
+        {{ page.hero_intro | default: page.tagline | escape }}
+      </p>
+      <div class="project-actions">
+        <a class="project-button primary" href="{% if quick_start == '/' %}{{ quick_link | relative_url }}{% else %}{{ quick_link | escape }}{% endif %}">
+          {{ page.quick_label | default: '开始使用' | escape }}
+          <span aria-hidden="true">↗</span>
+        </a>
+        {% if page.repo %}
+          <a class="project-button secondary" href="{{ page.repo | escape }}">
+            查看 GitHub <span aria-hidden="true">↗</span>
+          </a>
+        {% else %}
+          <a class="project-button secondary" href="#guide">阅读使用文档</a>
+        {% endif %}
+      </div>
+      {% if page.hero_note %}
+        <p class="project-meta">{{ page.hero_note | escape }}</p>
       {% endif %}
+    </div>
+    <figure class="project-visual">
+      {% if page.demo == 'terminal' %}
+        {% include project-terminal.html %}
+      {% elsif hero_image %}
+        <div class="project-window">
+          <a href="{{ hero_image | relative_url }}"
+            aria-label="查看{{ page.title | escape }}完整截图">
+            <img src="{{ hero_image | relative_url }}"
+              alt="{{ hero_alt | escape }}" fetchpriority="high">
+          </a>
+          {% if page.project == 'glancerelay' %}
+            <a class="project-device"
+              href="{{ '/assets/images/projects/glancerelay/phone-dashboard.png' | relative_url }}"
+              aria-label="查看屏脉 Android 横屏仪表盘完整截图">
+              <img src="{{ '/assets/images/projects/glancerelay/phone-dashboard.png' | relative_url }}"
+                alt="屏脉 Android 横屏仪表盘，显示电脑性能与连接状态；设备和进程信息已隐藏">
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if hero_caption %}
+        <figcaption class="project-visual-note">
+          {{ hero_caption | escape }}
+          {% if hero_image %} · 点击查看完整截图{% endif %}
+        </figcaption>
+      {% endif %}
+    </figure>
+  </section>
+
+  {% if page.features.size > 0 %}
+    <dl class="project-features">
+      {% for feature in page.features %}
+        <div><dt>{{ feature.title | escape }}</dt>
+          <dd>{{ feature.excerpt | escape }}</dd></div>
+      {% endfor %}
+    </dl>
+  {% endif %}
+
+  <section class="project-scenes" id="overview"
+    aria-labelledby="overview-title">
+    <div class="project-section-heading">
+      <span class="project-section-kicker">功能与场景</span>
+      <h2 id="overview-title">看看它怎样工作</h2>
+    </div>
+    {% for scene in page.scenes %}
+      <article class="project-scene">
+        <div class="project-scene-copy">
+          <span class="project-section-kicker">0{{ forloop.index }}</span>
+          <h3>{{ scene.title | escape }}</h3>
+          <p>{{ scene.text | escape }}</p>
+        </div>
+        {% if scene.image %}
+          <figure class="project-scene-visual">
+            <a href="{{ scene.image | relative_url }}"
+              aria-label="查看{{ scene.title | escape }}完整截图">
+              <img src="{{ scene.image | relative_url }}"
+                alt="{{ scene.alt | escape }}" loading="lazy">
+            </a>
+            {% if scene.caption %}
+              <figcaption>{{ scene.caption | escape }}</figcaption>
+            {% endif %}
+          </figure>
+        {% elsif scene.command %}
+          <figure class="project-scene-visual">
+            <div class="project-window project-command-example">
+              <span class="project-section-kicker">终端示例</span>
+              <pre><code>{{ scene.command | escape }}</code></pre>
+            </div>
+            {% if scene.caption %}
+              <figcaption>{{ scene.caption | escape }}</figcaption>
+            {% endif %}
+          </figure>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="project-start" id="start" aria-labelledby="start-title">
+    <div class="project-section-heading">
+      <span class="project-section-kicker">开始使用</span>
+      <h2 id="start-title">从这里开始</h2>
+    </div>
+    {% if page.steps.size > 0 %}
+      <ol class="project-steps">
+        {% for step in page.steps %}
+          <li class="project-step">
+            <h3>{{ step.title | escape }}</h3>
+            <p>{{ step.text | escape }}</p>
+            {% if step.link %}
+              {% assign step_start = step.link | slice: 0, 1 %}
+              <a href="{% if step_start == '/' %}{{ step.link | relative_url }}{% else %}{{ step.link | escape }}{% endif %}">
+                {{ step.label | default: '查看说明' | escape }} →
+              </a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+    {% if page.downloads.size > 0 %}
+      <div class="project-downloads">
+        {% for download in page.downloads %}
+          {% assign download_start = download.url | slice: 0, 1 %}
+          <a class="project-download" href="{% if download_start == '/' %}{{ download.url | relative_url }}{% else %}{{ download.url | escape }}{% endif %}">
+            <strong>{{ download.label | escape }}
+              <span aria-hidden="true">↗</span></strong>
+            <span>{{ download.text | escape }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+
+  {% if page.faq.size > 0 %}
+    <section class="project-faq" id="faq" aria-labelledby="faq-title">
+      <div class="project-section-heading">
+        <span class="project-section-kicker">常见问题</span>
+        <h2 id="faq-title">使用之前，你可能想知道</h2>
+      </div>
+      {% for item in page.faq %}
+        <details><summary>{{ item.question | escape }}</summary>
+          <p>{{ item.answer | escape }}</p></details>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <section class="project-docs" aria-labelledby="docs-title">
+    <div class="project-section-heading">
+      <span class="project-section-kicker">文档与开发记录</span>
+      <h2 id="docs-title">继续了解 {{ page.title | escape }}</h2>
+      <p>安装、配置与使用边界，以及项目实现过程中的取舍。</p>
+    </div>
+    <div class="guide" id="guide">
+      <nav aria-label="文档导航" class="guide-nav">
+        <button type="button" aria-expanded="false"
+          aria-controls="guide-links">文档导航</button>
+        <div id="guide-links"></div>
+      </nav>
+      <div class="guide-text">
+        <div class="article__content js-article-content">{{ content }}</div>
+        {% if parts.size > 0 %}
+          <section id="journal">
+            <h2>开发记录 · {{ parts.size }} 篇</h2>
+            {% include series-list.html %}
+          </section>
+        {% endif %}
+      </div>
     </div>
   </section>
 </main>

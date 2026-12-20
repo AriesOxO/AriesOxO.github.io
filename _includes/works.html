@@ -9,6 +9,7 @@
       <strong>{{ work.title | escape }} <span aria-hidden="true">↗</span></strong>
       <span>{{ work.tagline | escape }}</span>
       <small>{{ work.tags | join: ' · ' }}{% if work.simulated %}　模拟数据{% endif %}</small>
+      <span class="work-link">查看项目 <span aria-hidden="true">→</span></span>
     </a>
   {% endfor %}
 </div>

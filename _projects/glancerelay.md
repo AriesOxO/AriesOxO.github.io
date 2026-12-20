@@ -15,6 +15,84 @@ preview_alt: "屏脉 Windows 仪表盘显示处理器、显卡、内存、网络
 preview_caption: "Windows 开发验收截图。实时数值随设备变化，私有设备标识已隐藏。"
 quick_link: "#开始使用"
 quick_label: 开始使用
+hero_title: '让闲置手机，|成为电脑的性能副屏。'
+eyebrow: 电脑性能副屏 · Windows / Mac + Android
+hero_intro: >-
+  把电脑的 CPU、GPU、内存与网络状态放到 Android 手机上持续查看。
+  两端直接连接，无需账号或云端监控；横放手机，让性能变化留在视线里。
+hero_note: Android 8.0+ · Wi-Fi / 蓝牙 / USB 的连接条件分别说明
+hero_caption: Windows 与 Android 开发验收截图；设备标识与进程名称已隐藏，实时指标随设备变化。
+scenes:
+  - title: 电脑忙起来，状态仍在眼前
+    text: >-
+      运行模型、游戏或其他任务时，用手机查看处理器、显卡、内存、网络与磁盘。
+      支持的传感器还可以显示温度、频率和功耗，无法读取的值显示为“—”。
+    image: /assets/images/projects/glancerelay/preview.png
+    alt: 屏脉已有 Windows 仪表盘展示 CPU、GPU、内存、网络和磁盘状态
+    caption: Windows 开发验收截图；私有设备标识已隐藏，数值随设备变化。
+  - title: 发现电脑，核对后连接
+    text: >-
+      Android 发现附近的 Windows 或 Mac 后发出连接申请，
+      电脑核对申请码并同意；已有配对可以重连，也保留扫码快捷方式。
+    image: /assets/images/posts/glancerelay-130-pairing/first-connection.png
+    alt: 屏脉 Android 首次连接设置，显示发现附近电脑与查找蓝牙电脑入口
+    caption: Android 首次连接设置界面；发现电脑后按两端提示核对申请码。
+  - title: 选择适合当前设备的连接方式
+    text: >-
+      Wi-Fi 用于网络可互通的可信局域网，蓝牙提供另一条直接连接路径。
+      Windows 与 Android 还可通过已授权的 USB 数据线传输指标，无需网络共享。
+    image: /assets/images/posts/glancerelay-origin/wifi-connection.png
+    alt: 屏脉已有 Wi-Fi 连接界面，展示两端直接连接的操作入口
+    caption: 项目已有 Wi-Fi 连接截图；USB 使用条件与实测范围另见说明。
+steps:
+  - title: 安装电脑与手机两端
+    text: >-
+      从同一正式版下载适合电脑的安装包和 Android APK。
+      Windows 提供轻量与离线安装，Mac 按 Apple Silicon 或 Intel 选择。
+    link: https://github.com/AriesOxO/GlanceRelay/releases/latest
+    label: 查看最新安装包
+  - title: 发现电脑并核对申请
+    text: >-
+      两端接入互通的可信局域网，或开启蓝牙。
+      手机选择电脑并申请，电脑核对申请码后同意连接。
+    link: '#开始使用'
+    label: 阅读配对步骤
+  - title: 横放手机，调整显示
+    text: >-
+      确认连接成功且数据持续更新，再调整卡片布局、主题、常亮与 OLED 护屏。
+      需要 USB 时，先满足调试授权、数据线和驱动要求。
+    link: '#用-usb-数据线连接'
+    label: 查看 USB 连接条件
+faq:
+  - question: 需要注册账号或上传电脑数据吗？
+    answer: >-
+      不需要账号，应用不上传性能数据，也不经项目云服务中转。
+      配对二维码和文本包含私密密钥，只在自己的设备之间传递。
+  - question: 支持哪些电脑和手机？
+    answer: >-
+      电脑端提供 Windows x64、Apple Silicon arm64 和 Intel x64 的 Mac 安装包；
+      手机端支持 Android 8.0 及以上。
+      Mac 使用临时签名，尚未完成 Apple 公证，Intel 硬件兼容仍需实机验证。
+  - question: USB 数据线直连有哪些条件？
+    answer: >-
+      Android 需要开启 USB 调试并授权电脑，使用支持数据传输的数据线，
+      首次连接可能需要手机对应的 USB 驱动。
+      已完成 Windows 与 Android 实机验证；Mac USB 尚未完成实机验证，需自行提供 ADB。
+  - question: 为什么有的温度或功耗显示为“—”？
+    answer: >-
+      传感器指标取决于硬件、驱动和运行权限，无法获得的值会显示为“—”。
+      Windows 启动时按提示处理管理员权限或 PawnIO 要求，
+      不保证每台设备都能读取全部传感器；省电和后台策略也可能影响连接。
+downloads:
+  - label: Windows 电脑端
+    text: x64 · 轻量与离线 EXE / MSI，按运行环境选择
+    url: https://github.com/AriesOxO/GlanceRelay/releases/latest
+  - label: Mac 电脑端
+    text: Apple Silicon / Intel · 查看签名与兼容说明后安装
+    url: https://github.com/AriesOxO/GlanceRelay/releases/latest
+  - label: Android 手机端
+    text: Android 8.0+ · 下载与电脑端同一正式版的 APK
+    url: https://github.com/AriesOxO/GlanceRelay/releases/latest
 features:
   - title: 实时硬件面板
     icon: fas fa-chart-line
