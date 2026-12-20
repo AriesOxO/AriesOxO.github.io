@@ -3,10 +3,10 @@ layout: project
 project: glancerelay
 title: 屏脉 GlanceRelay
 tagline: "把闲置 Android 手机变成 Windows 或 Mac 的实时性能副屏。"
-description: "屏脉在 Windows 或 Mac 采集电脑状态，通过 Wi-Fi 或蓝牙发送到 Android 横屏仪表盘。手机发现电脑后可申请连接，由电脑确认配对；无需账号或云端监控。微信小程序提供源码候选版。"
+description: "屏脉在 Windows 或 Mac 采集电脑状态，发送到 Android 横屏仪表盘。支持 Wi-Fi、蓝牙，Windows 与 Android 新增 USB 数据线直连；无需账号或云端监控。微信小程序正在开发中。"
 repo: https://github.com/AriesOxO/GlanceRelay
 status: active
-version: v1.3.0
+version: v1.4.0
 tags: [Windows, Android, 硬件监控, 开源]
 color: "#42d9b5"
 order: 4
@@ -25,6 +25,9 @@ features:
   - title: 长时间横屏查看
     icon: fas fa-mobile-alt
     excerpt: 手机端支持卡片布局、主题、曲线、常亮与 OLED 护屏设置。
+  - title: USB 数据线直连
+    icon: fas fa-plug
+    excerpt: Windows 与 Android 通过已授权的 USB 数据线传输指标，无需网络共享；电脑自动维护与恢复隧道。
 nav:
   - title: 项目起源
     icon: fas fa-lightbulb
@@ -54,9 +57,15 @@ nav:
 
 配对二维码和配对文本包含私密密钥。只在自己的设备间传递，不要贴到公开网页或问题报告。
 
+### 用 USB 数据线连接
+
+在 Android 开启 USB 调试，用支持数据传输的数据线连接电脑并授权。打开 Windows 电脑端“配对手机”，点击“USB 数据线直连”，再用 Android 版屏脉扫描 USB 专用二维码。手机显示“USB 数据线 · 已连接”且数据持续刷新后即可查看，无需网络共享。Windows 轻量版和离线版均包含 USB 工具；首次使用需要手机对应的 USB 驱动。
+
+完整操作和断线排查见 [v1.4.0 使用说明](https://github.com/AriesOxO/GlanceRelay/blob/v1.4.0/docs/development/使用说明.md)，实现与实测结果见[USB 数据线开发记录]({% post_url 2026-12-20-glancerelay-140-usb %})。
+
 ## 连接与隐私
 
-Wi-Fi 使用 HTTPS 与证书固定。蓝牙使用随机挑战、双向密钥认证和 AES-GCM 加密。免扫码申请在电脑同意前不发放配对信息，结果通过临时密钥交换加密。连接由自己的电脑直接提供，不经项目云服务；应用不要求账号，也不上传性能数据。
+Wi-Fi 使用 HTTPS 与证书固定。USB 经 ADB 数据隧道传输，保留 HTTPS、电脑身份和配对密钥校验。蓝牙使用随机挑战、双向密钥认证和 AES-GCM 加密。免扫码申请在电脑同意前不发放配对信息，结果通过临时密钥交换加密。连接由自己的电脑直接提供，不经项目云服务；应用不要求账号，也不上传性能数据。
 
 传感器指标取决于电脑硬件、驱动和运行权限。无法获得的值会显示“—”。需要管理员权限或 PawnIO 的情况按 Windows 启动提示处理，不保证每一台设备都能读取所有传感器。
 
@@ -66,12 +75,13 @@ Wi-Fi 使用 HTTPS 与证书固定。蓝牙使用随机挑战、双向密钥认�
 - Mac 提供 Apple Silicon 与 Intel 安装包，包含运行时；使用临时签名，尚未完成 Apple 公证，Intel 硬件兼容仍需实机验证。
 - 手机端支持 Android 8.0 及以上版本。不同系统的后台、省电与蓝牙策略可能影响长期连接。
 - Wi-Fi 要求设备之间网络可互通；访客网络隔离或防火墙规则可能阻止局域网连接。蓝牙提供另一条直接连接方式。
+- USB 需手机开启 USB 调试并授权电脑；本轮实机验证使用 Windows 与 Android。macOS 使用 USB 通道需自行提供 ADB，尚未完成 Mac USB 实机验证。
 - OLED 护屏功能可以移动画面、空闲时变暗或显示纯黑，但不能保证消除硬件老化风险。
 - 卸载需要用户确认。应用卸载会保留配对配置、共享运行时与 PawnIO 驱动。
-- 微信小程序提供 Windows 局域网源码候选版，固定横屏，尚未在微信平台上架。用户已确认 BLE 能连接，长期稳定性仍在排查；小程序暂不支持 Mac。
+- 微信小程序正在开发中。
 
 ## 版本与源码
 
-当前版本为 [v1.3.0](https://github.com/AriesOxO/GlanceRelay/releases/tag/v1.3.0)，Windows、Mac 和 Android 使用统一版本。电脑端和手机端均需更新，才能使用发现后申请连接；正式 APK 沿用原签名，普通覆盖升级保留配置。此次配对和界面变化见[GlanceRelay v1.3.0 开发记录]({% post_url 2026-12-19-glancerelay-130-pairing %})，旧版更新与重试机制见[v1.1.1 更新记录]({% post_url 2026-12-18-glancerelay-update %})。安装包、变更说明和 SHA-256 文件校验清单均从[最新正式版页面](https://github.com/AriesOxO/GlanceRelay/releases/latest)获取。
+当前版本为 [v1.4.0](https://github.com/AriesOxO/GlanceRelay/releases/tag/v1.4.0)，Windows、Mac 和 Android 使用统一版本。此次新增 Windows 与 Android 的 USB 数据线直连，完善隧道恢复与连接提示，并同步使用说明；正式 APK 沿用原签名，普通覆盖升级保留配置。最新变化见[USB 数据线开发记录]({% post_url 2026-12-20-glancerelay-140-usb %})，此前配对流程见[v1.3.0 开发记录]({% post_url 2026-12-19-glancerelay-130-pairing %})。安装包、变更说明和 SHA-256 文件校验清单均从[最新正式版页面](https://github.com/AriesOxO/GlanceRelay/releases/latest)获取。
 
 项目自有代码采用 [GPL-3.0-only](https://github.com/AriesOxO/GlanceRelay/blob/main/LICENSE.md)。LibreHardwareMonitor、PawnIO 等第三方组件保留各自许可，详见[第三方组件说明](https://github.com/AriesOxO/GlanceRelay/blob/main/THIRD_PARTY_NOTICES.md)。功能变更和兼容结论会在本页的[屏脉开发记录](#journal)中持续补充。
