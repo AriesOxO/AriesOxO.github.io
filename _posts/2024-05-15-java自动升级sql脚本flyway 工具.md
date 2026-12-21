@@ -10,7 +10,7 @@ tags:
   - 后端
   - Spring Boot
 ---
-# 为什么要用Flyway
+## 为什么要用Flyway
 在日常开发中，我们经常会遇到下面的问题：
 - 自己写的SQL忘了在所有环境执行；
 - 别人写的SQL我们不能确定是否都在所有环境执行过了；
@@ -23,14 +23,14 @@ tags:
 有了flyway，这些问题都能得到很好的解决。
 使用了 Flyway 之后，如果再想进行数据库版本升级，就不用该以前的数据库脚本了，直接创建新的数据库脚本，项目在启动时检测了有新的更高版本的脚本，就会自动执行，这样，在和其他同事配合工作时，也会方便很多。因为正常我们都是从 Git 上拉代码下来，不拉数据库脚本，这样要是有人更新了数据库，其他同事不一定能够收到最新的通知，使用了 Flyway 就可以有效避免这个问题了。
 所有的脚本，一旦执行了，就会在 flyway_schema_history (java www.fhadmin.cn ) 表中有记录，如果你不小心搞错了，可以手动从 flyway_schema_history 表中删除记录，然后修改 SQL 脚本后再重新启动（生产环境不建议）。
-# Flyway是如何工作的
+## Flyway是如何工作的
 Flyway工作流程如下：
 1. 项目启动，应用程序完成数据库连接池的建立后，Flyway自动运行。
 2. 初次使用时，Flyway会创建一个flyway_schema_history表，用于记录sql执行记录。
 3. Flyway会扫描项目指定路径下(默认是classpath:db/migration)的所有sql脚本，与flyway_schema_history表脚本记录进行比对。如果数据库记录执行过的脚本记录，与项目中的sql脚本不一致，Flyway会报错并停止项目执行。
 4. 如果校验通过，则根据表中的sql记录最大版本号，忽略所有版本号不大于该版本的脚本。再按照版本号从小到大，逐个执行其余脚本。
 
-# 项目中使用Flyway
+## 项目中使用Flyway
 
 首先，在pom文件中引入flyway的核心依赖包：
 
@@ -195,7 +195,7 @@ flyway_schema_history里面会去记录sql文件的执行记录，每次启动�
 有了这条记录，下次再启动项目，V20210707.01、V20210707.02、V20210708.01 这个三个脚本文件就不会执行了，因为系统知道这个脚本已经执行过了，如果你还想让这些脚本再执行一遍，需要手动删除 flyway_schema_history 表中的对应记录，那么项目启动时，这个脚本就会被执行了。
 R开头的文件和V开头的文件略有不同，R开头的文件只要发送修改，都会执行一遍。V开头的文件如果执行过一般，在发送修改，就会报错。为了控制版本，我们尽量使用V开头的文件，这样我们也可以很清楚的看到每个版本中的sql文件。
 
-# 常见问题
+## 常见问题
 ## 问题1
 flyway遇到的问题Caused by: java.lang.ClassNotFoundException: org.flywaydb.core.api.callback.FlywayCallbac
 - 原因：springboot版本和flyway版本不一致，一般是flyway版本过高。

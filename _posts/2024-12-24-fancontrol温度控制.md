@@ -10,7 +10,7 @@ tags:
   - Linux
 ---
 
-# Debian 上使用 fancontrol 进行温度控制
+## Debian 上使用 fancontrol 进行温度控制
 
 ### 安装必要的软件包
 

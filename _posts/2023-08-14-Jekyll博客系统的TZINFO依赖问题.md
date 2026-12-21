@@ -9,7 +9,7 @@ tags:
   - 后端
   - 工程实践
 ---
-# 在Windows上解决Jekyll的时区问题
+## 在Windows上解决Jekyll的时区问题
 我使用Jekyll这个基于Ruby的静态博客系统已经多年了。Github Pages也默认使用Jekyll。然而在Windows上使用时,突然出现了一个时区相关的问题。
 ## 问题
 在Windows上,Jekyll无法启动,提示无法找到tzinfo依赖包的错误:
