@@ -16,7 +16,7 @@ author: meow
 permalink: /dianwutong/05-scheduler/
 ---
 
-12:00 开始推送，等它在 12:02 返回，12:01 的同步还会执行吗？店务通原来的隔离实验给出了否定答案：扫描只比较当前分钟，执行期间又有一个全局标记挡住下一次扫描。这里记录的是可控测试复现，不能写成真实商家的漏单事故。我与 Codex 协作梳理这个问题时，发现补一条超时判断还不够，计划、执行和清理需要各自有明确的状态。
+12:00 开始推送，等它在 12:02 返回，12:01 的同步还会执行吗？店务通原来的隔离实验给出了否定答案：扫描只比较当前分钟，执行期间又有一个全局标记挡住下一次扫描。这里记录的是可控测试复现，不能写成真实商家的漏单事故。梳理这个问题时我发现，补一条超时判断还不够，计划、执行和清理需要各自有明确的状态。
 
 <!--more-->
 
@@ -71,12 +71,12 @@ function scan() {
 
 超时会先反馈失败，但同用户队列和浏览器名额要等真实执行、会话关闭结束才释放。我接受这个等待代价：若只让 `Promise.race` 返回，旧查询可能仍在保存或发通知，新任务却已开始。停止服务同样先拒绝未开始操作、取消运行工作，等会话和远程桌面清理后再关闭数据库，未消费的持久记录留给恢复处理。
 
-## 我用什么证据判断可以交付
+## 调度回归覆盖了哪些时序
 
-实现、故障复现和用例整理由我与 Codex 协作完成；我的取舍是以可观察结果约束修改，而不是把全部代码写成个人手工完成的经历。模块回归在 `tests/task-scheduler.test.mjs`，共 19 项，包含跨分钟慢任务、唯一执行、立即重启、活跃实例、跨日推送、合并、关闭和旧超时清理期间重试。
+我的取舍是以可观察结果约束修改。模块回归在 `tests/task-scheduler.test.mjs`，共 19 项，包含跨分钟慢任务、唯一执行、立即重启、活跃实例、跨日推送、合并、关闭和旧超时清理期间重试。
 
 另有 `tests/task-scheduler-boundary.test.mjs` 的 6 项测试直接提取当前 `server.mjs` 函数，在可控队列、适配器和清理替身下观察查询次数、保存次数、推送调用与数据库关闭顺序。它比只模拟调度模块多走了一层，但仍没有连接真实商家平台或发送通知。
 
-在 Windows 本地可执行 `node --test tests/task-scheduler.test.mjs tests/task-scheduler-boundary.test.mjs` 复核这一部分。v0.2.6 全套本地回归为 119/119 通过；Node.js 22/24 CI、安全检查、容器基础检查及 CodeQL 也通过。项目已按 MIT 开源，但这些结果不能证明真实商家查询、通知送达或完整 VNC 客户端链路已经验收，更不能等同于零故障或百分之百覆盖。
+在 Windows 本地可执行 `node --test tests/task-scheduler.test.mjs tests/task-scheduler-boundary.test.mjs` 复核这一部分。全套 119 项回归与真实平台未实测项的范围，见[第一篇的验证范围说明]({% post_url 2026-12-19-dianwutong-01-origin %})。
 
 可从 [调度模块](https://github.com/AriesOxO/dianwutong/blob/v0.2.6/lib/task-scheduler.mjs)、[边界回归](https://github.com/AriesOxO/dianwutong/blob/v0.2.6/tests/task-scheduler-boundary.test.mjs) 和 [回归说明](https://github.com/AriesOxO/dianwutong/blob/v0.2.6/docs/testing/regression.md) 对照实现。下一篇转向页面：任务没有丢，用户正在输入的内容也不该被后台更新打断。

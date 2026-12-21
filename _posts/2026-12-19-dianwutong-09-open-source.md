@@ -52,7 +52,7 @@ permalink: /dianwutong/09-open-source/
 
 我最初使用 `ubuntu-latest`，省去了选择发行版的步骤，也把环境变化交给了外部。首次 [CI 记录](https://github.com/AriesOxO/dianwutong/actions/runs/50358122633)中，两套 Node 都在浏览器依赖安装阶段失败，尚未进入回归。共同的失败位置让我先查系统环境，而不是修改业务代码。
 
-把测试任务固定到 Ubuntu 24.04 后，[修复后的 CI](https://github.com/AriesOxO/dianwutong/actions/runs/50359667133)四个任务全部成功：Node 22、Node 24、安全扫描和容器构建。这里固定的是已知兼容条件，以后升级仍要重新核对 Playwright 与系统支持关系。本地明确范围的回归为 119/119 通过，这个数量不代表覆盖率，也不能换算成生产可靠性。
+把测试任务固定到 Ubuntu 24.04 后，[修复后的 CI](https://github.com/AriesOxO/dianwutong/actions/runs/50359667133)四个任务全部成功：Node 22、Node 24、安全扫描和容器构建。这里固定的是已知兼容条件，以后升级仍要重新核对 Playwright 与系统支持关系。本地 119 项回归的范围与未实测项集中写在[第一篇的验证范围说明]({% post_url 2026-12-19-dianwutong-01-origin %})。
 
 容器检查也从“Compose 能解析”推进到实际构建和应用启动。它创建了两个独立 X 桌面，读取各自 noVNC 静态页，在对应显示环境启动有界面的 Chromium，并检查显示、端口、资源归属和回收。这证明基础组件能一起运行，但没有操作完整 VNC 客户端，也没有登录商家平台、核对金额或发送通知。
 

@@ -16,7 +16,7 @@ author: meow
 permalink: /dianwutong/04-data-history/
 ---
 
-“当天看板还有收入，次日同步以后却没了”，是店务通这轮数据检查里最需要先解释的现象。审计用一条合成记录复现：预计收入 100 元、10 单、客单价 10 元，经过淘宝闪购历史转换与保存后，变成了 `null`、0 和 `null`。这不是一笔真实商家账单丢失的记录，却足以证明原来的更新规则会抹掉有效数据。我和 Codex 顺着适配器、SQLite 写入和历史汇总逐层检查，先把“平台没给”与“确实为零”分开。
+“当天看板还有收入，次日同步以后却没了”，是店务通这轮数据检查里最需要先解释的现象。审计用一条合成记录复现：预计收入 100 元、10 单、客单价 10 元，经过淘宝闪购历史转换与保存后，变成了 `null`、0 和 `null`。这不是一笔真实商家账单丢失的记录，却足以证明原来的更新规则会抹掉有效数据。我顺着适配器、SQLite 写入和历史汇总逐层检查，先把“平台没给”与“确实为零”分开。
 
 <!--more-->
 
@@ -84,6 +84,6 @@ record_count = CASE WHEN @recordCountProvided
 
 现在收入总计、订单总计分别汇总各自可用集合；客单价只取收入与订单共同可用且订单大于零的记录。因此该例客单价是 100 ÷ 10，也就是 10 元，并保留可用记录数量，让界面表达部分数据。若完全没有可用收入或订单，汇总返回未知；真实零收入、零订单则仍可以显示 0。不能为了让卡片更整齐就把这两种状态混起来。
 
-这轮本地 119/119 回归已通过，Node.js 22/24 CI、容器基础检查、密钥扫描与 CodeQL 也已通过。真实平台金额和通知送达还没有完成验收；通知检查只验证生成内容，没有发送消息。美团同日多账单目前仍取匹配日期的首条，是否应合计需要真实账单样本，我不能仅凭字段形状宣称这个业务口径已经纠正。
+美团同日多账单目前仍取匹配日期的首条，是否应合计需要真实账单样本，我不能仅凭字段形状宣称这个业务口径已经纠正。真实金额、通知送达等未验收项与 119 项回归的范围，见[第一篇的验证范围说明]({% post_url 2026-12-19-dianwutong-01-origin %})。
 
-项目已发布 [v0.2.6](https://github.com/AriesOxO/dianwutong/releases/tag/v0.2.6)。本文的保存与汇总依据见 [repository.mjs](https://github.com/AriesOxO/dianwutong/blob/v0.2.6/lib/repository.mjs)，样本结果可对照 [数据回归用例](https://github.com/AriesOxO/dianwutong/blob/v0.2.6/tests/repository.test.mjs)与平台适配器用例；最初的覆盖和截断现象保留在 `PROJECT_AUDIT.md`。
+本文的保存与汇总依据见 [repository.mjs](https://github.com/AriesOxO/dianwutong/blob/v0.2.6/lib/repository.mjs)，样本结果可对照 [数据回归用例](https://github.com/AriesOxO/dianwutong/blob/v0.2.6/tests/repository.test.mjs)与平台适配器用例；最初的覆盖和截断现象保留在 `PROJECT_AUDIT.md`。
