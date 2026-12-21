@@ -120,29 +120,6 @@ sharing:
 comments:
   provider: custom # false (default), "disqus", "gitalk", "valine", "custom"
 
-  ## Disqus
-  disqus:
-    shortname: # the Disqus shortname for the site
-
-  ## Gitalk
-  # please refer to https://github.com/gitalk/gitalk for more info.
-  gitalk:
-    clientID    : a2acbb2f3d78da8e8d35 # GitHub Application Client ID
-    clientSecret:  52a778c7c2ff51fe5948769f8f89984d68420639 # GitHub Application Client Secret
-    repository  : blog-comments # GitHub repo
-    owner       : AriesOxO # GitHub repo owner
-    admin: # GitHub repo owner and collaborators, only these guys can initialize GitHub issues, IT IS A LIST.
-      - AriesOxO
-
-  ## Valine
-  # please refer to https://valine.js.org/en/ for more info.
-  valine:
-    app_id      : # LeanCloud App id
-    app_key     : # LeanCloud App key
-    placeholder : # Prompt information
-    visitor     : # false (default)
-    meta        : # "[nick, mail, link]" (default) nickname, E-mail, Personal-site
-
 
 ## => Pageview
 ##############################
