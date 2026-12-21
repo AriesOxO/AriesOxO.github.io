@@ -5,8 +5,8 @@ featured_label: AI 工具
 featured_title: 模型输出不符合预期，piz 怎么处理？
 title: "piz 开发日志（四）：容错与智能——解析回退与自动修复"
 date: 2026-03-17
-categories: [Rust, CLI, AI]
-tags: [piz, rust, llm, parsing, auto-fix, 开发日志]
+categories: [开源项目, AI]
+tags: [piz, Rust, LLM, 开发日志]
 project: piz
 series: piz 开发日志
 series_order: 4

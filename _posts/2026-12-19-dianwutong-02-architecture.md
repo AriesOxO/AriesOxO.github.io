@@ -7,7 +7,8 @@ tags:
   - Node.js
   - SQLite
 type: development-log
-category: 开发记录
+categories:
+  - 开发记录
 project: dianwutong
 series: 店务通开发记录
 series_order: 2

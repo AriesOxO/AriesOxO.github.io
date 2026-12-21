@@ -1,12 +1,13 @@
 ---
 author: meow
 comments: true
-title: MySQL匹配，LIKE or REGEXP?
+title: MySQL 模式匹配：LIKE 与 REGEXP 对比
+description: 转载：对比MySQL中LIKE通配符与REGEXP正则匹配的规则、字符类和定位符，结合性能差异说明简单筛选与复杂模式各自适合哪种。
 categories:
-- 后端
+  - 后端开发
 tags:
-- mysql
-- 匹配
+  - MySQL
+  - 算法
 ---
 
 😀 在MySQL中，我们可以使用LIKE和REGEXP函数来进行模式匹配操作。LIKE函数使用通配符进行模式匹配，而REGEXP函数使用正则表达式进行模式匹配。这两个函数都是常用的工具，但它们在匹配方式、匹配规则和性能方面存在一些区别。

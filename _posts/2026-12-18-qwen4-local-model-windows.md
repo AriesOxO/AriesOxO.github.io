@@ -4,8 +4,8 @@ author: meow
 title: "把 Qwen4-35B-A3B 跑在 8 GB 显存电脑上：Windows 本地部署实录"
 date: 2026-12-18
 description: "记录我如何在 Windows、RTX 3070 Ti 8 GB 和 32 GB 内存上运行 Qwen4-35B-A3B，配置 llama.cpp、视觉投影文件与局域网 API，并用实测结果选择上下文参数。"
-categories: [AI, 本地模型]
-tags: [Qwen, llama.cpp, Windows, GPU, AI]
+categories: [AI]
+tags: [AI, Windows]
 type: article
 ---
 

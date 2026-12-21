@@ -1,8 +1,8 @@
 ---
 title: "piz 开发日志（三）：安全体系——三层纵深防御"
 date: 2026-03-17
-categories: [Rust, CLI, AI, Security]
-tags: [piz, rust, security, injection, 开发日志]
+categories: [开源项目, AI, 系统运维]
+tags: [piz, Rust, 安全, 开发日志]
 project: piz
 series: piz 开发日志
 series_order: 3

@@ -1,8 +1,8 @@
 ---
 title: "piz 开发日志（五）：跨平台工程化实践"
 date: 2026-03-17
-categories: [Rust, CLI, Engineering]
-tags: [piz, rust, cross-platform, ci, testing, 开发日志]
+categories: [开源项目]
+tags: [piz, Rust, 工程实践, 测试, 开发日志]
 project: piz
 series: piz 开发日志
 series_order: 5

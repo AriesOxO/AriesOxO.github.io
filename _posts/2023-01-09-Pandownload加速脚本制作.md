@@ -5,12 +5,12 @@ date: 2023-01-09 08:09:16+00:00
 link: http://121.40.199.110/index.php/2023/01/09/pandownload-%e5%8a%a0%e9%80%9f%e8%84%9a%e6%9c%ac%e5%88%b6%e4%bd%9c/
 slug: pandownload-%e5%8a%a0%e9%80%9f%e8%84%9a%e6%9c%ac%e5%88%b6%e4%bd%9c
 title: Pandownload 加速脚本制作
+description: 介绍用百度网盘会员Cookie与脚本生成器v1.7制作Pandownload不限速接口，并将其放入指定目录供多人共享使用的方法。
 wordpress_id: 132
 categories:
-- 编程
+  - 后端开发
 tags:
-- pandownload
-- 百度云盘
+  - 工具
 ---
 
 如何制作百度网盘不限速接口

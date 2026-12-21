@@ -3,14 +3,12 @@ author: meow
 comments: true
 title: "用 AI 检查 GitHub 主页，我发现两个过期的数字"
 categories:
-  - 工具分享
-  - 效率提升
+  - 工具
+  - 系统运维
 tags:
-  - GitHub Profile
-  - github-readme-stats
-  - Vercel
+  - 工程实践
   - 自动化
-  - Claude Code
+  - AI
 description: "手写徽章、统计图和过长的技术栈都可能让主页难以维护。记录一次 GitHub Profile 改版，看看哪些信息值得长期保留。"
 last_modified_at: 2026-12-13
 ---

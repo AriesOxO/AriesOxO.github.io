@@ -1,12 +1,12 @@
 ---
 author: meow
 comments: true
-title: jekyll框架下的post如何显示图片
+title: Jekyll 文章中如何显示本地图片
+description: Jekyll文章中显示本地图片的方法：将图片放至站点assets目录后，在Markdown里用absolute_url过滤器生成绝对路径引用。
 categories:
-- 前端
+  - 前端开发
 tags:
-- jekyll
-- blog
+  - 工程实践
 ---
 
 1. 本地资源直接使用绝对路径解决

@@ -4,10 +4,11 @@ title: 店务通开发记录（八）｜119 项回归怎样建立：从真实操
 description: 从历史指标被覆盖、按钮卡住和取消后仍写入的故障出发，记录店务通如何用真实本地服务、SQLite 与 Chromium 建立回归，以及 119 项通过不能证明什么。
 tags:
   - 店务通
-  - Playwright
-  - GitHub Actions
+  - 测试
+  - 工程实践
 type: development-log
-category: 开发记录
+categories:
+  - 开发记录
 project: dianwutong
 series: 店务通开发记录
 series_order: 8

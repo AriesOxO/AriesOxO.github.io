@@ -3,12 +3,10 @@ author: meow
 comments: true
 title: "MySQL 分页导出重复了，为什么 DISTINCT 也没用？"
 categories:
-  - 后端
+  - 后端开发
   - 数据库
 tags:
-  - mysql
-  - 分页
-  - limit
+  - MySQL
 description: "单页查不到重复，拼起来却少了一条。用四个业务键区分去重、稳定排序和翻页期间的数据变化。"
 last_modified_at: 2026-12-13
 ---

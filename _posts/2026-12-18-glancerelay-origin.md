@@ -5,9 +5,8 @@ title: "屏脉 GlanceRelay 开发记录（一）｜从本地模型监控需求�
 date: 2026-12-18
 description: "屏脉 GlanceRelay 从本地运行大模型时想观察电脑负载开始，逐渐成为 Windows 与 Android 直连的开源硬件监控项目。这是项目起源、现状、安装配对与长期维护入口。"
 categories: [开发记录, 开源项目]
-tags: [屏脉, Windows, Android, 硬件监控, 开发日志]
+tags: [屏脉, Windows, Android, 工程实践, 开发日志]
 type: development-log
-category: 开发记录
 project: glancerelay
 series: 屏脉 GlanceRelay 开发记录
 series_order: 1

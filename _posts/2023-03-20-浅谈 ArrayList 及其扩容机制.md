@@ -5,12 +5,12 @@ date: 2023-03-20 08:01:51+00:00
 link: http://121.40.199.110/index.php/2023/03/20/%e6%b5%85%e8%b0%88-arraylist-%e5%8f%8a%e5%85%b6%e6%89%a9%e5%ae%b9%e6%9c%ba%e5%88%b6/
 slug: '%e6%b5%85%e8%b0%88-arraylist-%e5%8f%8a%e5%85%b6%e6%89%a9%e5%ae%b9%e6%9c%ba%e5%88%b6'
 title: 浅谈 ArrayList 及其扩容机制
+description: 转载：从构造方法与add、grow源码拆解ArrayList扩容：无参构造首次添加扩到10，容量大于0时按1.5倍扩容，并说明非线程安全与增删慢。
 wordpress_id: 239
 categories:
-- 后端开发
+  - 后端开发
 tags:
-- ArrayLIst
-- JAVA
+  - Java
 ---
 
 

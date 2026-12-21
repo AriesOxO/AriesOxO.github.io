@@ -1,11 +1,44 @@
-{% if page.project %}
-  {% assign work = site.projects | where: 'project', page.project | first %}
-  {% assign parts = site.posts | where: 'project', page.project | sort: 'series_order' %}
+{% if page.series or page.project %}
+  {% if page.series %}
+    {% assign parts = site.posts | where: 'series', page.series
+      | sort: 'series_order' %}
+  {% else %}
+    {% assign parts = site.posts | where: 'project', page.project
+      | sort: 'series_order' %}
+  {% endif %}
+  {% assign work = nil %}
+  {% if page.project %}
+    {% assign work = site.projects | where: 'project', page.project | first %}
+  {% endif %}
+  {% assign _series_previous = nil %}
+  {% assign _series_next = nil %}
+  {% for part in parts %}
+    {% if part.series_order < page.series_order %}
+      {% assign _series_previous = part %}
+    {% elsif part.series_order > page.series_order %}
+      {% assign _series_next = part %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
   <nav class="series-nav" aria-label="项目与系列">
-    <a href="{{ work.url | relative_url }}">{{ work.title | escape }} 项目</a>
+    {% if work %}
+      <a href="{{ work.url | relative_url }}">{{ work.title | escape }} 项目</a>
+    {% endif %}
     <details>
-      <summary>系列目录　第 {{ page.series_order }} 篇 · 共 {{ parts.size }} 篇</summary>
+      <summary>{{ page.series | default: '系列目录' | escape }}　第 {{ page.series_order }} 篇 · 共 {{ parts.size }} 篇</summary>
       {% include series-list.html %}
     </details>
+    {% if _series_previous or _series_next %}
+      <div class="series-pager">
+        {% if _series_previous %}
+          <a class="series-pager__previous"
+            href="{{ _series_previous.url | relative_url }}">上一篇：{{ _series_previous.title | escape }}</a>
+        {% endif %}
+        {% if _series_next %}
+          <a class="series-pager__next"
+            href="{{ _series_next.url | relative_url }}">下一篇：{{ _series_next.title | escape }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
   </nav>
 {% endif %}

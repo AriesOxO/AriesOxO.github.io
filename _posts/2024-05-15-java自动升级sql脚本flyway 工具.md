@@ -1,13 +1,14 @@
 ---
 author: meow
 comments: true
-title: java自动升级sql脚本flyway 工具
+title: Java用Flyway自动升级SQL脚本
+description: 转载：Spring Boot项目用Flyway 5.2.4管理SQL脚本版本升级：启动时按版本号自动执行新脚本并记录历史，含配置、命名规范与常见报错。
 categories:
-- 后端
+  - 后端开发
 tags:
-- mysql
-- version
-- java自动升级sql脚本flyway
+  - MySQL
+  - 后端
+  - Spring Boot
 ---
 # 为什么要用Flyway
 在日常开发中，我们经常会遇到下面的问题：

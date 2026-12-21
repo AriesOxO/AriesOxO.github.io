@@ -1,8 +1,8 @@
 ---
 title: "fnOS 风扇控制开发日志（二）：架构设计与核心实现"
 date: 2026-03-29
-categories: [Python, NAS, 开发记录]
-tags: [fnOS, 风扇控制, 架构设计, hwmon, sysfs, 开发日志]
+categories: [开源项目, 系统运维, 开发记录]
+tags: [fnOS, 架构设计, Linux, 开发日志]
 project: fnos-fan-control
 series: fnOS 风扇控制开发日志
 series_order: 2

@@ -7,7 +7,8 @@ tags:
   - Node.js
   - 工程实践
 type: development-log
-category: 开发记录
+categories:
+  - 开发记录
 project: dianwutong
 series: 店务通开发记录
 series_order: 1
@@ -77,14 +78,14 @@ permalink: /dianwutong/01-origin/
 
 本系列围绕开发中需要作出的判断展开，读者可以按问题跳读：
 
-1. [起点：多平台信息怎样收敛成 MVP](/dianwutong/01-origin/)
-2. [架构：一次同步会经过哪些边界](/dianwutong/02-architecture/)
-3. [平台会话：登录怎样隔离与回收](/dianwutong/03-platform-sessions/)
-4. [数据与历史：缺失指标怎样保存和汇总](/dianwutong/04-data-history/)
-5. [调度：到期任务怎样避免遗漏与重复](/dianwutong/05-scheduler/)
-6. [前端交互：后台更新怎样保住用户操作](/dianwutong/06-interaction/)
-7. [性能：怎样用同一份容量样本判断优化](/dianwutong/07-performance/)
-8. [测试：通过证据究竟覆盖到哪里](/dianwutong/08-testing/)
-9. [开源复盘：发布以后还要维护什么](/dianwutong/09-open-source/)
+1. [起点：多平台信息怎样收敛成 MVP]({% post_url 2026-12-19-dianwutong-01-origin %})
+2. [架构：一次同步会经过哪些边界]({% post_url 2026-12-19-dianwutong-02-architecture %})
+3. [平台会话：登录怎样隔离与回收]({% post_url 2026-12-19-dianwutong-03-platform-sessions %})
+4. [数据与历史：缺失指标怎样保存和汇总]({% post_url 2026-12-19-dianwutong-04-data-history %})
+5. [调度：到期任务怎样避免遗漏与重复]({% post_url 2026-12-19-dianwutong-05-scheduler %})
+6. [前端交互：后台更新怎样保住用户操作]({% post_url 2026-12-19-dianwutong-06-interaction %})
+7. [性能：怎样用同一份容量样本判断优化]({% post_url 2026-12-19-dianwutong-07-performance %})
+8. [测试：通过证据究竟覆盖到哪里]({% post_url 2026-12-19-dianwutong-08-testing %})
+9. [开源复盘：发布以后还要维护什么]({% post_url 2026-12-19-dianwutong-09-open-source %})
 
 源码已按 MIT 许可证开源，本文以 [店务通 `v0.2.6`](https://github.com/AriesOxO/dianwutong/releases/tag/v0.2.6) 为事实范围。需求、实现和验收记录都在[仓库](https://github.com/AriesOxO/dianwutong)中，可以对照阅读。

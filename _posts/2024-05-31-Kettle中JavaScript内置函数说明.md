@@ -2,11 +2,12 @@
 author: meow
 comments: true
 title: Kettle中JavaScript内置函数说明
+description: 转载：按字符串、数值、日期、逻辑、特殊与文件六类整理Kettle 8.3的JavaScript组件内置函数及用法，可作数据清洗脚本速查。
 categories:
-- 数据清洗
+  - 数据库
 tags:
-- kettle
-- JavaScript
+  - 后端
+  - JavaScript
 ---
 
 我们在使用JavaScript组件的时候,在左侧核心树对象栏中可以看到Kettle为我们提供了很多简洁强大的内置函数,帮助我们在写脚本的时候对数据、参数变量等能很轻松的做处理,体验编码的感觉.本篇将详细介绍JavaScript组件中的函数功能

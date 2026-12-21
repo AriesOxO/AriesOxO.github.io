@@ -1,8 +1,8 @@
 ---
 title: "piz 开发日志（一）：为什么要做一个用自然语言操控终端的 CLI 工具"
 date: 2026-03-17
-categories: [Rust, CLI, AI]
-tags: [piz, rust, llm, terminal, 开发日志]
+categories: [开源项目, AI]
+tags: [piz, Rust, LLM, 开发日志]
 project: piz
 series: piz 开发日志
 series_order: 1

@@ -1,13 +1,13 @@
 ---
 author: meow
 comments: true
-title: deepseek搭配cherrystudio搭建本地知识库
+title: DeepSeek 搭配 Cherry Studio 搭建本地知识库
+description: 转载：用Cherry Studio 0.9.1配合硅基流动的DeepSeek与bge-m3嵌入模型搭建本地RAG知识库，导入文件向量化后在对话中引用。
 categories:
-- AI
+  - AI
 tags:
-- DeepSeek
-- CherryStudio
-- 知识库
+  - AI
+  - 工具
 ---
 
 老规矩，我们还是先来看看搭建完的知识库效果。

@@ -1,12 +1,13 @@
 ---
 author: meow
 comments: true
-title: Jekyll博客系统的TZINFO依赖问题
+title: Windows 上 Jekyll 报 TZInfo 时区依赖缺失的解决办法
+description: "Windows上Jekyll启动报TZInfo::DataSourceNotFound时，在Gemfile中加入tzinfo与tzinfo-data依赖并重装，解决时区数据源缺失。"
 categories:
-- blog
+  - 工具
 tags:
-- 疑难杂症
-- jekyll
+  - 后端
+  - 工程实践
 ---
 # 在Windows上解决Jekyll的时区问题
 我使用Jekyll这个基于Ruby的静态博客系统已经多年了。Github Pages也默认使用Jekyll。然而在Windows上使用时,突然出现了一个时区相关的问题。

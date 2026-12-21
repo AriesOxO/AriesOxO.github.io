@@ -5,12 +5,12 @@ date: 2023-03-20 08:22:13+00:00
 link: http://121.40.199.110/index.php/2023/03/20/%e7%ae%80%e8%bf%b0hashmap%e7%9a%84%e6%89%a9%e5%ae%b9%e6%9c%ba%e5%88%b6%ef%bc%88jdk7-%e5%92%8cjdk8-%e5%af%b9%e6%af%94%ef%bc%89/
 slug: '%e7%ae%80%e8%bf%b0hashmap%e7%9a%84%e6%89%a9%e5%ae%b9%e6%9c%ba%e5%88%b6%ef%bc%88jdk7-%e5%92%8cjdk8-%e5%af%b9%e6%af%94%ef%bc%89'
 title: 简述HashMap的扩容机制（JDK7 和JDK8 对比）
+description: 转载：对比JDK 7与JDK 8的HashMap扩容条件，说明容量、负载因子与阈值关系，以及链表转红黑树的触发条件和首次put的初始化时机。
 wordpress_id: 245
 categories:
-- 后端开发
+  - 后端开发
 tags:
-- HashMap
-- JAVA
+  - Java
 ---
 
 

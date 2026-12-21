@@ -176,11 +176,49 @@ a.solid, button.solid {
 .series-nav {
   padding: 1rem;
   margin: 1rem 0;
+  overflow-wrap: anywhere;
   background: var(--surface-muted-color);
   border-radius: 12px;
 
   > a {
     float: right;
+    margin-left: 1rem;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+}
+
+.series-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-top: .75rem;
+
+  a {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+
+  .series-pager__next {
+    text-align: right;
+  }
+}
+
+@media (max-width: 800px) {
+  .series-nav > a {
+    float: none;
+    display: block;
+    margin: 0 0 .5rem;
+  }
+
+  .series-pager {
+    flex-direction: column;
+
+    .series-pager__next {
+      text-align: left;
+    }
   }
 }
 

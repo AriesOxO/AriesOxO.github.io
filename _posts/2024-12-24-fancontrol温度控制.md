@@ -1,12 +1,12 @@
 ---
 author: meow
 comments: true
-title: fancontrol温度控制
+title: Debian上用fancontrol进行温度控制
+description: Debian上用fancontrol按温度调风扇：装lm-sensors检测传感器、pwmconfig生成配置、改/etc/fancontrol温控参数并启用systemd服务。
 categories:
-  - 服务器
+  - 系统运维
 tags:
-  - Fancontrol
-  - Debain
+  - Python
   - Linux
 ---
 

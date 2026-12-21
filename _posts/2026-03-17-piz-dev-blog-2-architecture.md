@@ -1,8 +1,8 @@
 ---
 title: "piz 开发日志（二）：架构设计与 LLM 抽象层"
 date: 2026-03-17
-categories: [Rust, CLI, AI]
-tags: [piz, rust, llm, architecture, 开发日志]
+categories: [开源项目, AI]
+tags: [piz, Rust, LLM, 架构设计, 开发日志]
 project: piz
 series: piz 开发日志
 series_order: 2

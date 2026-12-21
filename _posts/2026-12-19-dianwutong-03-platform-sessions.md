@@ -4,10 +4,11 @@ title: 店务通开发记录（三）｜登录成功以后，怎样安全复用�
 description: '登录完成只解决了授权的第一步。我怎样区分保存与有效会话，并把浏览器、远程桌面和资源回收绑定到同一个租约。'
 tags:
   - 店务通
-  - Playwright
+  - 测试
   - Docker
 type: development-log
-category: 开发记录
+categories:
+  - 开发记录
 project: dianwutong
 series: 店务通开发记录
 series_order: 3

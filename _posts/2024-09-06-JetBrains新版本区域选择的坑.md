@@ -2,12 +2,11 @@
 author: meow
 comments: true
 title: JetBrains新版本区域选择的坑
+description: 转载：JetBrains 2024.2选择中国大陆区域后激活验证改走国内域名，导致ja-netfilter整合包拦截失效，补上url.conf规则即可。
 categories:
-- 后端
+  - 后端开发
 tags:
-- ja-netfilter
-- IDEA
-- jetbrains
+  - 工具
 ---
 
 JetBrains新版本(2024.2)在设置里添加了区域选择，具体在：`Appearance & Behavior` -> `System Settings` -> `Language and Region` -> `Region` 中设置。如果你选择 `China Mainland` 将会有一个比较坑的地方：激活许可验证走 `account.jetbrains.com.cn` 这个域名，而不是默认的 `account.jetbrains.com` 。

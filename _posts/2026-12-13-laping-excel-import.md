@@ -5,10 +5,10 @@ comments: true
 title: 辣评开发记录（三十三）｜同一张 Excel 分组表再导一次，会改掉哪些作品？
 categories:
   - 开发记录
-  - 数据处理
+  - 后端开发
 tags:
   - 辣评
-  - Excel
+  - 后端
   - Go
   - SQLite
 project: laping-platform

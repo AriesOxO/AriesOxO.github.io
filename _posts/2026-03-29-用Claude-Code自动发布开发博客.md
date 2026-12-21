@@ -3,14 +3,12 @@ author: meow
 comments: true
 title: 用 Claude Code 自动发布开发博客：从 Git 提交到 GitHub Pages 一键搞定
 categories:
-  - 工具分享
-  - 效率提升
+  - 工具
+  - 系统运维
 tags:
-  - Claude Code
-  - GitHub CLI
+  - AI
+  - 工程实践
   - 自动化
-  - 博客
-  - 飞书通知
 description: "分享如何用 Claude Code 技能系统 + GitHub CLI，实现从 Git 提交记录自动生成开发博客、一键推送到 GitHub Pages、自动飞书通知的完整工作流。"
 ---
 

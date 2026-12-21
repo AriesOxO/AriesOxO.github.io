@@ -5,10 +5,9 @@ title: "fnOS 风扇控制开发日志（四）｜v1.1.3：为什么保存成功�
 date: 2026-12-13
 categories:
   - 开发记录
-  - NAS
+  - 系统运维
 tags:
   - fnOS
-  - 风扇控制
   - Python
   - 开发日志
 project: fnos-fan-control

@@ -5,11 +5,10 @@ comments: true
 title: Context7 查询失败后，我怎样恢复了文档查询
 description: "记录一次 Codex 中 Context7 查询失败的排查：检查 stdio 配置，切换远程 OAuth，处理配置写入权限，并用真实查询验证恢复。"
 categories:
-  - 工具分享
+  - 工具
 tags:
-  - Codex
-  - MCP
   - AI
+  - MCP
 type: troubleshooting
 ---
 

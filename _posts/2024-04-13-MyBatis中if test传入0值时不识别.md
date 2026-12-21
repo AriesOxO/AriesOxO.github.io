@@ -3,10 +3,10 @@ author: meow
 comments: true
 title: "MyBatis 动态查询丢了状态 0，我先检查了这个条件"
 categories:
-- 后端
+  - 后端开发
 tags:
-- MyBatis
-- xml
+  - MyBatis
+  - 后端
 description: "对照参数为 1、0 和 null 时的查询结果，看看数值字段为什么不该套用字符串的判空条件。"
 last_modified_at: 2026-12-13
 ---

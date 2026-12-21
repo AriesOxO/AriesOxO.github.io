@@ -1,13 +1,13 @@
 ---
 author: meow
 comments: true
-title: Java 使用EasyExcel导出工具类（实体类，非实体类，List＜Map＜String,Object＞＞）
+title: "Java 使用 EasyExcel 导出工具类：实体类与 List<Map> 动态表头"
+description: "转载：基于EasyExcel 3.3.2封装导出工具，支持实体类注解表头与List<Map>动态表头两种方式，并处理自动列宽和表头样式。"
 categories:
-- 后端
+  - 后端开发
 tags:
-- java
-- EasyExcel
-- 文件导出
+  - Java
+  - 后端
 ---
 
 ## 1. 引用主要工具类pom.xml

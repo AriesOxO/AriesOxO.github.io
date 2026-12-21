@@ -2,13 +2,14 @@
 author: meow
 comments: true
 title: 使用MyBatis拦截器捕获和拼接完整SQL的实现过程
+description: 为数据下载安全审计记录实际SQL，用MyBatis拦截器拦截StatementHandler.query，提取参数回填问号，拼出完整语句并按线程保存。
 categories:
-  - 后端
+  - 后端开发
 tags:
   - Java
   - MyBatis
-  - SQL
-  - SpringBoot
+  - MySQL
+  - Spring Boot
 ---
 
 ## 使用MyBatis拦截器捕获和拼接完整SQL的实现过程

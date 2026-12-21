@@ -1,8 +1,8 @@
 ---
 title: "fnOS 风扇控制开发日志（一）：为什么要自己写风扇控制"
 date: 2026-03-29
-categories: [Python, NAS, 开发记录]
-tags: [fnOS, 风扇控制, NAS, hwmon, 开发日志]
+categories: [开源项目, 系统运维, 开发记录]
+tags: [fnOS, Linux, 开发日志]
 project: fnos-fan-control
 series: fnOS 风扇控制开发日志
 series_order: 1

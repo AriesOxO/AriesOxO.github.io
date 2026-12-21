@@ -9,7 +9,8 @@ tags:
   - Windows
   - Android
 type: development-log
-category: 开发记录
+categories:
+  - 开发记录
 project: glancerelay
 series: 屏脉 GlanceRelay 开发记录
 series_order: 3

@@ -5,11 +5,12 @@ date: 2023-05-15 05:51:13+00:00
 link: http://121.40.199.110/index.php/2023/05/15/mysql-group-by-%e7%9a%84%e9%97%ae%e9%a2%98/
 slug: mysql-group-by-%e7%9a%84%e9%97%ae%e9%a2%98
 title: MySQL GROUP BY 的问题
+description: 转载：MySQL开启ONLY_FULL_GROUP_BY后GROUP BY查询报1055错误的原因，以及关闭该模式、改用ANY_VALUE()和建立列依赖三种处理办法。
 wordpress_id: 260
 categories:
-- 后端开发
+  - 后端开发
 tags:
-- MySQL
+  - MySQL
 ---
 
 

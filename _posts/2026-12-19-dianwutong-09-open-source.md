@@ -4,10 +4,11 @@ title: 店务通开发记录（九）｜从私有仓库到开源发行：CI、�
 description: '首次开源发行前，Node 22、24 的 CI 同时卡在浏览器安装。我从这次失败回看协作、许可证、回归和发布边界，记录店务通 v0.2.6 怎样成为可复核的公开版本。'
 tags:
   - 店务通
-  - GitHub Actions
+  - 工程实践
   - AI
 type: development-log
-category: 开发记录
+categories:
+  - 开发记录
 project: dianwutong
 series: 店务通开发记录
 series_order: 9

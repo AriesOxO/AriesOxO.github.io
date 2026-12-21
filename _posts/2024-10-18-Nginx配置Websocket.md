@@ -1,13 +1,12 @@
 ---
 author: meow
 comments: true
-title: Nginx配置Websocket
+title: Nginx 配置 WebSocket 反向代理
+description: 转载：为Nginx反向代理启用WebSocket长连接的配置，含Upgrade与Connection头、HTTP/1.1、超时设置、map映射及握手失败排查。
 categories:
-  - 后端
+  - 后端开发
 tags:
-  - SOAP
-  - Spring Boot
-  - nginx
+  - 工具
 ---
 
 WebSocket

@@ -1,4 +1,11 @@
-{% if page.project %}
+{% if page.series or page.project %}
+  {% if page.series %}
+    {% assign parts = site.posts | where: 'series', page.series
+      | sort: 'series_order' %}
+  {% else %}
+    {% assign parts = site.posts | where: 'project', page.project
+      | sort: 'series_order' %}
+  {% endif %}
   {% assign _previous = nil %}
   {% assign _next = nil %}
   {% for part in parts %}

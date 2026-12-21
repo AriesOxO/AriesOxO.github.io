@@ -4,12 +4,10 @@ comments: true
 title: "换电脑时，怎样迁移 Claude Code 的配置？"
 categories:
   - 开发记录
-  - AI工具
+  - AI
 tags:
-  - Claude Code
-  - 环境管理
-  - 跨平台
-  - dotfiles
+  - AI
+  - 工程实践
 description: "用一份模块化配置清单管理多台机器。区分可共享的偏好、本地网络设置和私密信息，合并前先看冲突。"
 last_modified_at: 2026-12-13
 ---

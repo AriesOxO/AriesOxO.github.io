@@ -4,12 +4,13 @@ comments: true
 date: 2023-03-18 12:22:04+00:00
 link: http://121.40.199.110/index.php/2023/03/18/mybatis-plus-%e4%bb%a3%e7%a0%81%e7%94%9f%e6%88%90%e5%99%a8%ef%bc%88%e6%9c%80%e6%96%b0%e7%89%88%e6%9c%ac%ef%bc%9av3-5-3%ef%bc%89%e4%bd%bf%e7%94%a8%e6%8c%87%e5%8d%97/
 slug: mybatis-plus-%e4%bb%a3%e7%a0%81%e7%94%9f%e6%88%90%e5%99%a8%ef%bc%88%e6%9c%80%e6%96%b0%e7%89%88%e6%9c%ac%ef%bc%9av3-5-3%ef%bc%89%e4%bd%bf%e7%94%a8%e6%8c%87%e5%8d%97
-title: MyBatis Plus 代码生成器（最新版本：V3.5.3）使用指南
+title: MyBatis-Plus 代码生成器使用指南（V3.5.3）
+description: 转载：以Spring Boot 2.7.4、MyBatis-Plus Generator 3.5.3和MySQL 8为例，演示从建表到用FastAutoGenerator生成各层代码的配置。
 wordpress_id: 235
 categories:
-- 编程
+  - 后端开发
 tags:
-- MyBatis plus
+  - MyBatis
 ---
 
 

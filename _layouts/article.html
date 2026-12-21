@@ -26,7 +26,10 @@ type: article
     {%- include article-footer.html -%}
     {%- include article-section-navigator.html -%}
     {% if page.project %}
-      <a href="{{ work.url | relative_url }}#journal">查看 {{ work.title | escape }} 的全部开发记录</a>
+      {% assign _work = site.projects | where: 'project', page.project | first %}
+      {% if _work %}
+        <a href="{{ _work.url | relative_url }}#journal">查看 {{ _work.title | escape }} 的全部开发记录</a>
+      {% endif %}
     {% else %}
       {% include related-posts.html %}
     {% endif %}
