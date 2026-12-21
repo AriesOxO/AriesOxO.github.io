@@ -11,7 +11,7 @@ tags:
 
 WebSocket
 和HTTP虽然是不同协议，但是两者“握手”方式兼容。通过HTTP升级机制，使用HTTP的Upgrade和Connection协议头的方式可以将连接从HTTP升级为WebSocket。
-![](https://img2023.cnblogs.com/blog/840264/202311/840264-20231121172052241-1621700856.png)
+![Nginx 配置 WebSocket 反向代理配图1]({{ '/assets/images/posts/2024-10-18-nginx-websocket/01.svg' | relative_url }})
 Websocket 使用 ws 或 wss 的统一资源标志符，类似于 HTTPS，其中 wss 表示在 TLS 之上的
 Websocket。如：
 

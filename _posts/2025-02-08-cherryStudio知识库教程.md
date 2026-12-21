@@ -14,7 +14,7 @@ tags:
 比如，我想让DeepSeek告诉我“吕毅是谁？”。
 那么，吕毅到底是谁呢？
 其实，我也不知道，他是我从网上下载的一篇网络小说里面的一个男性角色。
-![](https://segmentfault.com/img/remote/1460000046073595)
+![DeepSeek 搭配 Cherry Studio 搭建本地知识库配图1]({{ '/assets/images/posts/2025-02-08-cherrystudio/01.svg' | relative_url }})
 
 那么，为了让大家更加直观地好理解，我们来做个简单的对比。
 
@@ -22,11 +22,11 @@ tags:
 
 看来，官方也不知道吕毅是谁（废话）。
 
-![](https://segmentfault.com/img/remote/1460000046073596)
+![DeepSeek 搭配 Cherry Studio 搭建本地知识库配图2]({{ '/assets/images/posts/2025-02-08-cherrystudio/02.svg' | relative_url }})
 
 然后，在我们搭建完私有化知识库之后，再来提问试试。
 
-![](https://segmentfault.com/img/remote/1460000046073597)
+![DeepSeek 搭配 Cherry Studio 搭建本地知识库配图3]({{ '/assets/images/posts/2025-02-08-cherrystudio/03.svg' | relative_url }})
 
 OK，看到了吧，这就是知识库的意义所在。
 
@@ -76,13 +76,13 @@ OK，看到了吧，这就是知识库的意义所在。
 
 大家看看就好。
 
-![](https://segmentfault.com/img/remote/1460000046073598)
+![三、为什么需要RAG？配图4]({{ '/assets/images/posts/2025-02-08-cherrystudio/04.svg' | relative_url }})
 
 好了，废话不多说，接下来就带大家具体实操了，
 
 如何用DeepSeek + Cherry Studio在本地搭建私有知识库。
 
-![](https://segmentfault.com/img/remote/1460000046073599)
+![三、为什么需要RAG？配图5]({{ '/assets/images/posts/2025-02-08-cherrystudio/05.svg' | relative_url }})
 
 ## 四、具体搭建实操步骤
 
@@ -128,15 +128,15 @@ OK，看到了吧，这就是知识库的意义所在。
 
 注册账号和登录平台的步骤这里我就直接省略过了。
 
-![](https://segmentfault.com/img/remote/1460000046073600)
+![大致简要步骤如下：配图6]({{ '/assets/images/posts/2025-02-08-cherrystudio/06.svg' | relative_url }})
 
 这里没啥好说的。
 
 #### 4.1、新建API秘钥，名字随便。
 
-![](https://segmentfault.com/img/remote/1460000046073601)
+![4.1、新建API秘钥，名字随便。配图7]({{ '/assets/images/posts/2025-02-08-cherrystudio/07.svg' | relative_url }})
 
-![](https://segmentfault.com/img/remote/1460000046073602)
+![4.1、新建API秘钥，名字随便。配图8]({{ '/assets/images/posts/2025-02-08-cherrystudio/08.svg' | relative_url }})
 
 然后点击 API 秘钥会自动进行复制，
 
@@ -144,19 +144,19 @@ OK，看到了吧，这就是知识库的意义所在。
 
 点击左下角【设置】——》将复制的API秘钥填写进去即可。
 
-![](https://segmentfault.com/img/remote/1460000046073603)
+![4.1、新建API秘钥，名字随便。配图9]({{ '/assets/images/posts/2025-02-08-cherrystudio/09.svg' | relative_url }})
 
-![](https://segmentfault.com/img/remote/1460000046073604)
+![4.1、新建API秘钥，名字随便。配图10]({{ '/assets/images/posts/2025-02-08-cherrystudio/10.svg' | relative_url }})
 
 #### 4.2、检查API密钥是否有效
 
 点击右边的检查，会提示成功还是失败，当提示成功表示可以使用
 
-![](https://segmentfault.com/img/remote/1460000046073605)
+![4.2、检查API密钥是否有效配图11]({{ '/assets/images/posts/2025-02-08-cherrystudio/11.svg' | relative_url }})
 
 如果密钥有效，会提示连接成功。
 
-![](https://segmentfault.com/img/remote/1460000046073606)
+![4.2、检查API密钥是否有效配图12]({{ '/assets/images/posts/2025-02-08-cherrystudio/12.svg' | relative_url }})
 
 接下来就可以添加模型了。
 
@@ -165,11 +165,11 @@ OK，看到了吧，这就是知识库的意义所在。
 1.  点击底部的 【管理按钮】，在模型管理服务中查找模型，点击【全部】默认就能看到；
 2.  找到需要的模型，点击右侧【+】添加到我的模型。
 
-![](https://segmentfault.com/img/remote/1460000046073607)
+![4.3、添加DeepSeek推理模型配图13]({{ '/assets/images/posts/2025-02-08-cherrystudio/13.svg' | relative_url }})
 
-![](https://segmentfault.com/img/remote/1460000046073608)
+![4.3、添加DeepSeek推理模型配图14]({{ '/assets/images/posts/2025-02-08-cherrystudio/14.svg' | relative_url }})
 
-![](https://segmentfault.com/img/remote/1460000046073609)
+![4.3、添加DeepSeek推理模型配图15]({{ '/assets/images/posts/2025-02-08-cherrystudio/15.svg' | relative_url }})
 
 #### 4.4、添加Embeding嵌入模型
 
@@ -178,7 +178,7 @@ OK，看到了吧，这就是知识库的意义所在。
 1.  点击底部的 【管理按钮】，在模型管理服务中查找模型，也可以点击“嵌入模型”快速筛选；
 2.  找到需要的模型，点击右侧【+】添加到我的模型。
 
-![](https://segmentfault.com/img/remote/1460000046073610)
+![4.4、添加Embeding嵌入模型配图16]({{ '/assets/images/posts/2025-02-08-cherrystudio/16.svg' | relative_url }})
 
 这里需要注意下，
 
@@ -190,7 +190,7 @@ Pro/BAAI/bge-m3模型是收费的，
 
 我这里用 Pro/BAAI/bge-m3 进行演示。
 
-![](https://segmentfault.com/img/remote/1460000046073611)
+![4.4、添加Embeding嵌入模型配图17]({{ '/assets/images/posts/2025-02-08-cherrystudio/17.svg' | relative_url }})
 
 #### 4.5、 创建知识库
 
@@ -198,7 +198,7 @@ Pro/BAAI/bge-m3模型是收费的，
 2.  添加知识库：点击添加，开始创建知识库；
 3.  命名：输入知识库的名称并添加嵌入模型，以 Pro/BAAI/bge-m3 为例，即可完成创建。
 
-![](https://segmentfault.com/img/remote/1460000046073612)
+![4.5、 创建知识库配图18]({{ '/assets/images/posts/2025-02-08-cherrystudio/18.svg' | relative_url }})
 
 #### 4.6、添加文件并向量化
 
@@ -206,7 +206,7 @@ Pro/BAAI/bge-m3模型是收费的，
 2.  **选择文件：** 选择支持的文件格式，如 pdf，docx，pptx，xlsx，txt，md，mdx 等，并打开；
 3.  **向量化：** _系统会自动进行向量化处理，当显示完成时（绿色 ✓），代表向量化已完成_
 
-![](https://segmentfault.com/img/remote/1460000046073613)
+![4.6、添加文件并向量化配图19]({{ '/assets/images/posts/2025-02-08-cherrystudio/19.svg' | relative_url }})
 
 #### 4.7、添加多种来源的数据
 
@@ -218,7 +218,7 @@ Cherry Studio 支持多种添加数据的方式：
 4.  **纯文本笔记：** 支持输入纯文本的自定义内容。
 5.  **向量化：** _当显示绿色 "√" 表示向量化完成，点击 探索知识库按钮即可开始查询_
 
-![](https://segmentfault.com/img/remote/1460000046073614)
+![4.7、添加多种来源的数据配图20]({{ '/assets/images/posts/2025-02-08-cherrystudio/20.svg' | relative_url }})
 
 #### 4.8、 搜索知识库
 
@@ -229,7 +229,7 @@ Cherry Studio 支持多种添加数据的方式：
 3.  呈现搜索的结果；
 4.  并显示该条结果的匹配分数。
 
-![](https://segmentfault.com/img/remote/1460000046073615)
+![4.8、 搜索知识库配图21]({{ '/assets/images/posts/2025-02-08-cherrystudio/21.svg' | relative_url }})
 
 这里我随便上传一个txt来做测试，
 
@@ -237,13 +237,13 @@ Cherry Studio 支持多种添加数据的方式：
 
 我还专门跑到一个小说网站下载了一篇txt格式的网络小说。
 
-![](https://segmentfault.com/img/remote/1460000046073616)
+![4.8、 搜索知识库配图22]({{ '/assets/images/posts/2025-02-08-cherrystudio/22.svg' | relative_url }})
 
 #### 4.9、 输入关键词搜索知识库
 
 比如，这里我输入：**”吕毅“**
 
-![](https://segmentfault.com/img/remote/1460000046073617)
+![4.9、 输入关键词搜索知识库配图23]({{ '/assets/images/posts/2025-02-08-cherrystudio/23.svg' | relative_url }})
 
 #### 4.10、 对话中引用知识库生成回复
 
@@ -251,9 +251,9 @@ Cherry Studio 支持多种添加数据的方式：
 2.  输入并发送问题，模型即返回通过检索结果生成的答案 ；
 3.  同时，引用的数据来源会附在答案下方，可快捷查看源文件。
 
-![](https://segmentfault.com/img/remote/1460000046073618)
+![4.10、 对话中引用知识库生成回复配图24]({{ '/assets/images/posts/2025-02-08-cherrystudio/24.svg' | relative_url }})
 
-![](https://segmentfault.com/img/remote/1460000046073619)
+![4.10、 对话中引用知识库生成回复配图25]({{ '/assets/images/posts/2025-02-08-cherrystudio/25.svg' | relative_url }})
 
 OK，其实到这里其实已经差不多就完成了，
 
@@ -271,25 +271,25 @@ ___
 https://github.com/richards199999/Thinking-Claude/blob/main/model_instructions/v5.1-extensive-20241201.md
 ```
 
-![](https://segmentfault.com/img/remote/1460000046073621)
+![4.10、 对话中引用知识库生成回复配图26]({{ '/assets/images/posts/2025-02-08-cherrystudio/26.svg' | relative_url }})
 
 这里的prompt复制后，在对应的对话界面的提示词中粘贴即可。
 
-![](https://segmentfault.com/img/remote/1460000046073622)
+![4.10、 对话中引用知识库生成回复配图27]({{ '/assets/images/posts/2025-02-08-cherrystudio/27.svg' | relative_url }})
 
 将提示词 粘贴进来，点击关闭后即可使用。
 
 正常思考会很长，可以选择将代码块折叠打开，不会占用太多排版。
 
-![](https://segmentfault.com/img/remote/1460000046073623)
+![4.10、 对话中引用知识库生成回复配图28]({{ '/assets/images/posts/2025-02-08-cherrystudio/28.svg' | relative_url }})
 
-![](https://segmentfault.com/img/remote/1460000046073624)
+![4.10、 对话中引用知识库生成回复配图29]({{ '/assets/images/posts/2025-02-08-cherrystudio/29.svg' | relative_url }})
 
 然后在 助理的聊天界面底部，将知识库打开选中，
 
 OK，到此就大功告成，可以直接使用了。
 
-![](https://segmentfault.com/img/remote/1460000046073625)
+![4.10、 对话中引用知识库生成回复配图30]({{ '/assets/images/posts/2025-02-08-cherrystudio/30.svg' | relative_url }})
 
 Cherry Studio 还有其他功能，
 
@@ -299,7 +299,7 @@ Cherry Studio 还有其他功能，
 
 可以看看下面这张图：
 
-![](https://segmentfault.com/img/remote/1460000046073626)
+![4.10、 对话中引用知识库生成回复配图31]({{ '/assets/images/posts/2025-02-08-cherrystudio/31.svg' | relative_url }})
 
 [原文链接](https://segmentfault.com/a/1190000046073593)
 

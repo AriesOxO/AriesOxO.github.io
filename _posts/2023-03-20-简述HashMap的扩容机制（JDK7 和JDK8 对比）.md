@@ -62,7 +62,7 @@ tags:
 
 
 
-  * HashMap的容量是有上线的，容量最大为1>>3**​**0，自行百度计算大小。超过了这个值则不会再增长，并且阈值会设置成![](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/1841f1309a1644cab8dfb2426939846b~tplv-k3u1fbpfcp-zoom-in-crop-mark:4536:0:0:0.awebp)，即永远都不会超过阈值
+  * HashMap的容量是有上线的，容量最大为1>>3**​**0，自行百度计算大小。超过了这个值则不会再增长，并且阈值会设置成![什么情况下会扩容 （JDK7和JDK8的情况不同）配图1]({{ '/assets/images/posts/2023-03-20-hashmap-jdk7-jdk8/01.svg' | relative_url }})，即永远都不会超过阈值
 
 
 
@@ -114,7 +114,7 @@ tags:
 
 
 
-**注意：** jdk7扩容的条件：只有在数组**容量大于阈值**时 **并且 发生了哈希冲突**时，才会进行扩容 ![image.png](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/338de7d1f09948bba3388f55d4a4417d~tplv-k3u1fbpfcp-zoom-in-crop-mark:4536:0:0:0.awebp) 则会出现下属情况：
+**注意：** jdk7扩容的条件：只有在数组**容量大于阈值**时 **并且 发生了哈希冲突**时，才会进行扩容 ![image.png]({{ '/assets/images/posts/2023-03-20-hashmap-jdk7-jdk8/02.svg' | relative_url }}) 则会出现下属情况：
 
 
 

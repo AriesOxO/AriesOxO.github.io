@@ -21,7 +21,7 @@ tags:
 百度网盘获取 Cookie 工具
 脚本生成器 v1.7
 会员账号需要各位自行准备，但软件和工具我都有给大家准备好
-![](https://img-blog.csdnimg.cn/img_convert/c1fcbe9b79a845812f8967b1d064fcd8.png)
+![Pandownload 加速脚本制作配图1]({{ '/assets/images/posts/2023-01-09-pandownload/01.svg' | relative_url }})
 
 
 
@@ -31,9 +31,9 @@ tags:
 
 首先打开文件夹"百度网盘获取 Cookie 工具"，找到文件夹内的“百度网盘获取 Cookie 工具.exe”，打开此软件
 点击左上角的“开启”，开启后此软件会自动抓取制作者的网盘 Cookie
-![](https://img-blog.csdnimg.cn/img_convert/65ece18377bc5e80e52a0e4ae1aeb84b.png)
+![1.1 自动获取 Cookie配图2]({{ '/assets/images/posts/2023-01-09-pandownload/02.svg' | relative_url }})
 开启后，请切记不要关闭此软件，将其最小化放置在后台即可
-![](https://img-blog.csdnimg.cn/img_convert/081182db2c648eadf5e8da4578253e9f.png)
+![1.1 自动获取 Cookie配图3]({{ '/assets/images/posts/2023-01-09-pandownload/03.svg' | relative_url }})
 
 
 
@@ -43,13 +43,13 @@ tags:
 
 Cookie 工具打开后，需要电脑登录百度网盘软件，最好是百度网盘软件，登录网页端的方法此文暂时不介绍
 找到“设置”按钮
-![](https://img-blog.csdnimg.cn/img_convert/a55c9f43f8e25f42532cbd9fb57b22ee.png)
+![1.2 登录网盘配图4]({{ '/assets/images/posts/2023-01-09-pandownload/04.svg' | relative_url }})
 点击设置进去，选择“传输”，找到“其他设置”
-![](https://img-blog.csdnimg.cn/img_convert/35382747a6f8f5626e23226ef860f7d4.png)
+![1.2 登录网盘配图5]({{ '/assets/images/posts/2023-01-09-pandownload/05.svg' | relative_url }})
 进入“其他设置”后，将其“代理模式”更改为“使用 IE 代理”，然后点击确定
-![](https://img-blog.csdnimg.cn/img_convert/4de3975e26ef73a27188e5008a4d0c55.png)
+![1.2 登录网盘配图6]({{ '/assets/images/posts/2023-01-09-pandownload/06.svg' | relative_url }})
 此时在一直打开着的“百度网盘获取 Cookie 工具”上即可看到被记录和抓取的 Cookie
-![](https://img-blog.csdnimg.cn/img_convert/ed26c03de84e6fe458563fe5efe16ffb.png)
+![1.2 登录网盘配图7]({{ '/assets/images/posts/2023-01-09-pandownload/07.svg' | relative_url }})
 如果没有被及时抓取到 Cookie，多重复几遍“更换代理模式”的步骤即可
 
 
@@ -59,13 +59,13 @@ Cookie 工具打开后，需要电脑登录百度网盘软件，最好是百度�
 
 
 打开我为大家提供的“脚本生成器 v1.7_GUI.exe“软件
-![](https://img-blog.csdnimg.cn/img_convert/f17a2a031a5e311d8808087069d24247.png)
+![1.3 脚本制作配图8]({{ '/assets/images/posts/2023-01-09-pandownload/08.svg' | relative_url }})
 
 然后将我们已经抓取到的 cookie 复制进脚本制作器内，让脚本制作器帮我们生成脚本
-![](https://img-blog.csdnimg.cn/img_convert/22f14107d987681ff22c9782c496e1fe.png)
+![1.3 脚本制作配图9]({{ '/assets/images/posts/2023-01-09-pandownload/09.svg' | relative_url }})
 
 以下两栏可自定义（不影响脚本正常使用）：
-![](https://img-blog.csdnimg.cn/img_convert/63a1827328a60ac6d8634b18210d8226.png)
+![1.3 脚本制作配图10]({{ '/assets/images/posts/2023-01-09-pandownload/10.svg' | relative_url }})
 
 接口的标题为对应为：脚本的文件名
 输入接口的简介对应为：在 Pandownload 软件内展示的接口名
@@ -93,7 +93,7 @@ Cookie 工具打开后，需要电脑登录百度网盘软件，最好是百度�
 
 
 制作好的软件可以自行检测一番，看看是否可用，小资源自制的接口速度如下：
-![](https://img-blog.csdnimg.cn/img_convert/a649e5e2fd1cf13105a5660a0de8cc08.gif)
+![1.5 软件测试配图11]({{ '/assets/images/posts/2023-01-09-pandownload/11.svg' | relative_url }})
 
 不限速脚本制作工具合集
 链接：https://ziyuanhuishequ.lanzoui.com/inkllr1m12d

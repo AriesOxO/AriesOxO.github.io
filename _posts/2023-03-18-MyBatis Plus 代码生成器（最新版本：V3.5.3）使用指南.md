@@ -508,7 +508,7 @@ MyBatis Plus Generator支持的模板引擎有Velocity、Beetl、FreeMarker，�
 
 
 
-![](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/eb57f80c3fa941c3922775f57d688c39~tplv-k3u1fbpfcp-zoom-in-crop-mark:4536:0:0:0.awebp)
+![2、创建代码生成器启动类配图1]({{ '/assets/images/posts/2023-03-18-mybatis-plus-v3-5-3/01.svg' | relative_url }})
 
 
 
