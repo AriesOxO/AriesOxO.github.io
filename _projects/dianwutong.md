@@ -19,7 +19,7 @@ color: '#14845e'
 preview: /assets/images/projects/dianwutong/desktop-overview.png
 preview_alt: 店务通桌面概览，三个演示门店的经营数据和平台同步状态
 preview_caption: v0.2.6 本地运行截图；门店、金额和授权状态均为合成演示数据
-quick_link: 'https://github.com/AriesOxO/dianwutong/releases/tag/v0.2.6'
+quick_link: 'https://github.com/AriesOxO/dianwutong/releases/latest'
 quick_label: 查看开源版本
 hero_title: 多门店经营，|打开一页就能查看。
 eyebrow: 多平台商家管理 · 可自行部署
@@ -69,9 +69,9 @@ steps:
     link: '#当前边界与后续维护'
     label: 了解当前边界
 downloads:
-  - label: 查看 v0.2.6
+  - label: 查看最新正式版
     text: 当前开源发行说明与源码
-    url: https://github.com/AriesOxO/dianwutong/releases/tag/v0.2.6
+    url: https://github.com/AriesOxO/dianwutong/releases/latest
   - label: 部署与配置文档
     text: 环境要求、账号配置与兼容范围
     url: https://github.com/AriesOxO/dianwutong#readme
@@ -118,8 +118,8 @@ features:
 日期、数据来源与失败状态。预计收入、财务待结算和未提供指标分别展示，
 方便回看和核对。
 
-目前项目按 MIT 许可证开源，已发布
-[v0.2.6](https://github.com/AriesOxO/dianwutong/releases/tag/v0.2.6)。
+店务通采用 MIT 许可证，源码和更新说明见
+[最新正式版](https://github.com/AriesOxO/dianwutong/releases/latest)。
 本文中的界面图片取自本地运行页面，门店、金额和授权状态均为合成演示数据。
 
 ## 怎样组织实现

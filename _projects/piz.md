@@ -8,7 +8,7 @@ tagline: "用日常语言描述任务，检查生成的终端命令，再决定�
 description: "piz 是一款 Rust 编写的 CLI 工具，将自然语言翻译为 Shell 命令。支持多 LLM 后端、三层安全防护、本地缓存、命令纠错、交互式对话，跨平台开箱即用。"
 repo: https://github.com/AriesOxO/piz
 status: active
-version: v0.3.3
+version: v0.3.5
 tags: [Rust, CLI, AI, LLM]
 color: "#e8590c"
 project: piz
@@ -182,7 +182,7 @@ cargo install piz
 ## 安全机制
 
 piz 会提示模型只处理命令请求，再在本地检查生成结果并评估风险。
-普通交互模式下，你可以选择执行、编辑、重新生成或取消。
+确认菜单默认选中「取消」。编辑命令后，piz 会重新检查风险，再请你确认。
 开启自动确认后，工具可能跳过被判为低风险的命令的确认步骤。
 涉及文件改动时，请先检查当前目录、目标路径和影响范围。
 
@@ -198,7 +198,6 @@ piz 会提示模型只处理命令请求，再在本地检查生成结果并评�
 | 开发语言 | Rust（2021 版） |
 | 常规 CI 测试 | Ubuntu、Windows |
 | 发布构建 | Linux 和 macOS 的 x64、ARM64，以及 Windows x64 |
-| 本页对应版本 | v0.3.3 |
 | 许可证 | MIT |
 
 [阅读 v0.3.3 的缓存设计取舍]({% post_url 2026-12-13-piz-cache %})

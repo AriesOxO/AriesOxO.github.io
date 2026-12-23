@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const { createHash } = require('node:crypto');
 const { parseArgs } = require('node:util');
+const { repository } = require('./releases');
 const c = require('../admin/content');
 const read = path => fs.readFileSync(path, 'utf8');
 const hash = (path, text) => createHash('sha256')
@@ -63,6 +64,14 @@ function main() {
   for (const { meta, body, path, name, digest } of docs) {
     const others = { ...db, [group]: db[group].filter(p => p !== meta) };
     const { errors, warnings } = c.check(others, meta, body, project, project || !legacy.has(digest));
+    if (project && repository(meta)) {
+      const links = [meta.quick_link, ...(meta.steps || []).map(s => s.link),
+        ...(meta.downloads || []).map(d => d.url)];
+      if (links.some(url => /\/releases\/(tag|download)\//.test(url)) ||
+          /当前版本为\s*\[?v?\d+\.\d+|\/releases\/download\//.test(body)) {
+        errors.push('自动同步项目请使用 releases/latest，避免固定当前版本或下载链接');
+      }
+    }
     if (project && name !== meta.project + '.md') errors.push('文件名与项目标识不一致');
     if (!project && !/^\d{4}-\d{2}-\d{2}-.+\.md$/.test(name)) errors.push('文章名缺少日期或标识');
     if (errors.length) {

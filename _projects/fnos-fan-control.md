@@ -68,9 +68,10 @@ steps:
     link: '#使用教程'
     label: 阅读使用教程
 downloads:
-  - label: 下载 v1.1.3 FPK
+  - label: 下载 FPK
+    extension: fpk
     text: 适用于符合安装与硬件要求的 x86 飞牛 NAS
-    url: https://github.com/AriesOxO/fnos-fan-control/releases/download/v1.1.3/fan-control-1.1.3.fpk
+    url: https://github.com/AriesOxO/fnos-fan-control/releases/latest
   - label: 所有发行版本
     text: 查看版本说明与历史安装包
     url: https://github.com/AriesOxO/fnos-fan-control/releases
@@ -133,11 +134,11 @@ nav:
 
 ## 下载安装
 
-### 下载 v1.1.3
+### 下载正式版
 
-**[下载 fan-control-1.1.3.fpk](https://github.com/AriesOxO/fnos-fan-control/releases/download/v1.1.3/fan-control-1.1.3.fpk)** · [所有版本](https://github.com/AriesOxO/fnos-fan-control/releases)
+**[获取最新 FPK 安装包](https://github.com/AriesOxO/fnos-fan-control/releases/latest)** · [所有版本](https://github.com/AriesOxO/fnos-fan-control/releases)
 
-本版修复单区域手动调速保存问题，包含 v1.1.2 的温控曲线修复。
+v1.1.3 修复单区域手动调速保存问题，包含 v1.1.2 的温控曲线修复。
 
 ### 安装前提
 
@@ -148,7 +149,7 @@ nav:
 
 **第一步：下载 FPK 安装包**
 
-点击上方下载链接，保存 `.fpk` 文件到本地。
+打开上方的正式版页面，把 `.fpk` 文件保存到本地。
 
 **第二步：上传安装**
 
@@ -277,7 +278,7 @@ ssh user@nas 'cd /tmp/fpk-src && fnpack build'
 
 ## 更新日志
 
-### v1.1.3（最新）
+### v1.1.3
 - 修复单风扇区域配置下手动转速未保存到区域配置的问题
 - [阅读配置迁移与回归测试复盘]({% post_url 2026-12-13-fnos-fan-control-v1.1.3-fixes %})
 

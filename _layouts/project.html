@@ -3,6 +3,15 @@ layout: base
 ---
 {% include header.html %}
 {% assign work = page %}
+{% assign release = site.data.project_releases[page.project] %}
+{% assign repo = 'https://github.com/' | append: release.repo %}
+{% assign repo_slash = repo | append: '/' %}
+{% unless page.repo == repo or page.repo == repo_slash %}
+  {% assign release = nil %}
+{% endunless %}
+{% if page.release_sync == false %}{% assign release = nil %}{% endif %}
+{% assign latest = release.history.first %}
+{% assign version = latest.tag | default: page.version %}
 {% assign parts = site.posts | where: 'project', page.project
   | sort: 'series_order' %}
 {% assign hero_image = page.hero_image | default: page.preview %}
@@ -27,7 +36,7 @@ layout: base
     <div class="project-copy">
       <div class="project-eyebrow">
         <span>{{ page.eyebrow | default: page.title | escape }}</span>
-        {% if page.version %}<span>{{ page.version | escape }}</span>{% endif %}
+        {% if version %}<span>{{ version | escape }}</span>{% endif %}
       </div>
       <p class="project-name">{{ page.title | escape }}</p>
       <h1 class="project-title" id="project-title">
@@ -157,8 +166,20 @@ layout: base
     {% if page.downloads.size > 0 %}
       <div class="project-downloads">
         {% for download in page.downloads %}
-          {% assign download_start = download.url | slice: 0, 1 %}
-          <a class="project-download" href="{% if download_start == '/' %}{{ download.url | relative_url }}{% else %}{{ download.url | escape }}{% endif %}">
+          {% assign target = download.url %}
+          {% if download.extension and release %}
+            {% assign matches = 0 %}
+            {% for asset in release.assets %}
+              {% assign ext = asset.name | split: '.' | last %}
+              {% if ext == download.extension %}
+                {% assign matches = matches | plus: 1 %}
+                {% assign candidate = asset.url %}
+              {% endif %}
+            {% endfor %}
+            {% if matches == 1 %}{% assign target = candidate %}{% endif %}
+          {% endif %}
+          {% assign download_start = target | slice: 0, 1 %}
+          <a class="project-download" href="{% if download_start == '/' %}{{ target | relative_url }}{% else %}{{ target | escape }}{% endif %}">
             <strong>{{ download.label | escape }}
               <span aria-hidden="true">↗</span></strong>
             <span>{{ download.text | escape }}</span>
@@ -167,6 +188,25 @@ layout: base
       </div>
     {% endif %}
   </section>
+
+  {% if latest %}
+    <section class="project-faq" id="releases" aria-label="版本动态">
+      <div class="project-section-heading">
+        <span class="project-section-kicker">正式版 · {{ latest.date | escape }}</span>
+        <h2><a href="{{ latest.url | escape }}">{{ version | escape }}</a></h2>
+        {% unless latest.title == version %}<p>{{ latest.title | escape }}</p>{% endunless %}
+      </div>
+      {% if release.history.size > 1 %}
+        <details><summary>往期版本</summary>
+          {% for item in release.history offset:1 %}
+            <p><a href="{{ item.url | escape }}">{{ item.tag | escape }}</a>
+              {% unless item.title == item.tag %} · {{ item.title | escape }}{% endunless %}
+            </p>
+          {% endfor %}
+        </details>
+      {% endif %}
+    </section>
+  {% endif %}
 
   {% if page.faq.size > 0 %}
     <section class="project-faq" id="faq" aria-labelledby="faq-title">

@@ -30,3 +30,4 @@ _site/
 
 # Cloudflare Wrangler
 admin/worker/.wrangler/
+/_data/project_releases.json
