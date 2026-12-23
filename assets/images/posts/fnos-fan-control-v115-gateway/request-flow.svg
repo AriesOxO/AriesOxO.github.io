@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="940" viewBox="0 0 900 940" role="img" aria-labelledby="title desc">
+<title id="title">旧入口与统一网关请求对比</title><desc id="desc">旧入口的 HTTP iframe 被 HTTPS 桌面阻止，新入口经统一网关转发至 Unix Socket。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#12836c"/></marker>
+<marker id="red-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c94643"/></marker>
+</defs>
+<rect width="900" height="940" rx="22" fill="#f2f7f5"/>
+<g font-family="Hiragino Sans GB, PingFang SC, sans-serif" fill="#173a32">
+<text x="44" y="66" font-size="34" font-weight="bold">桌面到应用的请求，换了一条路径</text>
+<rect x="44" y="98" width="812" height="296" rx="16" fill="#fff"/>
+<text x="72" y="140" font-size="24" font-weight="bold" fill="#ad3937">旧入口 · HTTPS 中嵌入 HTTP</text>
+<rect x="72" y="166" width="338" height="104" rx="12" fill="#edf3f1"/>
+<text x="94" y="202" font-size="28" font-weight="bold">fnOS 桌面</text>
+<text x="94" y="243" font-size="25">HTTPS · 系统访问域名</text>
+<rect x="488" y="166" width="340" height="104" rx="12" fill="#fff1ef"/>
+<text x="510" y="202" font-size="28" font-weight="bold">应用 HTTP 服务</text>
+<text x="510" y="243" font-size="25">独立的 9511 端口</text>
+<path d="M410 218H473" stroke="#c94643" stroke-width="4" marker-end="url(#red-arrow)"/>
+<rect x="72" y="293" width="756" height="68" rx="12" fill="#fff1ef"/>
+<text x="95" y="337" font-size="27" fill="#ad3937">Mixed Content · 浏览器阻止 iframe 加载</text>
+<rect x="44" y="420" width="812" height="468" rx="16" fill="#fff"/>
+<text x="72" y="463" font-size="24" font-weight="bold" fill="#12836c">1.1.5 · 同源网关入口</text>
+<rect x="72" y="489" width="756" height="90" rx="12" fill="#e9f7f1"/>
+<text x="96" y="525" font-size="28" font-weight="bold">fnOS 桌面内部窗口</text>
+<text x="96" y="562" font-size="26">HTTPS · /app/fan-control/</text>
+<path d="M450 579V619" stroke="#12836c" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="72" y="632" width="756" height="90" rx="12" fill="#e9f7f1"/>
+<text x="96" y="668" font-size="28" font-weight="bold">飞牛统一网关</text>
+<text x="96" y="705" font-size="26">校验登录会话，转发 HTTP 请求</text>
+<path d="M450 722V762" stroke="#12836c" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="72" y="775" width="756" height="90" rx="12" fill="#e9f7f1"/>
+<text x="96" y="811" font-size="28" font-weight="bold">风扇控制器 Unix Socket 服务</text>
+<text x="96" y="848" font-size="26">${TRIM_APPDEST}/app.sock</text>
+<text x="44" y="921" font-size="20" fill="#5b726a">示意图 · 应用窗口与 API 都沿用桌面的访问域名</text>
+</g>
+</svg>

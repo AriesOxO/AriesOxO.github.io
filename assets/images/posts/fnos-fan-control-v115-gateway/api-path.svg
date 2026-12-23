@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="640" viewBox="0 0 900 640" role="img" aria-labelledby="title desc">
+<title id="title">相对 API 路径解析</title><desc id="desc">浏览器将 api/status 解析为网关下的路径，服务端移除前缀后复用原有 API。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#12836c"/></marker>
+<marker id="red-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c94643"/></marker>
+</defs>
+<rect width="900" height="640" rx="22" fill="#f2f7f5"/>
+<g font-family="Hiragino Sans GB, PingFang SC, sans-serif" fill="#173a32">
+<text x="44" y="67" font-size="34" font-weight="bold">相对 API 路径，保留应用前缀</text>
+<rect x="44" y="100" width="812" height="112" rx="15" fill="#fff"/>
+<text x="72" y="143" font-size="25" fill="#5b726a">页面入口</text>
+<text x="72" y="184" font-size="30" font-weight="bold">/app/fan-control/</text>
+<path d="M450 212V255" stroke="#12836c" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="44" y="268" width="812" height="122" rx="15" fill="#e0f3eb"/>
+<text x="72" y="310" font-size="25">前端请求 api/status</text>
+<text x="72" y="358" font-size="29" font-weight="bold">/app/fan-control/api/status</text>
+<path d="M450 390V433" stroke="#12836c" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="44" y="446" width="812" height="122" rx="15" fill="#fff"/>
+<text x="72" y="488" font-size="25">服务端校验权限，并移除网关前缀</text>
+<text x="72" y="536" font-size="29" font-weight="bold">/api/status → 原有 API 处理逻辑</text>
+<text x="44" y="610" font-size="22" fill="#5b726a">入口以 / 结尾 · 没有斜杠时先重定向到标准入口</text>
+</g>
+</svg>
