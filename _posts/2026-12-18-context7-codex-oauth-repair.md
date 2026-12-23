@@ -2,8 +2,8 @@
 layout: article
 author: meow
 comments: true
-title: Context7 查询失败后，我怎样恢复了文档查询
-description: "记录一次 Codex 中 Context7 查询失败的排查：检查 stdio 配置，切换远程 OAuth，处理配置写入权限，并用真实查询验证恢复。"
+title: "Context7 能搜到库，为什么取不到文档？"
+description: "在 macOS 上用 Codex 查文档，搜库成功，下一步却接连超时。改用远程 OAuth 后，我又查了一次文档，确认返回的正文能读。"
 categories:
   - 工具
 tags:
@@ -12,16 +12,16 @@ tags:
 type: troubleshooting
 ---
 
-2026 年 12 月 18 日，我在 macOS 上用 Codex 查询 Context7 文档。
-库搜索成功了，取文档却连续失败。我起初想到重新登录，检查配置后才发现：
-当前连接是本地 stdio，无法直接进行 OAuth 登录。最终切换到远程 OAuth，
-完成浏览器授权后，实际文档查询恢复了。
+2026 年 12 月 18 日，我在 macOS 上用 Codex 查文档。Context7 很快就找到了库，接着取文档却连着失败。
+我想先重新登录，打开配置才发现，当前用的是本地 stdio，没法直接走 OAuth。
+后来把连接改到远程，去浏览器里授权，再查一次，终于拿到了正文。
+
 
 <!--more-->
 
 ## 查询失败，先看错误是什么
 
-这次遇到的错误先后是：
+终端先后报了两个错。
 
 ```text
 TimeoutError: The operation was aborted due to timeout
@@ -31,7 +31,7 @@ TypeError: fetch failed
 它们说明请求没有正常完成，没有直接提示需要登录。我也检查了代理环境变量和
 `scutil --proxy`，但没有最终定位本地链路失败的根因。
 
-排查时，我把几种现象分开看：
+几种报错能说明的事情各不相同。
 
 | 现象 | 能确认的事 |
 | --- | --- |
@@ -41,13 +41,13 @@ TypeError: fetch failed
 
 ## 先确认当前连接方式
 
-在终端查看 Context7 的配置：
+我先在终端里查了 Codex 用哪种方式连接 Context7。
 
 ```bash
 codex mcp get context7
 ```
 
-当时的关键输出是：
+输出里有几行决定了接下来怎么做。
 
 ```text
 transport: stdio
@@ -61,33 +61,33 @@ Context7 的官方说明明确指出，stdio 不支持 OAuth；本地连接使�
 
 ## 切换到远程 OAuth，再完成授权
 
-这次我选择了官方远程 OAuth 接口。以下命令在本次使用的 Codex CLI 中，
-将同名服务改为远程连接，并自动启动了授权流程：
+我改用官方的远程 OAuth 接口。在我当时安装的 Codex CLI 上，
+这条命令改掉了同名服务的连接方式，也自动打开了授权流程。
 
 ```bash
 codex mcp add context7 --url https://mcp.context7.com/mcp/oauth
 ```
 
-在浏览器登录 Context7 并授权后，终端返回：
+在浏览器里登录并授权后，终端给出了确认信息。
 
 ```text
 Successfully logged in.
 ```
 
-如果需要单独发起或重新进行登录，可以执行：
+以后需要重新登录，可以单独运行这条命令。
 
 ```bash
 codex mcp login context7
 ```
 
-这里还有一个容易混淆的插曲：第一次修改时，Codex 无法写入
+第一次改配置时还碰到一个权限问题。Codex 写不进
 `~/.codex/config.toml`，报了 `Operation not permitted`。
 这是执行环境的文件写入权限问题，当时全局配置仍未改变。
 获得写入权限后，重新执行添加命令才完成切换。
 
 ## 登录成功后，再查一次真实文档
 
-我先检查配置和认证状态：
+授权后，我先核对连接方式和登录状态。
 
 ```bash
 codex mcp get context7
@@ -95,7 +95,7 @@ codex mcp list
 ```
 
 新的连接方式是 `streamable_http`，服务状态为 `enabled`，认证方式为 `OAuth`。
-接着，我使用本机保存的 OAuth 凭据请求新接口：初始化和文档查询都返回了
+接着用本机保存的 OAuth 凭据请求新接口。初始化和文档查询都返回了
 HTTP 200，JSON-RPC 没有错误，响应中也确实包含文档正文。
 
 已启动的旧会话仍然报错，所以修改全局配置后，还需要重建 MCP 连接或重启 Codex，

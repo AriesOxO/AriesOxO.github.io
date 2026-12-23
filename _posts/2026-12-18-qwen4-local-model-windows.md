@@ -1,15 +1,15 @@
 ---
 layout: article
 author: meow
-title: "把 Qwen4-35B-A3B 跑在 8 GB 显存电脑上：Windows 本地部署实录"
+title: "在 8 GB 显存的 Windows 电脑上跑 Qwen4-35B-A3B"
 date: 2026-12-18
-description: "记录我如何在 Windows、RTX 3070 Ti 8 GB 和 32 GB 内存上运行 Qwen4-35B-A3B，配置 llama.cpp、视觉投影文件与局域网 API，并用实测结果选择上下文参数。"
+description: "RTX 3070 Ti 只有 8 GB 显存，电脑还有 32 GB 内存。我用 llama.cpp 跑起模型，测了不同上下文长度，也让家里的设备连上了这台电脑。"
 categories: [AI]
 tags: [AI, Windows]
 type: article
 ---
 
-我在 Windows 电脑上部署了一个本地大模型，最初是想让家里的其他设备也能连上来使用。模型终于开始回答问题后，我又冒出一个新问题：它正在占多少显存和内存？GPU 与 CPU 有没有一起工作？这篇先记录本地模型怎样在这台电脑上跑起来，也为后来做屏脉 GlanceRelay 留下起点。
+我想让家里的几台设备共用一个本地模型。手头这台 Windows 电脑装着 RTX 3070 Ti，显存只有 8 GB，内存有 32 GB。跑 Qwen4-35B-A3B，哪些东西放显卡，给上下文留多少空间？这两件事得在这台机器上试过才知道。
 
 <!--more-->
 
@@ -18,7 +18,7 @@ type: article
 同样是 8 GB 显存，原帖的笔记本有 24 GB 内存，用的是 `UD-IQ3_XXS`。
 我的台式机有 32 GB 内存，正好能试试作者为这档内存建议的 `UD-IQ4_XS`。
 
-![本地模型运行结构：GGUF 分片和视觉投影文件由 llama.cpp 服务加载，在 CPU 与 GPU 之间协作，并向本机与可信局域网客户端提供接口](/assets/images/posts/qwen4-local-model/local-model-architecture.svg)
+![llama.cpp 加载 GGUF 分片和视觉投影文件，在 CPU 与 GPU 之间协作，并向本机与可信局域网客户端提供接口](/assets/images/posts/qwen4-local-model/local-model-architecture.svg)
 
 ## 先看机器，再决定运行方式
 
@@ -133,7 +133,7 @@ Get-Content .\llama-cpp\qwen4-server.err.log -Tail 40
 
 ## 如何验证接口能返回回答
 
-服务启动后，先在模型电脑本机检查健康状态和模型列表：
+服务起来后，先在运行模型的电脑上查健康状态和模型列表。
 
 ~~~powershell
 Invoke-RestMethod 'http://127.0.0.1:8888/health'
@@ -160,13 +160,13 @@ $params = @{
 (Invoke-RestMethod @params).choices[0].message.content
 ~~~
 
-本机还可以直接打开服务自带的聊天页面。兼容 OpenAI API 的客户端使用 <code>http://127.0.0.1:8888/v1</code> 作为接口地址，模型 ID 为 <code>qwen4-35b-a3b-ud-iq4_xs</code>。地址和模型 ID 不是一回事，客户端若分开填写基础地址和路径，只添加一次 <code>/v1</code>。
+直接在本机用，打开服务自带的聊天页就行。换成兼容 OpenAI API 的客户端，如果它把地址和模型分开填，基础地址填 `http://127.0.0.1:8888/v1`，模型 ID 填 `qwen4-35b-a3b-ud-iq4_xs`。客户端会自己补路径的话，留意别把 `/v1` 写两遍。
 
 ## 让可信局域网里的设备连接
 
 需要其他设备使用时，先停止服务，再运行 `.\llama-cpp\Start-Qwen4.ps1 -ListenAddress 0.0.0.0` 监听全部 IPv4 网卡，并在 Windows 防火墙中只允许可信的专用网络与指定服务程序访问 TCP 8888。在电脑上用 `ipconfig` 查当前网卡的 IPv4 地址。手机浏览器打开 `http://电脑的IPv4地址:8888/`，客户端的基础地址末尾再加 `/v1`。
 
-我这套服务当前没有配置 API 身份验证，使用 HTTP 明文传输。因此局域网开放有明确边界：只用于可信的家庭网络，不做路由器公网端口映射，也不要把端口暴露到互联网。对外开放前应先增加适当的身份验证和加密。想恢复仅本机访问，可以将监听范围设回 <code>127.0.0.1</code>。
+我这套服务用 HTTP 明文传输，也没配置 API 身份验证，所以只给可信的家庭网络使用。不要在路由器上做公网端口映射。对外开放前，先加上身份验证和加密。只想自己用时，把监听地址改回 <code>127.0.0.1</code>。
 
 另一个实际边界是服务按单个生成槽运行。多台设备可以发请求，但请求会排队，并不意味着模型能同时生成多个回答。模型所在电脑也需要保持开机，不能进入睡眠。
 
@@ -190,6 +190,6 @@ $params = @{
 
 ## 想看模型工作时，屏幕上却少一个观察窗口
 
-模型能够在本机和家庭网络里回答问题后，我开始一边使用它，一边想知道电脑整体负载发生了什么。任务管理器虽然能看硬件，但我想把常看的指标持续放在旁边，不必在桌面窗口间切换。手边正好有一台旧 Android 手机，于是我决定先做一个 Windows 监视服务，再做适合手机横屏查看的仪表盘。
+模型终于能在本机和家里的其他设备上回答问题了。可每次想看显存占了多少，我还得切到任务管理器。桌上那台旧 Android 手机一直闲着，拿来显示这些读数，正好省下一个窗口。
 
-这就引出了下一篇：[从本地模型监控需求出发：把旧手机变成 Windows 性能屏]({% post_url 2026-12-18-glancerelay-origin %})。项目介绍和当前下载也在[屏脉 GlanceRelay 项目页]({{ '/projects/glancerelay/' | relative_url }})。
+后来我把[旧手机做成了 Windows 性能屏]({% post_url 2026-12-18-glancerelay-origin %})。想试试的话，[屏脉项目页]({{ '/projects/glancerelay/' | relative_url }})上有介绍和下载入口。

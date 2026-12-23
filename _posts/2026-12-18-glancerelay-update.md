@@ -1,7 +1,7 @@
 ---
 layout: article
 author: meow
-title: "屏脉 GlanceRelay 开发记录（二）｜v1.1.1 更新"
+title: "屏脉 GlanceRelay 开发记录（二）｜手机找到了新版，下载按钮去哪儿了？"
 date: 2026-12-18 17:55:00 +0800
 categories: [开发记录, 开源项目]
 tags: [屏脉, Windows, Android, 工程实践]
@@ -9,12 +9,12 @@ type: development-log
 project: glancerelay
 series: 屏脉 GlanceRelay 开发记录
 series_order: 2
-description: "同一次检查，电脑提示请求受限，手机却能看见新版、找不到下载按钮。记录屏脉如何处理 GitHub 限流，以及 Android 怎样区分重新下载和继续安装。"
+description: "同一次更新，电脑报请求受限，手机找到了新版，点过「稍后」却找不到下载入口。v1.1.1 把入口放回了「关于」页，也记住了上次装到哪一步。"
 ---
 
-为了看看屏脉能不能发现更新，我在 GitHub 上临时挂了个 v1.1.1，拿 v1.1.0 的电脑端和手机端各试了一次。
-电脑托盘里多了一行「请求受限，请稍后重试」。手机倒是找到了新版，让我去「关于」页看看。
-点进去，版本号就在眼前，却找不到下载按钮。
+测试屏脉的更新提醒时，我在 GitHub 上临时挂了个 v1.1.1，电脑和手机都留在 v1.1.0。
+电脑托盘里冒出一句「请求受限，请稍后重试」。手机倒是找到了新版，提示我去「关于」页看看。
+点进去，版本号就在那儿。下载按钮呢？
 
 <!--more-->
 
@@ -65,7 +65,7 @@ description: "同一次检查，电脑提示请求受限，手机却能看见新
 
 ![已有可读安装包，右侧显示立即安装](/assets/images/posts/glancerelay-update/ready.png)
 
-点进去能看到这次要装的版本。即使上次在系统安装器里取消了，也可以从这里继续。
+点这一行就能核对即将安装的版本。上次如果是在系统安装器里按了取消，回来还能接着装。
 如果 Android 要求允许此来源安装应用，授权后返回屏脉，再按系统提示确认。
 
 ![已下载时的确认窗口，提供稍后和立即安装两个选项](/assets/images/posts/glancerelay-update/confirm.png)

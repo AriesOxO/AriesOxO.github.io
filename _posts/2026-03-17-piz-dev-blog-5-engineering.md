@@ -1,25 +1,25 @@
 ---
-title: "piz 开发日志（五）：跨平台工程化实践"
+title: "piz 开发日志（五）｜命令执行成功了，终端怎么还在原来的目录？"
 date: 2026-03-17
 categories: [开源项目]
 tags: [piz, Rust, 工程实践, 测试, 开发日志]
 project: piz
 series: piz 开发日志
 series_order: 5
-description: "从中文终端乱码到命令缓存，记录 piz 怎样处理不同平台的差异，以及为什么要分开看自动化测试与发布构建。"
+description: "中文输出乱码和切换目录失效，都得先分清哪件事发生在哪个进程里。回看 piz 在 Windows 和不同 Shell 上做过的取舍。"
 ---
 
-在 Windows 上，命令能运行，中文结果却可能读不出来。换到另一个 Shell，命令执行成功，当前目录却没变。下面从这两个现象出发，回顾 piz 最初五篇开发日志里的工程实践。
+让 piz 切换目录，命令返回成功。回到提示符一看，怎么还在原来的地方？Windows 上另一个麻烦也很直观，命令跑完了，输出里的中文却读不出来。
 
 <!--more-->
 
 > 本文记录 [piz](/projects/piz/) 到 v0.2.6 为止的设计。后续变化见[缓存设计番外]({% post_url 2026-12-13-piz-cache %})。
 
-## Windows 编码：GBK 的噩梦与非侵入式解决方案
+## Windows 上的中文从哪一步开始变乱码
 
 ### 问题
 
-Windows 中文版默认使用 GBK (CP936) 编码输出。Rust 字符串是 UTF-8。当命令输出包含中文时：
+Windows 中文版默认使用 GBK (CP936) 编码输出。Rust 字符串是 UTF-8。当命令输出包含中文时。
 
 ```
 $ piz 列出当前目录文件
@@ -29,7 +29,7 @@ $ piz 列出当前目录文件
   驱动器 D 中的卷是 数据盘   ← 如果不处理，这里会显示乱码
 ```
 
-很多工具的做法是在 PowerShell 命令前注入：
+很多工具的做法是在 PowerShell 命令前注入。
 
 ```powershell
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; dir
@@ -39,9 +39,9 @@ $ piz 列出当前目录文件
 
 ### 为什么不这样做
 
-这些方法**修改了用户的 Shell 环境**。`OutputEncoding` 的改变会影响当前 Shell 会话中后续所有命令的输出编码。piz 的设计哲学是非侵入性——不动用户的任何环境配置。
+改了 `OutputEncoding`，同一会话里后面的命令也得用新编码。为了读清 piz 的一行输出，让整个终端都跟着改设置，影响太大了。
 
-### piz 的解决方案：接收端 GBK 回退
+### piz 的解决方案 · 接收端 GBK 回退
 
 ```rust
 fn decode_output(bytes: &[u8]) -> String {
@@ -57,7 +57,7 @@ fn decode_output(bytes: &[u8]) -> String {
 }
 ```
 
-先尝试 UTF-8，失败了在 Windows 上回退到 GBK 解码。GBK 解码使用 Windows API `MultiByteToWideChar`：
+先尝试 UTF-8，失败了在 Windows 上回退到 GBK 解码。GBK 解码使用 Windows API `MultiByteToWideChar`。
 
 ```rust
 #[cfg(target_os = "windows")]
@@ -78,14 +78,14 @@ fn decode_gbk(bytes: &[u8]) -> String {
 }
 ```
 
-936 是 GBK 的代码页编号。这个方案的优点：
-- **零侵入**：不修改 Shell 环境
-- **按需处理**：UTF-8 输出不受影响
-- **条件编译**：`#[cfg(target_os = "windows")]`，非 Windows 平台不编译 GBK 代码
+936 是 GBK 的代码页编号。这个方案的优点。
+- **零侵入**　不修改 Shell 环境
+- **按需处理**　UTF-8 输出不受影响
+- **条件编译**　`#[cfg(target_os = "windows")]`，非 Windows 平台不编译 GBK 代码
 
 ### Windows ANSI 颜色支持
 
-另一个 Windows 特有的问题：PowerShell 5.1 默认不启用虚拟终端处理，ANSI 转义码会显示为 `[0;32m` 这样的乱码。
+Windows 上还可能直接看到 `[0;32m` 这样的字符。这是颜色控制码。遇到没启用虚拟终端处理的 PowerShell 5.1 环境，终端会把它当普通文字打印出来。
 
 ```rust
 fn enable_ansi_support() {
@@ -100,13 +100,13 @@ fn enable_ansi_support() {
 }
 ```
 
-失败时不是报错，而是优雅降级——关闭颜色输出。用户可能在 Windows Server 2012 这样的老系统上运行，没有 VT 支持，但工具应该仍然可用。
+如果终端不支持 VT，就关掉彩色输出。老系统上少几种颜色，总比连命令结果也读不到好。
 
-## Shell 集成：eval 模式
+## Shell 集成 · eval 模式
 
 ### 核心问题
 
-piz 作为子进程运行，`cd`、`export`、`source` 等命令只在子进程生效，不影响父 Shell：
+piz 作为子进程运行，`cd`、`export`、`source` 等命令只在子进程生效，不影响父 Shell。
 
 ```bash
 $ piz "切换到 home 目录"
@@ -116,7 +116,7 @@ $ pwd
 /original/directory  # cd 没有生效！
 ```
 
-### 解决方案：Shell 包装函数 + eval 模式
+### 解决方案 · Shell 包装函数 + eval 模式
 
 ```
 Shell 包装函数 (piz)
@@ -134,7 +134,7 @@ piz 正常运行：LLM → 解析 → 安全检查 → 用户确认
 eval "$cmd"  ← 在当前 Shell 中执行！
 ```
 
-`piz init bash` 生成的包装函数：
+`piz init bash` 生成的包装函数。
 
 ```bash
 piz() {
@@ -155,20 +155,20 @@ piz() {
 
 ### 为什么用文件传递而不是 stdout
 
-- **stdout 已被占用**：piz 的 UI 输出（确认提示、颜色文本、加载动画）通过 stdout 显示
-- **安全性**：文件内容只包含确认后的命令，不会混入 UI 输出
-- **健壮性**：包装函数通过检查文件是否存在来判断是否成功
+- **stdout 已被占用**　piz 的 UI 输出（确认提示、颜色文本、加载动画）通过 stdout 显示
+- **安全性**　文件内容只包含确认后的命令，不会混入 UI 输出
+- **健壮性**　包装函数通过检查文件是否存在来判断是否成功
 
 ### 四种 Shell 的适配
 
-piz 为 bash/zsh/fish/PowerShell 各生成不同的包装函数。差异主要在语法上：
+piz 为 bash/zsh/fish/PowerShell 各生成不同的包装函数。差异主要在语法上。
 
 - fish 没有 `$()`，用 `(cat file)` 代替
 - fish 没有 `$?`，用 `$status` 代替
 - PowerShell 用 `Test-Path`、`Get-Content`、`Invoke-Expression`
 - PowerShell 需要 `Set-Alias -Name piz -Value Invoke-Piz` 来覆盖原始命令
 
-用户只需在 shell 配置文件中加一行：
+用户只需在 shell 配置文件中加一行。
 
 ```bash
 # bash/zsh
@@ -185,7 +185,7 @@ Invoke-Expression (piz init powershell | Out-String)
 
 ### 为什么选 SQLite
 
-缓存方案有很多选择——文件系统、JSON 文件、内存缓存。piz 选择 SQLite：
+缓存方案有很多选择，文件系统、JSON 文件、内存缓存。piz 选择 SQLite。
 
 | 特性 | SQLite | 文件系统 | JSON |
 |------|--------|----------|------|
@@ -195,11 +195,11 @@ Invoke-Expression (piz init powershell | Out-String)
 | 并发安全 | 内置文件锁 | 需要外部锁 | 需要外部锁 |
 | 编译成本 | rusqlite/bundled | 零 | 零 |
 
-权衡：引入 `rusqlite/bundled` 增加了编译时间（静态链接 SQLite），但功能收益很大。
+权衡，引入 `rusqlite/bundled` 增加了编译时间（静态链接 SQLite），但功能收益很大。
 
 ### 数据模型
 
-两张表，职责分离：
+两张表，职责分离。
 
 ```sql
 -- 查询缓存：加速重复查询
@@ -229,10 +229,10 @@ cache 表只存成功的命令（先执行后缓存），history 表记录所有
 Key = SHA256( query.trim().to_lowercase() + "|" + os + "|" + shell )
 ```
 
-- **大小写归一化**：`List Files` 和 `list files` 命中同一缓存
-- **空白归一化**：`  list files  ` 去掉前后空白
-- **平台隔离**：`linux|bash` 和 `windows|powershell` 的同一查询生成不同命令
-- **SHA256**：固定长度，高效索引
+- **大小写归一化**　`List Files` 和 `list files` 命中同一缓存
+- **空白归一化**　`  list files  ` 去掉前后空白
+- **平台隔离**　`linux|bash` 和 `windows|powershell` 的同一查询生成不同命令
+- **SHA256**　固定长度，高效索引
 
 ### 淘汰策略
 
@@ -254,9 +254,9 @@ v0.2.6 同时限制缓存的保存时间和条目数量。
 
 **后续变化**　v0.3.3 把模型和包管理器加入缓存键，默认有效期改为 48 小时。具体例子见[缓存设计番外]({% post_url 2026-12-13-piz-cache %})。
 
-## 国际化：编译时保证的零成本方案
+## 国际化 · 编译时保证的零成本方案
 
-piz 支持中英双语 UI（108 个翻译字段），采用静态翻译表方案：
+piz 支持中英双语 UI（108 个翻译字段），采用静态翻译表方案。
 
 ```rust
 pub struct T {
@@ -277,14 +277,14 @@ pub fn t(lang: Lang) -> &'static T {
 
 ### 为什么不用 gettext / fluent / i18n 库
 
-对于一个 CLI 工具来说，108 个字段的翻译量不大，引入完整的 i18n 框架是过度工程化。静态翻译表的优势：
+对于一个 CLI 工具来说，108 个字段的翻译量不大，引入完整的 i18n 框架是过度工程化。静态翻译表的优势。
 
-1. **编译时保证完整性**：如果某个语言漏了某个字段，编译直接报错
-2. **零成本抽象**：`&'static T` 引用，无堆分配、无克隆、无运行时开销
-3. **简单直接**：添加新字段时编译器会告诉你哪些语言需要补充翻译
-4. **无全局状态**：`tr` 引用在函数间传递，测试友好
+1. **编译时保证完整性**　如果某个语言漏了某个字段，编译直接报错
+2. **零成本抽象**　`&'static T` 引用，无堆分配、无克隆、无运行时开销
+3. **简单直接**　添加新字段时编译器会告诉你哪些语言需要补充翻译
+4. **无全局状态**　`tr` 引用在函数间传递，测试友好
 
-还有完整性测试来额外保障：
+还有完整性测试来额外保障。
 
 ```rust
 #[test]
@@ -302,7 +302,7 @@ fn all_translations_non_empty() {
 
 ### 测试矩阵
 
-piz 有 177 个测试：169 个单元测试 + 8 个集成测试。
+piz 有 177 个测试，169 个单元测试 + 8 个集成测试。
 
 ```bash
 cargo test                    # 运行全部
@@ -310,7 +310,7 @@ cargo test test_injection     # 运行注入检测相关
 cargo test test_cache         # 运行缓存相关
 ```
 
-测试覆盖的关键区域：
+测试覆盖的关键区域。
 - 12 种注入模式各自的正反例
 - 19 种危险模式 + 25 种警告模式的匹配
 - 4 级响应解析回退
@@ -324,14 +324,14 @@ cargo test test_cache         # 运行缓存相关
 
 [v0.2.6 的 CI 配置](https://github.com/AriesOxO/piz/blob/v0.2.6/.github/workflows/ci.yml)把任务拆成两组。Ubuntu 负责格式和静态检查，Ubuntu 和 Windows 分别编译并跑测试。macOS 出现在发布构建里，单凭构建成功还不能证明测试在 macOS 上全部通过。
 
-CI 的关键要求：
-- `cargo fmt --all -- --check`：代码格式必须一致
-- `cargo clippy -- -D warnings`：lint 警告视为错误
-- `cargo test`：所有测试通过
+CI 的关键要求。
+- `cargo fmt --all -- --check`，代码格式必须一致
+- `cargo clippy -- -D warnings`，lint 警告视为错误
+- `cargo test`，所有测试通过
 
 ### Release 流水线
 
-打 tag 触发 Release 流水线，为三平台编译：
+打 tag 触发 Release 流水线，为三平台编译。
 
 | 平台 | Target | 产物 |
 |------|--------|------|
@@ -341,20 +341,20 @@ CI 的关键要求：
 | Linux x64 | x86_64-unknown-linux-musl | .tar.gz + .deb |
 | Linux ARM | aarch64-unknown-linux-musl | .tar.gz |
 
-Linux 使用 musl 而不是 glibc——musl 静态链接，不依赖系统的 libc 版本，一个二进制在所有 Linux 发行版上都能运行。这是从 v0.2.6 才改过来的，之前用 glibc 在一些旧版本的系统上会有兼容性问题。
+Linux 构建选用 musl 静态链接，减少对目标机器上 glibc 版本的依赖。实际分发时，仍得核对处理器架构和运行环境。
 
 ## 自动更新机制
 
 ### 后台检查
 
-每次正常执行结束后调用 `check_update_hint()`：
+每次正常执行结束后调用 `check_update_hint()`。
 - 24 小时内最多检查一次（读取 `~/.piz/update_state.json`）
 - HTTP 超时 5 秒，不阻塞用户
 - 有新版本时显示一行提示
 
 ### 交互式升级
 
-`piz update` 流程：
+`piz update` 流程。
 
 ```
 获取 GitHub 最新 Release → 语义版本比较
@@ -370,16 +370,16 @@ Windows 上无法删除正在运行的 exe，所以先 rename 为 `.old`，copy 
 
 ### 代理和镜像
 
-考虑到国内网络环境，piz 支持：
-- **代理**：自动检测 `https_proxy`、`HTTPS_PROXY`、`ALL_PROXY`
-- **镜像**：`GITHUB_MIRROR` 环境变量替换 GitHub 域名
-- **回退**：镜像失败自动回退到原始 URL
+考虑到国内网络环境，piz 支持。
+- **代理**　自动检测 `https_proxy`、`HTTPS_PROXY`、`ALL_PROXY`
+- **镜像**　`GITHUB_MIRROR` 环境变量替换 GitHub 域名
+- **回退**　镜像失败自动回退到原始 URL
 
 ## 配置系统
 
 ### 零配置启动
 
-首次运行时，如果 `~/.piz/config.toml` 不存在，自动触发交互式配置向导：
+首次运行时，如果 `~/.piz/config.toml` 不存在，自动触发交互式配置向导。
 
 ```
 🔧 piz 初始化向导
@@ -412,7 +412,7 @@ model = "gpt-4o-mini"
 base_url = "https://api.openai.com"
 ```
 
-`base_url` 支持让 OpenAI 后端对接任何兼容 API——DeepSeek、硅基流动、Moonshot 等国内供应商都是通过 `base_url` 接入的。
+`base_url` 支持让 OpenAI 后端对接任何兼容 API，DeepSeek、硅基流动、Moonshot 等国内供应商都是通过 `base_url` 接入的。
 
 ## 依赖选型
 
@@ -427,15 +427,15 @@ base_url = "https://api.openai.com"
 | dialoguer | 交互式 UI（确认、选择、输入） |
 | sha2 | SHA256 哈希（缓存键） |
 | regex | 正则表达式（安全检测、响应解析） |
-| anyhow + thiserror | 错误处理组合：anyhow 用于应用层，thiserror 用于库层 |
+| anyhow + thiserror | 错误处理组合，anyhow 用于应用层，thiserror 用于库层 |
 | indicatif | 进度条和加载动画 |
 | async-trait | 为后端对象提供统一的异步调用接口 |
 
-特别说明 **reqwest 选择 rustls 而不是 native-tls**：native-tls 在 Linux 上依赖 OpenSSL，交叉编译（特别是 ARM64）时经常出问题。rustls 是纯 Rust 实现的 TLS，编译简单。
+特别说明 **reqwest 选择 rustls 而不是 native-tls**　native-tls 在 Linux 上依赖 OpenSSL，交叉编译（特别是 ARM64）时经常出问题。rustls 是纯 Rust 实现的 TLS，编译简单。
 
 ## 项目统计
 
-到 v0.2.6 为止：
+到 v0.2.6 为止。
 
 - 23 个源文件，约 5500 行 Rust 代码
 - 177 个测试（169 单元 + 8 集成）
@@ -448,12 +448,12 @@ base_url = "https://api.openai.com"
 
 ## 回顾与展望
 
-从第一个 commit 到 v0.2.6，piz 的开发过程中有几个重要的经验：
+写到 v0.2.6，下面几件事会直接影响我怎么验收下一个版本。
 
-1. **安全不能后加**——从 v0.1.0 就建立了安全检测框架，后续每个版本只是在框架上添加新模式
-2. **LLM 的输出不可信**——不仅格式不可控（需要 4 级回退解析），内容也不可信（需要独立的安全检测）
-3. **非侵入性很重要**——用户的 Shell 环境是他们自己的，工具不应该擅自修改
-4. **跨平台的坑在细节里**——Windows 编码、Shell 检测、exe 自更新，每一个都有独特的陷阱
-5. **编译器是最好的测试工具**——108 个翻译字段、12 种注入模式，漏了哪个编译器直接告诉你
+1. 换了命令来源，先检查它有没有走到原有的安全检查。最早那套检测框架从 v0.1.0 就在。
+2. 把模型回复拆成两件事测。格式乱了能不能读，读出来的命令能不能执行，得分开判断。
+3. 运行前后各看一次 Shell 设置。工具退出，用户还得接着用这个终端。
+4. 换一台 Windows 机器时，除了试中文输出，还得试 Shell 检测和可执行文件自更新。
+5. 翻译字段已有 108 个，注入检测模式有 12 种。能交给编译器检查的缺项，尽量别等运行时再发现。
 
-后续的计划包括：更多 LLM 后端支持、TUI 界面、插件系统等。欢迎在 GitHub 上提 issue 或 PR。
+当时还想试试更多模型后端、终端界面和插件系统。它们都属于后续计划。
