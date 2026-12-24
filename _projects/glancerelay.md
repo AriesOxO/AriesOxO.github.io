@@ -2,12 +2,14 @@
 layout: project
 project: glancerelay
 title: 屏脉 GlanceRelay
+seo_title: 屏脉 GlanceRelay - 用旧安卓手机监控 Windows 和 macOS 的硬件温度与游戏 FPS
+english_url: /projects/glancerelay/en/
 tagline: "把闲置 Android 手机变成 Windows 或 Mac 的实时性能副屏。"
 description: "屏脉在 Windows 或 Mac 采集电脑状态，发送到 Android 横屏仪表盘。支持 Wi-Fi、蓝牙及 Windows 与 Android 的 USB 数据线直连，无需账号或云端监控。切到游戏模式，还能查看帧率变化。"
 repo: https://github.com/AriesOxO/GlanceRelay
 status: active
-version: v1.5.3
-tags: [Windows, Android, 硬件监控, 开源]
+version: v1.5.4
+tags: [Windows, macOS, Android, 硬件监控, 开源]
 color: "#42d9b5"
 order: 4
 preview: /assets/images/projects/glancerelay/preview.png
@@ -18,8 +20,7 @@ quick_label: 开始使用
 hero_title: '让闲置手机，|成为电脑的性能副屏。'
 eyebrow: 电脑性能副屏 · Windows / Mac + Android
 hero_intro: >-
-  把电脑的 CPU、GPU、内存与网络状态放到 Android 手机上持续查看。
-  两端直接连接，无需账号或云端监控；横放手机，让性能变化留在视线里。
+  玩游戏时看 FPS，跑本地模型时看显存。把旧安卓手机横放在显示器旁，就能随时查看 CPU 和 GPU 温度、内存占用和网速。无需账号，数据在电脑和手机之间直传。
 hero_note: Android 8.0+ · Wi-Fi / 蓝牙 / USB 的连接条件分别说明
 hero_caption: Windows 与 Android 开发验收截图；设备标识与进程名称已隐藏，实时指标随设备变化。
 scenes:
@@ -64,6 +65,14 @@ steps:
     link: '#用-usb-数据线连接'
     label: 查看 USB 连接条件
 faq:
+  - question: 旧手机能当硬件监控副屏吗？需要 AIDA64 吗？
+    answer: >-
+      准备一部 Android 8.0 及以上手机，安装屏脉电脑端和手机端即可。
+      无需另买监控屏或安装 AIDA64。手机显示屏脉的监控卡片，不能用来拖放电脑窗口。
+  - question: 游戏卡顿了一下，怎样回看当时的 FPS 和显卡负载？
+    answer: >-
+      先在电脑端开启帧率采集。手机切到「游戏」，点最近 30 秒内的帧间隔峰值，
+      对照附近的 CPU、GPU 和内存读数。Mac 需要系统提供 Metal 帧率工具，应用也要能输出有效数据。
   - question: 需要注册账号或上传电脑数据吗？
     answer: >-
       不需要账号，应用不上传性能数据，也不经项目云服务中转。
@@ -120,6 +129,12 @@ nav:
     icon: fas fa-code-branch
 ---
 
+## 用手机看游戏帧率和电脑温度
+
+玩游戏时遇到卡顿，等你切出窗口，帧率可能已经恢复。Windows 用户可以在托盘的「服务选项」里打开「游戏帧率」，Mac 用户可以从菜单栏指定应用。手机上点「游戏」，再点帧间隔曲线上的尖峰，就能回看卡顿附近的硬件读数。
+
+[看一次卡顿的截图和分析]({% post_url 2026-12-24-glancerelay-153-game %}) · [下载与安装](#开始使用) · [English guide](/projects/glancerelay/en/)
+
 ## 项目起源
 
 我在 Windows 上运行本地大模型时，希望把 CPU、GPU、显存和内存占用一直放在视线里，于是想到用闲置 Android 手机作电脑的性能副屏。先从本地采集和服务做起，再补上手机仪表盘、配对、加密传输和安装卸载流程。
@@ -159,7 +174,7 @@ Wi-Fi 使用 HTTPS 与证书固定。USB 经 ADB 数据隧道传输，保留 HTT
 - USB 需手机开启 USB 调试并授权电脑；本轮实机验证使用 Windows 与 Android。macOS 使用 USB 通道需自行提供 ADB，尚未完成 Mac USB 实机验证。
 - OLED 护屏功能可以移动画面、空闲时变暗或显示纯黑，但不能保证消除硬件老化风险。
 - 卸载需要用户确认。应用卸载会保留配对配置、共享运行时与 PawnIO 驱动。
-- v1.5.3 的微信小程序仍是候选版，尚未上架。使用候选版时，先更新电脑端并重新连接，再在手机上点「游戏」查看帧率。
+- v1.5.4 的微信小程序仍是候选版，尚未上架。使用候选版时，先更新电脑端并重新连接，再在手机上点「游戏」查看帧率。
 
 ## 版本与源码
 

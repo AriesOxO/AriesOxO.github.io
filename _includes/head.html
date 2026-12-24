@@ -6,12 +6,14 @@
 <script>{%- include scripts/theme.js -%}</script>
 
 {%- include snippets/get-article-title.html article=page -%}
-<title>{%- if __return -%}{{ __return | escape }} - {{ site.title }}{%- else -%}{{ site.title }}{%- endif -%}</title>
+{%- assign _page_title = page.seo_title | default: __return -%}
+{%- assign _page_title_full = site.title -%}
+{%- if _page_title -%}
+  {%- assign _page_title_full = _page_title | append: ' - ' | append: site.title -%}
+{%- endif -%}
+<title>{{ _page_title_full | escape }}</title>
 
 {%- assign _page_desc = page.description | default: page.excerpt | strip_html | strip_newlines | strip | truncate: 160 | default: site.description -%}
-{%- assign _page_title_full = nil -%}
-{%- include snippets/get-article-title.html article=page -%}
-{%- if __return -%}{%- assign _page_title_full = __return | append: ' - ' | append: site.title -%}{%- else -%}{%- assign _page_title_full = site.title -%}{%- endif -%}
 {%- assign _page_url = nil -%}{%- include snippets/page-url.html -%}{%- assign _page_url = __return -%}
 {% assign share_key = page.project | default: 'meow' %}
 {% assign share_path = '/assets/images/share/' | append: share_key | append: '.png' %}
@@ -21,12 +23,34 @@
 <meta name="description" content="{{ _page_desc | escape }}">
 <link rel="canonical" href="{{ _page_url }}">
 
+{% if page.english_url or page.chinese_url %}
+<link rel="alternate" hreflang="zh-CN" href="{{ page.chinese_url | default: page.url | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ page.english_url | default: page.url | absolute_url }}">
+{% endif %}
+{% if page.project == 'glancerelay' and page.layout == 'project' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GlanceRelay",
+  "alternateName": "屏脉",
+  "url": {{ _page_url | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "image": {{ _page_image | absolute_url | jsonify }},
+  "operatingSystem": ["Windows x64", "macOS 13+", "Android 8.0+"],
+  "applicationCategory": "UtilitiesApplication",
+  "downloadUrl": "{{ page.repo }}/releases/latest",
+  "license": "{{ page.repo }}/blob/main/LICENSE.md",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+{% endif %}
 <!-- Open Graph -->
 <meta property="og:title" content="{{ _page_title_full | escape }}">
 <meta property="og:description" content="{{ _page_desc | escape }}">
 <meta property="og:url" content="{{ _page_url }}">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:locale" content="zh_CN">
+<meta property="og:locale" content="{% if page.lang == 'en' %}en_US{% else %}zh_CN{% endif %}">
 {%- if page.layout == 'article' or page.layout == 'project' -%}
 <meta property="og:type" content="article">
 {%- if page.date -%}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{%- endif -%}

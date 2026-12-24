@@ -60,6 +60,10 @@ layout: base
         {% else %}
           <a class="project-button secondary" href="#guide">阅读使用文档</a>
         {% endif %}
+        {% if page.english_url %}
+          <a class="project-button secondary" lang="en" hreflang="en"
+            href="{{ page.english_url | relative_url }}">English</a>
+        {% endif %}
       </div>
       {% if page.hero_note %}
         <p class="project-meta">{{ page.hero_note | escape }}</p>
