@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="696" viewBox="0 0 680 696"><rect width="680" height="696" rx="32" fill="#faf4e9"/><g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<g transform="translate(22 24)"><rect width="636" height="144" rx="22" fill="white"/><rect width="138" height="144" rx="22" fill="#923e20"/><text x="69" y="81" font-size="25" font-weight="bold" text-anchor="middle" fill="white">读懂提问</text><text x="160" y="58" font-size="28" font-weight="bold" fill="#923e20">目前比赛情况怎么样？</text><text x="160" y="104" font-size="24" fill="#384452">页面和最近对话帮助补全范围</text></g>
+<path d="M80 173h22l-11 14z" fill="#986033"/>
+<g transform="translate(22 192)"><rect width="636" height="144" rx="22" fill="white"/><rect width="138" height="144" rx="22" fill="#166052"/><text x="69" y="81" font-size="25" font-weight="bold" text-anchor="middle" fill="white">选择工具</text><text x="160" y="58" font-size="28" font-weight="bold" fill="#166052">模型提议查赛况</text><text x="160" y="104" font-size="24" fill="#384452">Go 再核对届次和作品类型</text></g>
+<path d="M80 341h22l-11 14z" fill="#986033"/>
+<g transform="translate(22 360)"><rect width="636" height="144" rx="22" fill="white"/><rect width="138" height="144" rx="22" fill="#364972"/><text x="69" y="81" font-size="25" font-weight="bold" text-anchor="middle" fill="white">取回事实</text><text x="160" y="58" font-size="28" font-weight="bold" fill="#364972">作品、评论、字数、分布</text><text x="160" y="104" font-size="24" fill="#384452">还缺信息？带摘要继续选工具</text></g>
+<path d="M80 509h22l-11 14z" fill="#986033"/>
+<g transform="translate(22 528)"><rect width="636" height="144" rx="22" fill="white"/><rect width="138" height="144" rx="22" fill="#7b4120"/><text x="69" y="81" font-size="25" font-weight="bold" text-anchor="middle" fill="white">组织答复</text><text x="160" y="58" font-size="28" font-weight="bold" fill="#7b4120">模型写连接语，程序填数</text><text x="160" y="104" font-size="24" fill="#384452">校验通过后，用户收到一条回复</text></g>
+</g></svg>
