@@ -11,6 +11,7 @@ laping-platform:
     - {start: 14, title: 性能与工程化}
     - {start: 29, title: 从测试到发布}
     - {start: 32, title: 用户体系与持续维护}
+    - {start: 42, title: 图解小辣 Agent}
 fnos-fan-control:
   name: fnOS 风扇控制开发日志
   tags: [fnOS, NAS, Python]
