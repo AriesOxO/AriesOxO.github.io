@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: JRebel+XRebel激活教程（热部署和请求链路追踪）
+title: "IntelliJ IDEA 中的 JRebel 热部署与 XRebel 请求追踪"
 description: IDEA中JRebel热部署与XRebel链路追踪插件的激活记录：填授权服务器地址激活、设离线模式与自动编译，含兼容2023.4.0+的补充方法。
 categories:
   - 后端开发

@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: Windows 上 Jekyll 报 TZInfo 时区依赖缺失的解决办法
+title: "Windows 上的 Jekyll 启动报错 TZInfo::DataSourceNotFound"
 description: "Windows上Jekyll启动报TZInfo::DataSourceNotFound时，在Gemfile中加入tzinfo与tzinfo-data依赖并重装，解决时区数据源缺失。"
 categories:
   - 工具

@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: "fnOS 风扇控制开发日志（四）｜明明保存了，刷新后转速怎么又变了？"
+title: "fnOS 风扇控制开发日志（四）｜温控曲线保存了，切换模式后手动转速却变了"
 date: 2026-12-13
 categories:
   - 开发记录

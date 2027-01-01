@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: JetBrains全家桶及PhpStorm激活方法：用Censys/Shodan找授权服务器（2024年记录）
+title: "JetBrains IDE 授权服务器配置记录（2024 年）"
 description: 转载：JetBrains全家桶及PhpStorm的激活记录：用Censys或Shodan搜公开的授权服务器地址，填入License server测试连接后激活。
 categories:
   - 工具

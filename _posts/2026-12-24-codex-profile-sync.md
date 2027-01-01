@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "Mac 和 Windows 怎么同步 Codex？"
+title: "用一个 Git 仓库同步 Mac 和 Windows 上的 Codex 技能"
 author: meow
 date: 2026-12-24
 description: "Mac 上有 52 个自定义技能，Windows 上有 20 个。我把两份配置合进一个私有 Git 仓库，给 Claude Code 做第一次预检时，有 6 个文件得停下来看看。"

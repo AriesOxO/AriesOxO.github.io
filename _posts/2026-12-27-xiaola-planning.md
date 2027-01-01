@@ -3,7 +3,7 @@ layout: article
 last_modified_at: 2026-12-28
 author: meow
 comments: true
-title: 辣评开发记录（四十三）｜图解小辣 Agent（二）查完赛况，还要查什么？小辣怎样判断可以停了
+title: "辣评开发记录（四十三）｜图解小辣 Agent（二） 赛况和评分都查到了，工具调用就该停了"
 description: "从同一句复合提问出发，看 Go 服务怎样拆分公开查询、合并重复统计，并在两项结果齐全时结束规划。"
 tags:
   - 辣评

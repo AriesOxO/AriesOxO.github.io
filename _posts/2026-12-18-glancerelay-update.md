@@ -1,7 +1,7 @@
 ---
 layout: article
 author: meow
-title: "屏脉 GlanceRelay 开发记录（二）｜手机找到了新版，下载按钮去哪儿了？"
+title: "屏脉 GlanceRelay 开发记录（二）｜点过「稍后」才发现，手机上找不到更新入口了"
 date: 2026-12-18 17:55:00 +0800
 categories: [开发记录, 开源项目]
 tags: [屏脉, Windows, Android, 工程实践]

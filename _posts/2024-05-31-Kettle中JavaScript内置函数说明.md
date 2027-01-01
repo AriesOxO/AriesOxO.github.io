@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: Kettle中JavaScript内置函数说明
+title: "Kettle 8.3 的 JavaScript 内置函数速查"
 description: 转载：按字符串、数值、日期、逻辑、特殊与文件六类整理Kettle 8.3的JavaScript组件内置函数及用法，可作数据清洗脚本速查。
 categories:
   - 数据库

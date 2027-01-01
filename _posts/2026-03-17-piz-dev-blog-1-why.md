@@ -1,5 +1,5 @@
 ---
-title: "piz 开发日志（一）｜我只想找个大文件，怎么又得查命令？"
+title: "piz 开发日志（一）｜换个终端就得重查命令，我用 Rust 写了个助手"
 date: 2026-03-17
 categories: [开源项目, AI]
 tags: [piz, Rust, LLM, 开发日志]

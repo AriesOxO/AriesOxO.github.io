@@ -1,5 +1,5 @@
 ---
-title: "piz 开发日志（二）｜换个模型，终端里的命令生成要改多少？"
+title: "piz 开发日志（二）｜用一个 Rust Trait 接入四种模型后端"
 date: 2026-03-17
 categories: [开源项目, AI]
 tags: [piz, Rust, LLM, 架构设计, 开发日志]

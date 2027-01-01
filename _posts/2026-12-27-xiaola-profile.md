@@ -2,7 +2,7 @@
 layout: article
 author: meow
 comments: true
-title: 辣评开发记录（四十七）｜图解小辣 Agent（六）问一句“能改名吗”，怎样保证资料不会被改掉？
+title: "辣评开发记录（四十七）｜图解小辣 Agent（六） 用户只问能不能改名，助手不能直接动笔名"
 description: "从咨询、明确指令和两端同时修改三种场景，拆开小辣的笔名写入流程，说明模型能否决什么，数据库提交前还要检查什么。"
 tags:
   - 辣评

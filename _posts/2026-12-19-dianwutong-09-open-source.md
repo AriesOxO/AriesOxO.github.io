@@ -1,6 +1,6 @@
 ---
 layout: article
-title: "店务通开发记录（九）｜第一次开源，两个版本的 Node 都没跑到测试"
+title: "店务通开发记录（九）｜第一次开源，两个 Node 版本都卡在安装 Playwright 依赖"
 description: "安全扫描和容器构建都过了，Node 22 和 24 却在同一步停下。顺着 Playwright 的安装日志，回看店务通 v0.2.6 公开前的最后几项检查。"
 tags:
   - 店务通

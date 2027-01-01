@@ -1,5 +1,5 @@
 ---
-title: "fnOS 风扇控制开发日志（一）｜NAS 闲着的时候，风扇能不能慢一点？"
+title: "fnOS 风扇控制开发日志（一）｜给 NAS 画一条温控曲线，让风扇空闲时慢下来"
 date: 2026-03-29
 categories: [开源项目, 系统运维, 开发记录]
 tags: [fnOS, Linux, 开发日志]

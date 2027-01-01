@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: Java用Flyway自动升级SQL脚本
+title: "让 Spring Boot 启动时用 Flyway 按版本执行 SQL"
 description: 转载：Spring Boot项目用Flyway 5.2.4管理SQL脚本版本升级：启动时按版本号自动执行新脚本并记录历史，含配置、命名规范与常见报错。
 categories:
   - 后端开发

@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: "用 Claude Code 整理开发日志，六十多次提交从哪儿读起？"
+title: "用 Claude Code 把六十多次 Git 提交整理成开发日志"
 categories:
   - 工具
   - 系统运维

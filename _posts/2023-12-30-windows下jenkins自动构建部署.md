@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: Windows 下 Jenkins 自动构建部署
+title: "Windows 上用 Jenkins 接收 Webhook，自动构建和部署 Maven 项目"
 description: Windows下用Jenkins配合Generic Webhook Trigger与Maven插件，代码提交后自动构建，再以批处理停旧进程、复制并启动JAR。
 categories:
   - 后端开发

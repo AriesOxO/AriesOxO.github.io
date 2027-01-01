@@ -3,7 +3,7 @@ layout: article
 last_modified_at: 2026-12-28
 author: meow
 comments: true
-title: 辣评开发记录（四十九）｜图解小辣 Agent（八）查到了 44 条评论，为什么没答出来？一次故障与修复
+title: "辣评开发记录（四十九）｜图解小辣 Agent（八） 查到了 44 条评论，小辣却没答出谁的评分最高"
 description: "小辣查齐赛况和评分却只回了一句追问。沿真实调用记录定位故障，再用七组固定回放验证修复和剩余限制。"
 tags:
   - 辣评

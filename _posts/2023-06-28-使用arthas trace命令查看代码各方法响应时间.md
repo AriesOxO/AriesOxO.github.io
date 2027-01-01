@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: 使用Arthas trace命令查看代码各方法响应时间
+title: "用 Arthas trace 查出接口慢在哪次方法调用"
 description: 转载：线上接口卡顿又不能改代码加日志时，用Arthas的trace命令看方法调用路径与各节点耗时，并以-E跨类追踪深层方法。
 categories:
   - 后端开发

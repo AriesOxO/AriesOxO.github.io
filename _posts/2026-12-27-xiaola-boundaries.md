@@ -2,7 +2,7 @@
 layout: article
 author: meow
 comments: true
-title: 辣评开发记录（四十四）｜图解小辣 Agent（三）“这篇谁写的”，助手怎样接住下一句？
+title: "辣评开发记录（四十四）｜图解小辣 Agent（三） 两篇小说同名，问「这篇谁写的」时该查哪篇？"
 description: "用两篇同名小说讲清页面上下文、追问、短期记忆和匿名规则。沿着三轮对话，看哪些信息该带过去，哪些判断必须重做。"
 tags:
   - 辣评

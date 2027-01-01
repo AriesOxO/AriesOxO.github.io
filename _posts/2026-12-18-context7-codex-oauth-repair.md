@@ -2,7 +2,7 @@
 layout: article
 author: meow
 comments: true
-title: "Context7 能搜到库，为什么取不到文档？"
+title: "Codex 用 Context7 能搜到库，查文档却一直超时"
 description: "在 macOS 上用 Codex 查文档，搜库成功，下一步却接连超时。改用远程 OAuth 后，我又查了一次文档，确认返回的正文能读。"
 categories:
   - 工具

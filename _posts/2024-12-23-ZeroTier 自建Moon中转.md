@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: ZeroTier 自建 Moon 中转
+title: "在 Debian 上部署 ZeroTier Moon 并接入客户端"
 description: 转载：网络打洞失败时在Debian服务器自建ZeroTier Moon中转，生成并配置moon文件、开放9993/UDP，再让客户端入轨使用。
 categories:
   - 系统运维

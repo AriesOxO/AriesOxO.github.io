@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: "换电脑用 Claude Code，哪些配置该留在原地？"
+title: "换电脑同步 Claude Code 技能，保留各自的代理设置"
 categories:
   - 开发记录
   - AI

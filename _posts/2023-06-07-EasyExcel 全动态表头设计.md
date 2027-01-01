@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: EasyExcel全动态表头设计：数据库配置控制字段显隐与文案
+title: "用数据库配置 EasyExcel 导出列的显隐和表头文字"
 description: "EasyExcel导出表头写死难改的问题：把字段显隐与显示文案存入数据库配置，导出前反射改@ExcelProperty注解并排除关闭的列。"
 wordpress_id: 260
 categories:

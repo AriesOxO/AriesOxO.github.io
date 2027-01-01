@@ -2,7 +2,7 @@
 featured: true
 featured_order: 3
 featured_label: AI 工具
-featured_title: 模型输出不符合预期，piz 怎么处理？
+featured_title: "模型多说了一句话，piz 怎么读出 JSON？"
 title: "piz 开发日志（四）｜模型多说了一句话，JSON 就读不出来了"
 date: 2026-03-17
 categories: [开源项目, AI]

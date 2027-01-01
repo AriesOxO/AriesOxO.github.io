@@ -1,7 +1,7 @@
 ---
 layout: article
 author: meow
-title: 在飞牛 fnOS 上自建 RustDesk 远程桌面
+title: "在飞牛 fnOS 上自建 RustDesk 服务端，从内网注册到外网接入"
 description: "用 Docker Compose 部署 VantDesk，在 Lucky 配置 HTTPS、IPv4 和 IPv6，让 Mac 接入自己的 ID 服务器。附可下载的配置文件、飞牛操作截图和设备注册失败的排查记录。"
 category: 系统运维
 tags: [RustDesk, fnOS, Docker, NAS, Lucky]

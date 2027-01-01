@@ -1,7 +1,7 @@
 ---
 layout: article
 author: meow
-title: "屏脉 GlanceRelay 开发记录（四）｜手机就摆在电脑旁，能不能插根 USB 线看数据？"
+title: "屏脉 GlanceRelay 开发记录（四）｜用一根 USB 线把电脑性能数据送到手机"
 date: 2026-12-20
 description: "无线连接断了又连，桌上正好有根数据线。v1.4.0 沿用原来的配对和数据协议，给手机多接了一条 USB 通道。"
 tags:

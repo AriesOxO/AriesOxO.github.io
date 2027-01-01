@@ -1,7 +1,7 @@
 ---
 layout: article
 author: meow
-title: "屏脉 GlanceRelay 开发记录（三）｜手机都找到电脑了，为什么还得扫码？"
+title: "屏脉 GlanceRelay 开发记录（三）｜手机在局域网找到电脑后，可以直接申请配对了"
 date: 2026-12-19
 description: "屏脉 v1.3.0 允许手机直接申请配对，电脑上点同意就行。想扫码也可以，旧手机对不准二维码时，多了几种办法。"
 tags:

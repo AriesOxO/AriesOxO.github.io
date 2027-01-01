@@ -1,7 +1,7 @@
 ---
 layout: article
 author: meow
-title: "屏脉 GlanceRelay 开发记录（五）｜按钮缩小了，手指还能点得准吗？"
+title: "屏脉 GlanceRelay 开发记录（五）｜按钮看着小了，手指能点的范围没变"
 date: 2026-12-21
 description: "把电脑和手机上的设置控件收窄，给手指保留原来的点击范围。桌面浏览器里看着正常，到了小米 8，按钮背景却消失了。"
 tags:

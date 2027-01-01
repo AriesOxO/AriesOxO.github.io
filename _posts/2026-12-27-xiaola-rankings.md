@@ -2,7 +2,7 @@
 layout: article
 author: meow
 comments: true
-title: 辣评开发记录（四十六）｜图解小辣 Agent（五）有第二篇，为什么没有第二名？
+title: "辣评开发记录（四十六）｜图解小辣 Agent（五） 两篇作品并列第一，第二篇却不是第二名"
 description: "从两篇并列第一的作品出发，看小辣如何保存榜单顺序、区分名次和位置，并在追问时决定哪些统计条件可以沿用。"
 tags:
   - 辣评

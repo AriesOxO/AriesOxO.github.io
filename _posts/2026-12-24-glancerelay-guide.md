@@ -1,6 +1,6 @@
 ---
 layout: article
-title: 屏脉 GlanceRelay 开发记录（七）｜把旧手机变成电脑监控屏，微信里就能用屏脉
+title: "屏脉 GlanceRelay 开发记录（七）｜用屏脉微信小程序回看电脑卡顿时的帧间隔"
 description: 在微信里认准屏脉小程序，给 Windows 或 Mac 装好采集端，再用手机查看电脑负载，回看游戏卡顿前后的帧间隔和硬件读数。
 date: 2026-12-24 19:57:00 +0800
 author: meow

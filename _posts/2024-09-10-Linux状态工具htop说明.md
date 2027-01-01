@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: Linux系统状态命令htop使用说明
+title: "用 htop 查看 Linux 进程、CPU 和内存占用"
 description: Linux交互式监控工具htop的使用说明：各发行版安装方法、CPU内存与进程列含义、F1至F10快捷键，以及树状视图、过滤排序等功能。
 categories:
   - 系统运维

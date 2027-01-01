@@ -1,7 +1,7 @@
 ---
 layout: article
 author: meow
-title: "在 8 GB 显存的 Windows 电脑上跑 Qwen4-35B-A3B"
+title: "用 8 GB 显存的 RTX 3070 Ti 跑 Qwen4-35B-A3B"
 date: 2026-12-18
 description: "RTX 3070 Ti 只有 8 GB 显存，电脑还有 32 GB 内存。我用 llama.cpp 跑起模型，测了不同上下文长度，也让家里的设备连上了这台电脑。"
 categories: [AI]

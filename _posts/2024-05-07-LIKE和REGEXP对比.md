@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: MySQL 模式匹配：LIKE 与 REGEXP 对比
+title: "MySQL 字符串匹配，什么时候用 LIKE，什么时候用 REGEXP？"
 description: 转载：对比MySQL中LIKE通配符与REGEXP正则匹配的规则、字符类和定位符，结合性能差异说明简单筛选与复杂模式各自适合哪种。
 categories:
   - 后端开发

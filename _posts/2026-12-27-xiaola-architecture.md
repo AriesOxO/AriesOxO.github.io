@@ -3,7 +3,7 @@ layout: article
 last_modified_at: 2026-12-28
 author: meow
 comments: true
-title: 辣评开发记录（四十二）｜图解小辣 Agent（一）调研过 Eino 和 LangGraph，为什么先用 Go 自己写？
+title: "辣评开发记录（四十二）｜图解小辣 Agent（一） 比较过 Eino 和 LangGraph，我先用 Go 写了工具循环"
 description: "拿查赛况和查作者两件事画出小辣的架构。比较固定流程、工具循环和开源框架，看看哪些工作值得自己做，什么时候该换方案。"
 tags:
   - 辣评

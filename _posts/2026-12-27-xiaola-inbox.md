@@ -2,7 +2,7 @@
 layout: article
 author: meow
 comments: true
-title: 辣评开发记录（四十八）｜图解小辣 Agent（七）新消息插队后，“看第二条”会打开哪一条？
+title: "辣评开发记录（四十八）｜图解小辣 Agent（七） 新消息插队后，「第二条」还指刚才那条吗？"
 description: "跟着一条消息从列表走到正文，再到已读回报。看小辣如何保存列表顺序、判断窗口是否展示过正文，以及处理重复回报。"
 tags:
   - 辣评

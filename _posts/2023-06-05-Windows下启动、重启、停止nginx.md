@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: Windows 下启动、重启、停止 Nginx
+title: "Windows 下的 Nginx 启停、配置检查与热重载命令"
 description: 汇总Windows下在Nginx安装目录用命令行启动、快速或有序停止、检查配置并热重载的常用命令，适合快速查阅。
 wordpress_id: 260
 categories:

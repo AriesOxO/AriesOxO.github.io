@@ -2,7 +2,7 @@
 layout: article
 author: meow
 comments: true
-title: "辣评开发记录（三十三）｜同一张 Excel 分组表再导一次，会改掉哪些作品？"
+title: "辣评开发记录（三十三）｜重复导入 Excel 分组表，怎样认出改过书名的旧稿？"
 categories:
   - 开发记录
   - 后端开发

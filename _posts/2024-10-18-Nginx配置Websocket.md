@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: Nginx 配置 WebSocket 反向代理
+title: "Nginx 反代 WebSocket 要转发哪些请求头？"
 description: 转载：为Nginx反向代理启用WebSocket长连接的配置，含Upgrade与Connection头、HTTP/1.1、超时设置、map映射及握手失败排查。
 categories:
   - 后端开发

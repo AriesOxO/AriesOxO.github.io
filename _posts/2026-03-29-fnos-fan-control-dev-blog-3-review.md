@@ -2,7 +2,7 @@
 featured: true
 featured_order: 4
 featured_label: 硬件适配
-featured_title: 给不同 NAS 做风扇控制，怎么验证兼容性？
+featured_title: "不拔传感器，怎么测试温度读取失败？"
 title: "fnOS 风扇控制开发日志（三）｜不拔传感器，怎么测读不到温度的情况？"
 date: 2026-03-29
 categories: [开源项目, 系统运维, 开发记录]

@@ -1,7 +1,7 @@
 ---
 author: meow
 comments: true
-title: "MyBatis 动态查询丢了状态 0，我先检查了这个条件"
+title: "MyBatis 动态 SQL 为什么漏掉了状态值 0？"
 categories:
   - 后端开发
 tags:
